@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "flusso": {
+      "type": "http",
+      "url": "https://flusso.stream/mcp"
+    }
+  }
+}

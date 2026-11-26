@@ -1,0 +1,34 @@
+{
+  "name": "flusso",
+  "displayName": "Flusso",
+  "version": "0.1.81",
+  "description": "Use your AI agent to check performance, journal market observations, draft strategies, and run approved schedules with Flusso.",
+  "author": {
+    "name": "Flusso",
+    "url": "https://flusso.stream"
+  },
+  "homepage": "https://flusso.stream/how-it-works#tools",
+  "repository": "https://github.com/Tok6Flow0/flusso-plugin",
+  "icon": "./assets/icon.png",
+  "documentationUrl": "https://flusso.stream/how-it-works#tools",
+  "supportUrl": "https://flusso.stream/support",
+  "privacyPolicyUrl": "https://flusso.stream/privacy",
+  "termsOfServiceUrl": "https://flusso.stream/terms",
+  "network": {
+    "hosts": ["flusso.stream"]
+  },
+  "keywords": [
+    "flusso",
+    "ai-agents",
+    "mcp",
+    "trading",
+    "strategies",
+    "journal"
+  ],
+  "mcpServers": {
+    "flusso": {
+      "type": "http",
+      "url": "https://flusso.stream/mcp"
+    }
+  }
+}

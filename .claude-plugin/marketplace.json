@@ -1,0 +1,20 @@
+{
+  "name": "flusso",
+  "owner": {
+    "name": "Flusso",
+    "url": "https://flusso.stream"
+  },
+  "metadata": {
+    "description": "Use your AI agent to check performance, journal market observations, draft strategies, and run approved schedules with Flusso.",
+    "version": "0.1.81"
+  },
+  "plugins": [
+    {
+      "name": "flusso",
+      "source": "./",
+      "description": "Use your AI agent to check performance, journal market observations, draft strategies, and run approved schedules with Flusso.",
+      "version": "0.1.81",
+      "homepage": "https://flusso.stream/how-it-works#tools"
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+# Automatic trading across supported markets
+
+Use this workflow for recurring entries, exits, cancellations, replacements and
+position management on any asset, asset type, exchange or venue with an advertised
+executable operation. Approval behavior has no symbol, currency or venue allowlist.
+
+## Account authority on every call
+
+Read the server-returned `agentAccessMode` and current capabilities. Full access
+takes supported actions directly toward the user's goal and limits. Approve for
+me reviews and completes matching machine confirmations itself. Ask for approval
+shows the preview and waits. Follow a changed setting on the next call.
+
+The optional legacy hourly BTC/USD policy is not a prerequisite for automatic
+trading. Do not use its restricted schema to decide whether futures or other
+supported operations may run unattended. Do not ask for another general trading
+approval when Full access or Approve for me already governs the action.
+
+## Resolve the actual market and action
+
+Discover the current operation for the requested action and use its exact schema.
+Resolve the requested underlying, quote currency, product family, instrument type
+and venue from canonical facts. Copy its public instrument key unchanged. Keep
+native quantities, contract multipliers, price and size increments, settlement
+currency and valuation evidence specific to that instrument. Do not impose
+BTC/USD, USD quotes, one venue or one asset type on unrelated requests.
+
+The current `submitManualFuturesLimitOrder` operation submits perpetual-futures
+limit orders; its name is not a generic spot, options or prediction order API.
+Use another advertised operation when its contract supports the requested market.
+A listed research market, wallet connection or read-only venue is not proof of
+an executable order route. If execution is unavailable, report the exact missing
+operation or returned refusal rather than a blanket approval prohibition.
+
+## Manage the user's goal
+
+Retain the user's account, asset and venue scope, sizing and capital limits,
+selection rules, entry/exit rules, funding and fee treatment, loss and entry caps,
+timeouts, cooldowns, cadence and stop instructions. Resolve discrepancies and
+make operational choices within those limits under the saved access level.
+Ask for genuinely missing material instructions; do not ask to repeat authority
+already supplied by Full access or Approve for me.
+
+Before each action, refresh the canonical account, instrument, position, order,
+fill, settlement and available-capital evidence needed for that decision. Honor
+native requirements and actual account, OAuth, plan, risk and writer refusals.
+An unavailable value remains unavailable; it is not zero or a successful check.
+
+For each new order, follow [trade classification](../../flusso/references/account-operations.md#trade-classification-and-basket-groups).
+Resolve the exact owned binding for the strategy that drove the decision, or
+explicitly submit as unassigned if no strategy was followed. Record the policy
+and canonical receipts in the cycle ledger. Exits and cancellations inherit
+the original order or position attribution.
+
+Use canonical position and order IDs for reductions and cancellations. After an
+action, reconcile the returned command, order, fill and remaining exposure before
+freeing capacity or placing a replacement. Reserve capacity for pending, partial
+or unknown outcomes. Keep original retry identities; never retry uncertainty
+under a fresh key or claim a submitted command was filled.
+
+## Recurring prompt
+
+Save the goal, limits, source strategy, cadence, timezone and managed lineage in
+the host's supported scheduler. Each run discovers current capabilities and reads
+the fresh saved access level; never hardcode Full access into the prompt or cache
+an older level. Reuse an existing matching schedule and honor later user changes.
+Keep a deduplicated cycle ledger for actual entries, floating P&L, funding, fees,
+exits and replacements. Scheduling does not itself install venue-native TP/SL.
+
+Report actions, outcomes, material changes and concrete missing prerequisites.
+Do not report that unattended trading is disabled merely because the optional
+legacy policy has a BTC/USD-only contract.

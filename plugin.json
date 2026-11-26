@@ -1,0 +1,50 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "flusso",
+  "version": "0.1.81",
+  "description": "Use your AI agent to check performance, journal market observations, draft strategies, and run approved schedules with Flusso.",
+  "author": {
+    "name": "Flusso",
+    "url": "https://flusso.stream"
+  },
+  "homepage": "https://flusso.stream/how-it-works#tools",
+  "repository": "https://github.com/Tok6Flow0/flusso-plugin",
+  "keywords": [
+    "flusso",
+    "ai-agents",
+    "mcp",
+    "trading",
+    "strategies",
+    "journal"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Flusso",
+        "shortDescription": "Your account, Journal, and strategies",
+        "longDescription": "Your Flusso account, in conversation. Check performance, record market observations in your private Journal, explore opportunities, and turn an idea into a strategy you can test. Set up recurring checks or supported trading schedules with your AI agent. Review and approve account changes and trades, or authorize a supported schedule within agreed limits. Flusso provides the data and account controls; your agent runs the prompt and schedule.",
+        "developerName": "Flusso",
+        "category": "Finance",
+        "capabilities": [
+          "Read",
+          "Write"
+        ],
+        "websiteURL": "https://flusso.stream",
+        "privacyPolicyURL": "https://flusso.stream/privacy",
+        "termsOfServiceURL": "https://flusso.stream/terms",
+        "defaultPrompt": [
+          "What's my performance over the past 30 days?",
+          "Watch the markets and save useful observations in my Journal.",
+          "Are there any opportunities right now?",
+          "Are there gaps in the delta-neutral strategy?",
+          "Recommend the highest-earning hedge right now.",
+          "Use a documented delta-neutral strategy to recommend the best current hedge.",
+          "Review my account data and help me draft a strategy for simulation.",
+          "Set up a live schedule that reads the data and places trades using this strategy."
+        ],
+        "composerIcon": "./assets/icon.png",
+        "logo": "./assets/icon.png"
+      }
+    }
+  }
+}

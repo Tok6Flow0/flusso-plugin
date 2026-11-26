@@ -14,9 +14,6 @@
   "supportUrl": "https://flusso.stream/support",
   "privacyPolicyUrl": "https://flusso.stream/privacy",
   "termsOfServiceUrl": "https://flusso.stream/terms",
-  "network": {
-    "hosts": ["flusso.stream"]
-  },
   "keywords": [
     "flusso",
     "ai-agents",

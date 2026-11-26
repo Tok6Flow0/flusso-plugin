@@ -51,7 +51,7 @@ This existing-app update workflow is separate from public directory submission.
 Both MCP endpoints publish the approved Flusso mark in standard `icons`
 metadata for the server, tools, and capability resource. Cursor's plugin
 manifest also declares `logo`; the Codex and ChatGPT interfaces declare `logo`
-and `composerIcon`, using the same packaged `assets/icon.png`. Rendering these
+and `composerIcon`, using the same packaged icon. Rendering these
 fields depends on host support; refresh the connection and verify its visible
 icon after updating. See the [MCP icon specification](https://modelcontextprotocol.io/specification/2025-11-25/basic/index#icons)
 and [Cursor manifest schema](https://github.com/cursor/plugins/blob/main/schemas/plugin.schema.json).
@@ -72,7 +72,7 @@ profile, plus a manifest for each other host. Claude Code reads
 `mcp.json` uses the ChatGPT resource. The skills are `account-performance`,
 `delta-neutral-funding`, `journal`, `live-schedule`, `strategy-draft`, and the account
 connection skill `flusso`. The package also contains this guide and
-`assets/icon.png`. It contains no credentials, tokens, executable hooks or
+the icon. It contains no credentials, tokens, executable hooks or
 local server process.
 
 ### Bundled skills

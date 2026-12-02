@@ -8,7 +8,7 @@ description: Read and update your private Flusso Journal with Markdown articles 
 ## Agent access level
 
 Follow [the saved account access level](../flusso/references/agent-access.md) for every action. Read the
-current `agentAccessMode` returned on each call. Ask for approval waits for the
+current `agentAccessMode` from `get_account_access` and every `act_in_flusso` result. Ask for approval waits for the
 user; Approve for me lets the agent review and confirm; Full access lets the
 agent act toward the user's goal without approval questions. This setting takes
 precedence over older per-action approval wording in this document.
@@ -146,8 +146,11 @@ not establish equal exposure.
 
 Apply the owner's combined and per-order notional ceilings to the proposed rows;
 ceilings do not select an allocation. Record the requested leverage ceiling
-separately from observed configured leverage. Do not raise the owner's ceilings or
-change account-wide leverage or margin settings. The ordinary order tool can carry
+separately from observed configured leverage. Do not raise the owner's ceilings
+unless the owner asks. When they ask, save the profile `maxLeverage` and the
+account `perpetualCrossMaxLeverage` through `updateProfile`, then send the
+tighter value as `conditions.maxLeverage`. Do not invent a venue's published
+maximum. The ordinary order tool can carry
 each order's own `conditions`, including `maxNotionalUsd` and `maxLeverage`; execution
 checks them using its authoritative instrument and account facts. For leverage,
 execution binds a witnessed native per-order choice where supported; otherwise

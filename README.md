@@ -3,18 +3,30 @@
 ## Agent access level
 
 Follow [the saved account access level](skills/flusso/references/agent-access.md) for every action. Read the
-current `agentAccessMode` returned on each call. Ask for approval waits for the
+current `agentAccessMode` from `get_account_access` and every `act_in_flusso` result. Ask for approval waits for the
 user; Approve for me lets the agent review and confirm; Full access lets the
 agent act toward the user's goal without approval questions. This setting takes
 precedence over older per-action approval wording in this document.
 
 
-Version `0.1.81` brings your Flusso account into conversation with ChatGPT,
+Version `0.1.88` brings your Flusso account into conversation with ChatGPT,
 Claude, and other compatible AI agents. Check performance, explore opportunities,
-record observations in your private Journal, and save a named Markdown strategy.
+research markets with academic evidence, record observations in your private
+Journal, and build, test and publish a strategy in the Strategy Builder.
 Your agent can read a pinned version on its own schedule.
 Flusso provides the data and account controls;
 your agent runs the prompt and schedule.
+
+Flusso's research and other outputs are information, not professional financial
+advice. Review decisions against your own circumstances and seek qualified advice
+when you need it.
+
+This version follows Flusso's leaner tool results: the saved access level and
+standing rules come back with `get_account_access`, `list_flusso_capabilities`
+and every `act_in_flusso` result rather than with every read; a broad capability
+listing is a short index, with full schemas for one `operationId`; and reads
+leave out pipeline provenance unless the agent asks `read_flusso` for
+`detail: "full"`.
 
 Choose Ask for approval, Approve for me or Full access in Flusso Settings → AI connections → Agent access. That saved level governs account actions and trading schedules within your goal and limits. Your connected account, plan, and approved access determine
 which operations are available.
@@ -47,6 +59,18 @@ The documented icon fields are `extensions.com.openai.interface.logo` and
 `composerIcon`, with optional `logoDark` and `composerIconDark`; the referenced
 image files are included. See OpenAI's [package field reference](https://developers.openai.com/plugins/deploy/submission#icons-and-screenshots).
 This existing-app update workflow is separate from public directory submission.
+A directory ZIP must include root `mcp.json` and must not include `.app.json`
+or an `apps` pointer. Build that archive with:
+
+```bash
+python3 scripts/package-flusso-chatgpt.py \
+  --public \
+  --output "/absolute/path/to/flusso-chatgpt-public.zip"
+```
+
+Uploading it does not publish the plugin or connect anyone else's chat.
+ChatGPT still has to accept the directory submission, and each person signs
+in with their own Flusso account.
 
 Both MCP endpoints publish the approved Flusso mark in standard `icons`
 metadata for the server, tools, and capability resource. Cursor's plugin
@@ -58,10 +82,10 @@ and [Cursor manifest schema](https://github.com/cursor/plugins/blob/main/schemas
 
 ## Package and connection
 
-Cursor Marketplace and Claude's directory install this package from the public
-repository [flusso-plugin](https://github.com/Tok6Flow0/flusso-plugin). ChatGPT
-keeps its own app package and the ChatGPT endpoint. Every host manifest in this
-package uses the same version, description, and Flusso mark.
+The public [flusso-plugin](https://github.com/Tok6Flow0/flusso-plugin)
+repository hosts the package for compatible agents. ChatGPT uses its own app
+package and endpoint. Every host manifest in this package uses the same version,
+description, and Flusso mark.
 
 The package contains root `plugin.json` and `mcp.json` for the portable ChatGPT
 profile, plus a manifest for each other host. Claude Code reads
@@ -69,10 +93,12 @@ profile, plus a manifest for each other host. Claude Code reads
 `.cursor-plugin/plugin.json`. Codex reads `.codex-plugin/plugin.json`. Grok reads
 `.grok-plugin/plugin.json`. Self-hosted and other Streamable HTTP clients read
 `.mcp.json`. Those host manifests all use the general resource. Only root
-`mcp.json` uses the ChatGPT resource. The skills are `account-performance`,
-`delta-neutral-funding`, `journal`, `live-schedule`, `strategy-draft`, and the account
-connection skill `flusso`. The package also contains this guide and
-the icon. It contains no credentials, tokens, executable hooks or
+`mcp.json` uses the ChatGPT resource. The skills are `account-charts`, `account-performance`,
+`delta-neutral-funding`, `journal`, `live-schedule`, `research`, `strategy-draft`, the
+quant research package (`quant-research`, `literature-review`, `backtest-review`,
+`market-research` and `strategy-ideas`), and the account connection skill `flusso`.
+`skills/CATALOG.md` lists every skill with example prompts. The package also
+contains this guide and the icon. It contains no credentials, tokens, executable hooks or
 local server process.
 
 ### Bundled skills
@@ -80,14 +106,30 @@ local server process.
 | Skill | What to ask |
 | --- | --- |
 | Flusso account | What is my balance? Help me update my preferences. |
+| Account charts | Show my performance chart for the last 90 days. Show my outlook chart for the next year. |
 | Account performance | What was my performance over the past 30 days? |
 | Delta-neutral funding | Are there strategy gaps or opportunities right now? Which hedge looks best? |
 | Journal | Write an analysis article or log normalized strategy signals in my notebook. |
 | Live schedule | Set up a schedule using this strategy. |
-| Strategy draft | Help me draft and test a strategy. |
+| Research | Research crypto strategies and save what you find in my Journal. |
+| Strategy draft | Build a strategy that buys BTC on KuCoin when funding turns negative, then simulate it. |
+| Quant research | Research whether BTC funding extremes predict next-day returns, end to end. |
+| Literature review | What does the research say about time-series momentum in crypto? |
+| Backtest review | Review my last simulation and tell me if it is real. |
+| Market research | Compare BTC perpetual funding on KuCoin, OKX and Gate right now. |
+| Strategy ideas | Give me three market-neutral ideas for crypto perpetuals I can build on Flusso. |
 
 Each skill starts with the user's goal and loads detailed operation rules only
-when needed. All hosts receive the same six skills and reference documents.
+when needed. All hosts receive the same thirteen skills and reference documents.
+
+The strategy draft skill drives the Strategy Builder the way a person does in
+the editor: it opens or creates a named strategy, sends plan turns to the
+Builder planner, answers its questions, builds and validates, explains and
+fixes blockers, runs the synthetic simulation and observed backtest, starts a
+paper run, and publishes a sealed private paper version. Publishing never
+turns on live trading. The quant research skills prefer peer-reviewed and
+working-paper evidence, cite it with a DOI or URL, and treat blogs and
+promotional pages as leads, not evidence.
 
 Journal notebooks and entries are private notes owned by your Flusso profile,
 available on every plan without choosing a trading account. They do not create
@@ -136,7 +178,10 @@ for one resource is not interchangeable with the other.
 
 ### Claude Desktop and web
 
-Open **Customize → Connectors → Add connector → Add custom connector** (older
+To install the packaged skills, open **Plugins → Add → Upload plugin** and
+select the ZIP, then connect Flusso and complete sign-in when prompted.
+
+To connect only the server, open **Customize → Connectors → Add connector → Add custom connector** (older
 clients use Settings → Connectors). Name it **Flusso**, enter the general
 endpoint above, select **Sign in now** and **Register automatically**, then
 complete Flusso sign-in and review access. Flusso uses dynamic client registration;
@@ -180,7 +225,11 @@ and the Claude manifest both use `https://flusso.stream/mcp`.
 
 ### Cursor
 
-Install the extracted directory as a Cursor plugin, or paste the server from
+Extract the ZIP into `~/.cursor/plugins/local/flusso`, keeping hidden files such
+as `.cursor-plugin/plugin.json`. Restart Cursor or run **Developer: Reload
+Window**, then authenticate the Flusso server in MCP settings.
+
+To connect only the server, paste the entry from
 `.cursor-plugin/mcp.json` into `.cursor/mcp.json` or `~/.cursor/mcp.json`:
 
 ```json
@@ -206,9 +255,16 @@ point these hosts at `mcp.json`; that file is the ChatGPT resource only.
 
 ### ChatGPT
 
-Where your account and workspace permit it, enable developer mode and add
-**Flusso** using the ChatGPT endpoint above through your host’s connection setup.
-Complete Flusso sign-in and review access. Use the host-supported plugin
+To install the packaged skills, open **Plugins → Add → Upload plugin archive**,
+select the ZIP, and connect Flusso when prompted.
+
+To connect only the server, open
+Plugins → Add custom MCP server and paste the ChatGPT endpoint above. Name
+the server Flusso and complete Flusso sign-in with that person's own Flusso
+account. Every ChatGPT account adds this same address. A directory listing is
+not required. Pasting that address, or the Name, Server URL, and Authorization
+lines, into a chat does not connect the server. In a chat where the server is
+already connected, mention @Flusso and choose the Flusso plugin. Use the host-supported plugin
 installation flow to load the skill too; a direct MCP connection alone does
 not prove the skill was installed. See the current
 [connection guide](https://developers.openai.com/plugins/deploy/connect-chatgpt)
@@ -251,7 +307,7 @@ operation can have different request shapes.
 | Execution reports | `act_in_flusso` with listed `createExecutionReport`; `read_flusso` with listed `listExecutionReports`, `getExecutionReport` or `downloadExecutionReport` |
 | Hourly spot Bitcoin buy-limit policy | `act_in_flusso` with listed `createPromptTradingAuthorization`, `revokePromptTradingAuthorization` and `runPromptTradingAuthorization`; `read_flusso` with listed authorization/run reads |
 | Confirmed futures limit orders and canonical futures/prompt-origin spot cancellations | `act_in_flusso` with listed `submitManualFuturesLimitOrder` or `cancelTradingAccountOrder` |
-| Confirmed canonical position closes, including whole hedge groups | `act_in_flusso` with listed `closeTradingAccountPositions` |
+| Confirmed canonical position closes for named ids only (max 25; compose both legs when needed) | `act_in_flusso` with listed `closeTradingAccountPositions` |
 | Canonical market observations | `search_instruments`, `get_market_snapshot`, `compare_assets` |
 | Account facts and briefing | `get_portfolio_snapshot`, `get_morning_brief` |
 | Strategy inspection | `list_strategies`, `get_strategy_capabilities`, `get_strategy_versions` |
@@ -280,7 +336,7 @@ event cannot be confirmed or re-enabled. Inbox clear and mark-read do not accept
 Notification controls update preferences, mark messages read, or clear the visible in-app inbox. Clearing does not restore those rows. Strategy controls are saved in lowercase. Live trading follows `tradingMode` `live`; a legacy live flag does not start it. A manual size sent with allocation mode `auto` is rejected before confirmation because the product clears that size. A repeated strategy config is rejected before confirmation because the product keeps only the last copy. Billing, onboarding,
 release notes, operation status and strategy policy/runtime/release information
 are available as reads. Discover their exact schemas through
-`list_flusso_capabilities`; generic actions accept only the listed account controls,
+`list_flusso_capabilities` with an `operationId` (a broad listing is a short index); generic actions accept only the listed account controls,
 execution reports, canonical position closes, bounded futures actions, proven prompt-origin spot cancellations and first private paper publication.
 Draft and simulation writes retain their dedicated typed tools.
 
@@ -326,7 +382,7 @@ Failed or unavailable reports do not establish a completed historical performanc
 Report balance and position snapshots retain their own observation times.
 Use `listExecutionReports` to find existing reports for the owned account, following
 its unchanged cursor with the same account and bounded limit. It lists metadata
-without creating reports or reserving credits. For a completed report, use its returned
+without creating a report or reserving a report's credits. For a completed report, use its returned
 ID with `downloadExecutionReport`. The authenticated MCP response embeds the original
 CSV text or PDF bytes, with MIME type, byte count and SHA-256; it does not create a
 public link. Preserve source quality and any unavailable historical values in the
@@ -356,13 +412,15 @@ requires reading canonical orders/fills before any new action. Preserve the exac
 and retry key to avoid duplicates.
 
 For `closeTradingAccountPositions`, read the owned account's canonical positions
-and select exact returned position IDs, never provider IDs or symbols. Apply the
-owner's close request or approved standing exit rules, including the whole hedge-group
-effect when applicable. Follow the current saved access level: Ask for approval waits for the owner, Approve for me reviews and confirms, and Full access submits directly.
-Preserve each receipt's status and `hedge_group` scope; rejected or
-`not_found` results are not closed positions. After an uncertain close, read canonical
-positions and fills before deciding whether to request another close. A required
-Idempotency-Key does not establish a durable safe-retry guarantee for this operation.
+and select exact returned position IDs, never provider IDs or symbols. Close only the
+listed ids (at most 25); each id is independent and never auto-closes a paired hedge
+leg. To close both legs, name both ids or submit two closes. Apply the owner's close
+request or approved standing exit rules under the current saved access level: Ask for
+approval waits for the owner, Approve for me reviews and confirms, and Full access
+submits directly. Preserve each receipt's status; rejected or `not_found` results are
+not closed positions. After an uncertain close, read canonical positions and fills
+before deciding whether to request another close. A required Idempotency-Key does not
+establish a durable safe-retry guarantee for this operation.
 
 For delta-neutral funding-rate arbitrage, use the
 [delta-neutral funding skill](skills/delta-neutral-funding/SKILL.md).
@@ -432,6 +490,11 @@ work. An absent field is not evidence of no session on an older deployment.
 The read returns the newest 40 saved messages and their latest saved structured
 turn. It does not export an entire transcript, invoke a provider or create
 planning work. Creation and streaming turns remain outside the dedicated connection.
+On the general connection, the listed `createCustomStrategyPlanningSession`
+opens or resumes a strategy's session and the listed
+`streamCustomStrategyPlanningTurn` sends one plan turn with an Idempotency-Key
+and returns the finished turn as JSON. The strategy draft skill describes the
+full Builder workflow.
 
 Imports accept bounded declarative JSON, not executable strategy programs.
 The saved name and prompt are trimmed, and a blank name is stored as "Untitled strategy". The preview shows that stored text.
@@ -569,4 +632,4 @@ host approval require separate review evidence.
 
 Use the separate open-source [Flusso Listener](https://github.com/Tok6Flow0/flusso-listener) for an encrypted local Journal, optional cloud notebook reading and a local model. The Journal skill honors local-only storage. See the [local setup guide](https://flusso.stream/how-it-works#local-journal). Installing or journaling does not enable execution.
 
-Strategy Builder can research YouTube creators, individual videos and public web topics through the connected account. Ask “Research opening range breakout rules for my strategy and show me the sources.” Review the brief and any missing rules before building.
+Strategy Builder can research YouTube creators, individual videos and public web topics through the connected account. A web topic searches scholarly sources first and leaves out blogs. Ask “Research opening range breakout rules for my strategy and show me the sources.” Review the brief and any missing rules before building.

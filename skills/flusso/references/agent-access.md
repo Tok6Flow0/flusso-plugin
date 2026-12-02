@@ -2,9 +2,9 @@
 
 The saved access level in **Flusso Settings → AI connections → Agent access**
 is the authority for approval behavior. Read `get_account_access` or
-`list_flusso_capabilities` at the start of a task and read the `agentAccessMode`
-and instructions returned with every subsequent call. The server rereads the
-owner setting on every call; never cache a previous level or infer it from a
+`list_flusso_capabilities` at the start of a task, and read the `agentAccessMode`
+and instructions returned with every `act_in_flusso` result. The server rereads
+the owner setting on every call; never cache a previous level or infer it from a
 paid plan, write scope, a skill file or the agent's own preference.
 
 | Saved value | Setting | Agent behavior |

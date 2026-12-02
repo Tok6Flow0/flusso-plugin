@@ -3,7 +3,7 @@
 ## Agent access level
 
 Follow [the saved account access level](../../flusso/references/agent-access.md) for every action. Read the
-current `agentAccessMode` returned on each call. Ask for approval waits for the
+current `agentAccessMode` from `get_account_access` and every `act_in_flusso` result. Ask for approval waits for the
 user; Approve for me lets the agent review and confirm; Full access lets the
 agent act toward the user's goal without approval questions. This setting takes
 precedence over older per-action approval wording in this document.
@@ -233,8 +233,9 @@ it creates no standing order grant. Rebalance actions need fresh evidence and fo
 
 For exit, read current owned position IDs and use listed
 `closeTradingAccountPositions` under the saved access level for the positions these
-orders opened, including any single residual position. Keep each result status
-and any reported `hedge_group` scope; rejected or `not_found` is not closed. Read fresh
-authoritative exposure and fills afterward. Reconcile any unresolved or open
-opening orders too: they may still fill after a close. Claim flat only when the
-canonical owner proves no exposure or remaining opening-order risk.
+orders opened. Name each leg to close (compose both ids in one batch of ≤25, or two
+closes); never assume selecting one leg closes the pair. Keep each result status;
+rejected or `not_found` is not closed. Read fresh authoritative exposure and fills
+afterward. Reconcile any unresolved or open opening orders too: they may still fill
+after a close. Claim flat only when the canonical owner proves no exposure or
+remaining opening-order risk.

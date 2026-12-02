@@ -3,7 +3,7 @@
 ## Agent access level
 
 Follow [the saved account access level](agent-access.md) for every action. Read the
-current `agentAccessMode` returned on each call. Ask for approval waits for the
+current `agentAccessMode` from `get_account_access` and every `act_in_flusso` result. Ask for approval waits for the
 user; Approve for me lets the agent review and confirm; Full access lets the
 agent act toward the user's goal without approval questions. This setting takes
 precedence over older per-action approval wording in this document.
@@ -16,6 +16,11 @@ shared account, confirmation, and tool-contract rules for the bundled skills.
 
 Use the connected Flusso tools. Call `list_flusso_capabilities` first; its current
 server-derived plan and listed operations determine what this connection can do.
+A broad listing is a short index of each operation's purpose and parameter names;
+call it again with `operationId` for one operation's full parameters and request
+body before building a write. Reads return a standard view without pipeline
+provenance (hashes, event ids, sequence numbers); pass `detail: "full"` to
+`read_flusso` only when you need those.
 Read the connected identity with listed `getProfile` through `read_flusso`, and
 discover owned accounts with listed `listTradingAccounts`. When the host also
 advertises `get_profile`, `get_account_access`, `list_accounts` and
@@ -93,7 +98,30 @@ execution reports, bounded perpetual-futures limit orders, canonical position cl
 Follow the returned request schema; profile preferences already cover
 currency, timezone, sounds and other supported settings. Email, password, and
 any other field outside that schema are rejected before confirmation and are
-not saved. An explicit null phone number or date of birth clears that field; the
+not saved.
+
+### Leverage ceilings
+
+`maxLeverage` on `updateProfile` `tradingLimits` is the owner's broad ceiling
+for every new entry. Send `expectedTradingLimits` from the current
+`getProfile` profile, or `{}` when no limits are set. Low is 3× or below,
+medium is above 3× through 5×, high is above 5×, and 10× or above is extremely
+high. The product warns and still saves.
+
+Each trading account can store its own perpetual cross-margin ceiling in
+`marginSettings.perpetualCrossMaxLeverage`. Read it from `listTradingAccounts`,
+including `effectivePerpetualCrossMaxLeverage`, which is the tighter of the
+profile ceiling and that account ceiling. Save it with `updateProfile`
+`tradingAccountMarginSettings`: one item has `accountId`, `marginSettings`, and
+`expectedMarginSettings` copied from the current `marginSettings` (`{}` when
+unset). An empty `marginSettings` object clears the account ceiling. Do not
+copy a venue's published maximum into that field. The account value can be
+tighter than the profile ceiling. On a new perpetual order, pass
+`conditions.maxLeverage` as that tighter value when either ceiling is set.
+Other asset-class ceilings are not available yet. Changing `agentAccessMode`
+remains a signed-in Settings action and is rejected here.
+
+An explicit null phone number or date of birth clears that field; the
 preview shows the empty value that will be saved. A phone number is saved as its
 digits, and the preview shows that normalized number. Text that is not a phone
 number is rejected before confirmation and does not clear the saved number. A profile preference document is saved only when it matches the product shape: dashboard and builder entries are objects, the selected account id is at most 128 characters, and a partial or mistyped document is rejected before confirmation. A time zone must be `UTC` or an IANA name containing a slash, at most 64 characters. Windows names such as `Eastern Standard Time` are rejected before confirmation. A full name cannot contain control characters; those names are rejected before confirmation. Display and reporting currencies are saved as `USD` or `BBD`, and the preview shows that uppercase code. Any other currency is rejected before confirmation. Notification event keys are saved in lowercase, and the preview shows that key. The retired
@@ -160,7 +188,7 @@ different body is a conflict. A separately approved fresh export uses a new key 
 creates a new snapshot; the previous completed report remains downloadable.
 Read existing reports with listed `listExecutionReports`, following the unchanged
 cursor for the same owned account and bounded limit. Listing metadata does not create
-a report or reserve credits. Use a returned completed report ID with listed
+a report or reserve a report's credits. Use a returned completed report ID with listed
 `downloadExecutionReport` to retrieve the original authenticated CSV text or PDF bytes
 as an embedded MCP resource, with MIME type, byte count and SHA-256. Preserve the
 artifact's quality and unavailable values. A preparing, failed, invalid or oversized
@@ -236,16 +264,21 @@ uses the exact public `venue:instrument` key returned by futures market facts,
 `buy` or `sell`, a positive quantity in venue contract units and a positive
 limit price. Do not guess internal instrument IDs.
 
-Orders placed through a connected AI or app, including this connection and the
-Flusso Journal desktop listener, count against the plan's daily allowance of
-order legs (UTC day): Trader 10, Automate 100, Pro 500. Each element of a list
-counts once; an identical retry with the same key does not count again. Orders
-the owner places in Flusso itself do not count. Unattended desktop auto-trade is
-included from Automate upward. A `connected_order_allowance_exceeded` (429) or
-`desktop_auto_trade_not_included` (403) refusal is definitive and placed nothing:
-report it, mention that the owner can upgrade or place the order in Flusso, and
-do not retry with a new key or split the list to get around it. Protective
-cancels and position closes are not limited by this allowance.
+Each Flusso operation this connection runs uses one Flow Credit from the owner's
+weekly allowance, then from prepaid Flow Credits they have turned on: one for a
+read, and one for a change when it is carried out. Listing capabilities, reading
+account access and previewing a change use none. That is what limits a connected
+AI or app. No paid plan sets a daily cap on orders, so do not count or ration
+them. Orders the owner places in Flusso itself are not
+charged this way. Unattended desktop auto-trade is included from Automate
+upward. A `flow_credits_exhausted` result or a `desktop_auto_trade_not_included`
+(403) refusal is definitive and changed nothing: report it, mention that the
+owner can wait for the weekly reset, buy Flow Credits or change plan in Flusso,
+and do not retry or split the request to get around it. Protective cancels and
+position closes are never charged and never held back for credits. With no
+credits left the connection can still list accounts, read open positions and
+orders, turn a strategy off, revoke an authorization or session, remove a venue
+connection, read billing and open a support ticket.
 
 Every order can carry two optional building blocks:
 
@@ -261,8 +294,8 @@ Every order can carry two optional building blocks:
   execution binds a choice within the witnessed native bounds and the ceiling,
   preserving margin mode. Otherwise it requires proven configured leverage at or
   below the ceiling. Missing proof refuses the order; a public venue maximum is
-  not the account's setting. This does not change account-wide leverage or margin
-  settings.
+  not the account's setting. Passing `conditions.maxLeverage` does not change
+  the saved profile or account ceiling.
   Slippage and volume conditions require a usable market observation;
   a notional cap uses the order's quantity, contract multiplier and limit price.
   Set only what the owner asked for or what the strategy being followed states.
@@ -373,12 +406,15 @@ action only with its original exact arguments, confirmation and idempotency key.
 
 For listed `closeTradingAccountPositions`, read the owned account's canonical
 positions and select exact returned position IDs, never provider IDs or symbols.
-Explain any whole hedge-group scope and apply the owner's exact close request or
-standing exit rules under the fresh saved access level. Ask for approval waits for the owner, Approve for me reviews and confirms, and Full access acts directly. Follow the current close tool contract and any exact matching machine confirmation.
-Preserve each result's status and `hedge_group` scope; rejected or
-`not_found` results are not closed positions. Close replay is operation-specific:
-the required caller key does not guarantee a safe same-key retry. After an uncertain
-close, read canonical positions and fills before deciding whether to act again.
+Close only the listed ids (at most 25); each id is independent and never auto-closes
+a paired hedge leg. To close both legs, name both ids or submit two closes. Apply the
+owner's exact close request or standing exit rules under the fresh saved access level.
+Ask for approval waits for the owner, Approve for me reviews and confirms, and Full
+access acts directly. Follow the current close tool contract and any exact matching
+machine confirmation. Preserve each result's status; rejected or `not_found` results
+are not closed positions. Close replay is operation-specific: the required caller key
+does not guarantee a safe same-key retry. After an uncertain close, read canonical
+positions and fills before deciding whether to act again.
 
 ## Trading schedules
 
@@ -512,9 +548,16 @@ Use the typed draft and simulation tools when advertised. The ChatGPT profile
 does not route those writes through generic actions. On a general MCP connection,
 discover listed `saveCustomStrategyDraft`, `buildAndValidateCustomStrategy`,
 `startCustomStrategyBacktest` and `cancelCustomStrategyBacktest` through
-`list_flusso_capabilities`; use their returned schemas and exact previews with
+`list_flusso_capabilities` (with `operationId` for each one's full schema); use those schemas and exact previews with
 `act_in_flusso` only when listed. Never assume the typed request shape fits a
 generic operation. Do not execute uploaded code or contact venues directly.
+To plan or revise a draft in the Builder on a general connection, open or resume
+its session with listed `createCustomStrategyPlanningSession`, send each
+instruction or questionnaire answer with listed `streamCustomStrategyPlanningTurn`
+and a stable Idempotency-Key, then build. The
+[strategy draft skill](../../strategy-draft/SKILL.md) and its
+[Builder requests](../../strategy-draft/references/builder-requests.md) give
+the full workflow and exact bodies.
 
 For a listed `publishCustomStrategy`, first read the owned built paper definition
 and immutable version metadata. Preview the closed confirmation with account,

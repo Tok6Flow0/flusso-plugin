@@ -1,6 +1,6 @@
 ---
 name: delta-neutral-funding
-description: Review the documented Flusso delta-neutral strategy for gaps and current opportunities, or recommend the best current hedge using funding and market evidence.
+description: Read the saved delta-neutral notes and the current market evidence for the connected account.
 ---
 
 # Flusso delta-neutral funding
@@ -8,7 +8,7 @@ description: Review the documented Flusso delta-neutral strategy for gaps and cu
 ## Agent access level
 
 Follow [the saved account access level](../flusso/references/agent-access.md) for every action. Read the
-current `agentAccessMode` returned on each call. Ask for approval waits for the
+current `agentAccessMode` from `get_account_access` and every `act_in_flusso` result. Ask for approval waits for the
 user; Approve for me lets the agent review and confirm; Full access lets the
 agent act toward the user's goal without approval questions. This setting takes
 precedence over older per-action approval wording in this document.
@@ -103,7 +103,10 @@ the same building blocks every order uses:
    leverage must be proven at or below the ceiling.
    Use the release's thresholds or the owner's; Flusso adds none. A combined
    notional ceiling must also fit the two proposed rows together. Do not raise
-   the owner's ceilings or change account-wide leverage or margin settings.
+   the owner's ceilings while placing the hedge. When the owner asks for a
+   leverage ceiling, save the profile `maxLeverage` and the account
+   `perpetualCrossMaxLeverage` through `updateProfile`, then send the tighter
+   value as `conditions.maxLeverage`. Do not invent a venue's published maximum.
 4. **Optional timer**: use the same `placeAtUtc` on both orders when the owner
    requests coordinated dispatch, at most 20 seconds ahead. Dispatch is best
    effort, never atomic; venue arrival and fills can differ. Omit the timer for

@@ -1,62 +1,160 @@
 ---
 name: strategy-draft
-description: Turn an idea into a Flusso strategy, review it against account data, and test it in simulation. Use for drafting, validation, paper testing, and private publication.
+description: Drive the Flusso Strategy Builder end to end. Open a named or linked strategy or create one, plan it with the Builder planner, answer its questions, build and validate, fix blockers, run the simulation and backtest, start a paper run, and publish a sealed private version. Use whenever the user wants to create, revise, test or publish a strategy.
 ---
 
-# Flusso strategy draft
+# Flusso strategy builder
 
 ## Agent access level
 
 Follow [the saved account access level](../flusso/references/agent-access.md) for every action. Read the
-current `agentAccessMode` returned on each call. Ask for approval waits for the
+current `agentAccessMode` from `get_account_access` and every `act_in_flusso` result. Ask for approval waits for the
 user; Approve for me lets the agent review and confirm; Full access lets the
 agent act toward the user's goal without approval questions. This setting takes
 precedence over older per-action approval wording in this document.
 
+This skill drives the same Builder the user sees in Flusso. Plan turns, builds,
+runs and publication are writes: apply the level to each. Reads use
+`read_flusso`; writes use `act_in_flusso` with `operationId`, `pathParameters`
+(`id` is the account), `headers` and `body`. Writes take an `Idempotency-Key`
+of 8 to 160 visible ASCII characters: reuse it only to retry the same request.
+Exact bodies are in [Builder requests](references/builder-requests.md).
 
-Use this skill when the user asks to review their account and draft a strategy,
-including "Review my account data and help me draft a strategy for simulation."
+## 1. Connect to the strategy
 
-Call `list_flusso_capabilities` first and select an owned account. Read the
-connected venues, balances, and strategies already on the account before
-drafting, and use those facts in the brief. If a read is missing or stale, say
-so in the draft instead of inventing a balance or a position.
+1. Call `list_flusso_capabilities` and pick the owned account.
+2. A named strategy: `listCustomStrategies` with `exactName`. A link such as
+   `https://flusso.stream/app/studio/builder?strategy=<id>` carries the
+   `strategyId`. Two strategies with one name: ask which one.
+3. A new strategy: `saveCustomStrategyDraft` with `name` and a short `prompt`,
+   once, with one key. This creates a draft only. Change an existing draft
+   through plan turns, never by saving over it.
+4. Read `getCustomStrategyCapabilities`. Its venues show which market families
+   have a live stream (`liveStreamCapable`), history and paper trading.
 
-Give the procedure a distinct name. Write its ordered steps in Markdown. Identify
-the market and account reads, thresholds, freshness limits, sizing bounds, entry
-and exit conditions, and when to skip a run. Show the user the procedure before saving it. Then use the listed draft and
-validation tools. A rejected validation is not a saved strategy. Save only when
-the user asks to keep it, with one idempotency key for that same draft.
+## 2. Plan in the editor
 
-Simulation uses an existing owned immutable version and the canonical backtest
-tools. Follow the returned schema. A simulation result is not live performance
-and does not enable a schedule or a live strategy.
+Reuse the `planningSessionId` from `listCustomStrategies` when present, or call
+`createCustomStrategyPlanningSession` with `{ "strategyId": "<id>" }`: it
+returns the strategy's existing session if there is one, so it also resumes.
+Read `getCustomStrategyPlanningSession` for the history and `latestTurn`.
 
-Publishing a sealed private paper version, when that operation is listed,
-stores the paper definition. It does not start a runtime, enroll a subscriber,
-or place an order. Custom procedures run on the user's agent host. To schedule one,
-follow the [live schedule skill](../live-schedule/SKILL.md). Hosted execution is
-available for eligible catalog strategies on Pro and explicitly entitled accounts.
-A procedure never grants permission to submit an order.
+Send each instruction with `streamCustomStrategyPlanningTurn` (`id`,
+`sessionId`, body `{ "message": "..." }`), the planner the user chats with in
+the editor. It returns `{ data: <turn> }`:
 
-## Import research from YouTube or the web
+| `state` | Meaning | Next step |
+| --- | --- | --- |
+| `planning` | Plan still forming | Send the next instruction |
+| `needs_input` | `questions` are open | Answer the questionnaire |
+| `ready_to_build` | Plan is complete | Build & Validate |
+| `blocked` | Planner refused the request | Read `assistantMarkdown`, change the request |
 
-For “research this YouTube creator” or “import a strategy about this topic”, use the connected account’s Strategy Builder research operations. Follow its current access setting. Search and analysis use the account's normal usage allowance and Flow Credits.
+Name the market, the venue for each data source, the schedule, entries,
+exits, sizing, risk limits and when not to trade. A turn can take up to two
+minutes. If it times out, retry with the same key and message, or read the
+session and use `latestTurn`; never resend under a new key. The same key with
+a different message returns `idempotency_conflict`. Every turn rewrites the
+working draft and clears its last validation, so build again afterwards.
 
-1. Choose the owned account and target draft. Reuse its planningSessionId when listed. Otherwise open createCustomStrategyPlanningSession with the saved strategyId. For a new strategy, save the requested named draft with the normal draft tool first.
-2. For a creator, use searchCustomStrategyYoutubeChannels with the creator name, then use the returned channelId and channelUrl (the candidate’s url). For exact videos, use videoUrls. For web research, use webTopic with the customer’s topic or question.
-3. Call createCustomStrategyYoutubeImport with the owned planningSessionId and exactly one source choice. Keep the same idempotency key for a retry of the same request. Poll getCustomStrategyYoutubeImport with the returned importId, or use the listed cancel or retry operation when requested.
-4. Present the completed brief, cited public sources, conflicts and open rules. Research prepares a review. Seek the customer’s direction before incorporating it into a saved strategy or running a simulation.
+## 3. Answer the questionnaire
 
-## Tool reference
+Each question has an `id`, `prompt`, `rationale`, two or three `options` (one
+`recommended`) and accepts a custom answer. Ask the user when an answer
+changes money at risk, venue or size and they have not already said. Under
+Approve for me or Full access you may take the recommended option, and say so.
+Send every answer in one turn, in the editor's format:
 
-Before calling an operation, read [drafts, simulations and publication](../flusso/references/account-operations.md#drafts-simulations-and-publication)
-for the shared connection, confirmation, and request rules.
+```text
+Question 1: <prompt>
+- Question ID: <question id>
+- Selected option ID: <option id, or custom>
+- Answer: <option label>: <option description>
+```
 
-For “Build Strategy” on a completed import, call createCustomStrategyPlanningSession with reviewedImportId, buildReviewedImport=true and a stable Idempotency-Key. Read data.latestTurn for the actual saved plan, its cited rules and open questions.
+A custom answer is `- Answer: Custom direction: <text>`. When every question
+is answered and a plan exists, the state becomes `ready_to_build`.
 
-For a forward paper test discover `startCustomStrategyPaperRun` and
-`getCustomStrategyRuntimeEvents` for the same account and strategy.
-Use the published request schema and the validated revision. Retain the run ID,
-page through its events, and show the reported state, virtual fills and available
-performance figures together. An accepted start is not a completed test.
+## 4. Build & Validate
+
+Call `buildAndValidateCustomStrategy` (`id`, `strategyId`, a key, no body). It
+seals an immutable `version` with `contentSha256`. A blocked build still
+returns 200: read `status` and every `validationReport.diagnostics` entry
+whose `severity` is `error`. Explain each blocker in plain words, propose the
+fix, send it as a plan turn once agreed ("Replace the Forex rates source with
+OANDA EUR/USD quotes. Keep every other rule."), and build again.
+
+| Diagnostic | What it means | Fix through a plan turn |
+| --- | --- | --- |
+| `source.stream.unavailable` | The source venue has no live stream for that market, such as generic "Forex rates" | Use a stream venue: OANDA, Interactive Brokers or Saxo for FX |
+| `source.venue.unsupported` | The venue is not in the Builder catalogue | Pick a venue from the capabilities read |
+| `source.stream_kind.unsupported` | Wrong data type for that venue | Use a listed stream kind, such as candles or order book |
+| `graph.source.required`, `graph.condition.required`, `graph.action.required` | The plan is missing a part | Add the data source, rule or action |
+| `risk.required_for_live`, `broker.live.blocked` | Live trading is not allowed yet | Keep it paper, or add risk limits |
+| `action.credential.missing` | No synced trading connection for that venue | Connect the venue in Flusso first |
+
+## 5. Simulate, backtest and paper trade
+
+Pin `expectedStrategyVersion` to the built version on every run.
+
+- **Synthetic simulation**: `startCustomStrategyBacktest` with `sourceKind:
+  synthetic_scenario` and a complete scenario: a made-up BTC path, never history.
+- **Observed backtest**: `sourceKind: observed_replay`, a real
+  `dataManifestHash`, `instrumentIds: ["BTCUSDT"]`, a `venue`, `scenario: null`.
+  Take the manifest only from the user or an earlier observed run. With none,
+  say the observed backtest is not available yet.
+- **Paper run**: `startCustomStrategyPaperRun` runs the built version on live
+  market facts with virtual fills. An accepted start is not a finished test.
+- Poll `getCustomStrategyBacktest` with the `runId` every few seconds, backing
+  off, until `succeeded`, `failed`, `timed_out` or `cancelled`. Page events with
+  `getCustomStrategyRuntimeEvents` (`runId`, `afterSequence`). Stop a run with
+  `cancelCustomStrategyBacktest`.
+
+Report `status`, `quality` (`synthetic`, `observed` or `live`), any
+`terminalFailureReason` and the figures as returned. Review the result with
+the [backtest review skill](../backtest-review/SKILL.md) before trusting it.
+
+## 6. Publish a sealed version
+
+Read `listCustomStrategyVersions` and send `publishCustomStrategy` with
+`operationType: publish`, the exact `expectedStrategyVersion` and lowercase
+`expectedContentSha256` from that read. An AI connection may make only the
+first publication of a private paper version.
+
+Publishing stores the sealed version as the strategy's private definition. It
+**never** turns on live trading, starts a runtime or schedule, subscribes
+anyone or places an order. To turn it on, the owner enables it in Flusso or
+through `setStrategyDesiredState` in the [Flusso account skill](../flusso/SKILL.md);
+live mode needs its own confirmation. After an uncertain publish, read the
+versions before acting again. Rollback and deletion: [Builder requests](references/builder-requests.md).
+
+## Troubleshooting
+
+| Code | What to do |
+| --- | --- |
+| `idempotency_key_required`, `idempotency_conflict` | Send a stable key; a changed request needs a new key |
+| `custom_strategy_changed` | The draft changed elsewhere. Read the session and retry |
+| `custom_strategy_not_built`, `custom_strategy_not_validated` | Build & Validate first and clear every blocker |
+| `strategy_version_changed`, `strategy_content_changed` | Re-read versions and use the new pins |
+| `custom_strategy_already_published` | Publish the next version in Flusso itself |
+| `paper_market_binding_unavailable` | The market has no live facts for paper yet. Change the source or wait |
+| `historical_replay_unavailable`, `observed_replay_manifest_required` | No usable manifest. Run the synthetic simulation or a paper run |
+| `saved_strategy_limit_reached`, `strategy_builder_not_enabled`, `insufficient_credits`, `billing_account_on_hold` | A plan limit, credits or billing block the Builder. Report it; do not retry |
+| `strategy_planning_unavailable`, `strategy_planning_failed`, `assistant_rate_limited` | Wait, then retry with the same key and message |
+| `confirmation_name_mismatch` | Deletion needs the exact saved name |
+| `custom_strategy_cleanup_pending`, `execution_state_unavailable` | The runtime has not confirmed it stopped. Wait and retry; nothing was deleted |
+
+## Related skills
+
+Start from research with the [research skill](../research/SKILL.md); on a
+completed import, `createCustomStrategyPlanningSession` with `reviewedImportId`,
+`buildReviewedImport: true` and a key runs the first plan turn. Find ideas with
+[strategy ideas](../strategy-ideas/SKILL.md), test with [quant research](../quant-research/SKILL.md).
+
+## Example prompts
+
+- "Build a strategy that buys BTC on KuCoin when funding turns negative, then simulate it."
+- "Open my strategy 'EUR/USD breakout', fix the validation blocker and build it again."
+- "Answer the Builder's questions with the recommended options and build my draft."
+- "Start a paper run for 'ETH mean reversion' and tell me how it does."
+- "Publish the latest validated version of my strategy as a private paper version."

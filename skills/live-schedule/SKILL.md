@@ -1,6 +1,6 @@
 ---
 name: live-schedule
-description: Set up recurring Flusso checks or approved trading schedules using a documented strategy. Use for scheduled prompts, owner-approved futures management, recurring observations, and supported hourly Bitcoin buying.
+description: Set up a recurring check on the connected account.
 ---
 
 # Flusso live schedule
@@ -8,7 +8,7 @@ description: Set up recurring Flusso checks or approved trading schedules using 
 ## Agent access level
 
 Follow [the saved account access level](../flusso/references/agent-access.md) for every action. Read the
-current `agentAccessMode` returned on each call. Ask for approval waits for the
+current `agentAccessMode` from `get_account_access` and every `act_in_flusso` result. Ask for approval waits for the
 user; Approve for me lets the agent review and confirm; Full access lets the
 agent act toward the user's goal without approval questions. This setting takes
 precedence over older per-action approval wording in this document.

@@ -8,7 +8,7 @@ description: Review Flusso performance, returns, P&L, and reports over any reque
 ## Agent access level
 
 Follow [the saved account access level](../flusso/references/agent-access.md) for every action. Read the
-current `agentAccessMode` returned on each call. Ask for approval waits for the
+current `agentAccessMode` from `get_account_access` and every `act_in_flusso` result. Ask for approval waits for the
 user; Approve for me lets the agent review and confirm; Full access lets the
 agent act toward the user's goal without approval questions. This setting takes
 precedence over older per-action approval wording in this document.
@@ -17,6 +17,10 @@ precedence over older per-action approval wording in this document.
 Use this skill when the user asks how the account did. A typical question is
 "What's my performance over the past 30 days?" Other period questions use the
 same reads.
+
+To show the result as a chart in the conversation, use the
+[account charts skill](../account-charts/SKILL.md): `show_performance_chart`
+draws the same settled figures the Performance tab shows.
 
 Call `list_flusso_capabilities` first. Read the connected identity and choose
 an owned account. Performance is a read. Do not propose a trade, a schedule,

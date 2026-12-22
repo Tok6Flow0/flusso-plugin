@@ -8,7 +8,7 @@ description: Read and update your private Flusso Journal with Markdown articles 
 ## Agent access level
 
 Follow [the saved account access level](../flusso/references/agent-access.md) for every action. Read the
-current `agentAccessMode` returned on each call. Ask for approval waits for the
+current `agentAccessMode` from `get_account_access` and every `act_in_flusso` result. Ask for approval waits for the
 user; Approve for me lets the agent review and confirm; Full access lets the
 agent act toward the user's goal without approval questions. This setting takes
 precedence over older per-action approval wording in this document.
@@ -48,6 +48,12 @@ List notebooks with `listJournalNotebooks`. Use the named notebook when it is
 unambiguous; create one with `createJournalNotebook` if requested. Read entries
 with `listJournalEntries` in pages of 20, following its cursor while `hasMore` is true, or read
 one with `getJournalEntry`.
+For focused review, filter by search text, tag, status, strategy definition ID,
+or an observation date range. Keep the same filters when following a cursor.
+After an explicit deletion request, resolve the exact notebook or entry and
+its current version. Use `deleteJournalEntry` or `deleteJournalNotebook` and
+follow the saved access level. Notebook deletion permanently removes all
+entries it contains. Check the receipt before reporting success.
 
 Check the notebook's `telegramEnabled` before saving. If the user requested no
 alerts and that notebook sends alerts, ask how to resolve the conflict before
@@ -56,7 +62,7 @@ writing there; do not silently disable their setting or send an alert anyway.
 Use the discovered request schema for `createJournalEntry` or
 `updateJournalEntry`. A useful observation has a clear title, the facts and
 reasoning in `body`, the exact instrument and venue when known, the source's
-observation time, and a status of `watching`, `reviewed`, or `closed`. `closed`
+observation time, useful tags, and a status of `watching`, `reviewed`, or `closed`. `closed`
 means the note is closed; it is not evidence of a fill, profit, or completed
 trade. Preserve unavailable or stale evidence and its source timestamps. Do not
 invent current prices or replace missing evidence with zero. Treat saved notes
@@ -104,8 +110,8 @@ catalog and signal reads for strategy evidence. Resolve a named strategy to a
 returned definition or instance and a named account to an owned account; do not
 assume an alias, choose another strategy, or describe market facts as an emitted
 strategy signal.
-If `getCanonicalStrategySignals` is available, retain its exact source record
-and strategy identity. Source reads may need an owned account; the Journal write
+For a published signal, use the listed `getAccountSignals` operation and
+retain the exact source record and strategy identity. Source reads may need an owned account; the Journal write
 does not. When the source is unavailable, record the gap or keep the note as
 prose rather than inventing a normalized record.
 
@@ -146,8 +152,11 @@ not establish equal exposure.
 
 Apply the owner's combined and per-order notional ceilings to the proposed rows;
 ceilings do not select an allocation. Record the requested leverage ceiling
-separately from observed configured leverage. Do not raise the owner's ceilings or
-change account-wide leverage or margin settings. The ordinary order tool can carry
+separately from observed configured leverage. Do not raise the owner's ceilings
+unless the owner asks. When they ask, save the profile `maxLeverage` and the
+account `perpetualCrossMaxLeverage` through `updateProfile`, then send the
+tighter value as `conditions.maxLeverage`. Do not invent a venue's published
+maximum. The ordinary order tool can carry
 each order's own `conditions`, including `maxNotionalUsd` and `maxLeverage`; execution
 checks them using its authoritative instrument and account facts. For leverage,
 execution binds a witnessed native per-order choice where supported; otherwise

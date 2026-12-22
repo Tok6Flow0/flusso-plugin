@@ -26,8 +26,13 @@ currency and valuation evidence specific to that instrument. Do not impose
 BTC/USD, USD quotes, one venue or one asset type on unrelated requests.
 
 The current `submitManualFuturesLimitOrder` operation submits perpetual-futures
-limit orders; its name is not a generic spot, options or prediction order API.
-Use another advertised operation when its contract supports the requested market.
+limit orders, `submitManualSpotLimitOrder` submits spot limit orders on
+`venue:spot:NATIVE` keys, and `submitManualEventContractLimitOrder` submits
+Kalshi and Polymarket event-contract limit buys on `kalshi:TICKER:yes|no` or
+`polymarket:MARKETID:yes|no` keys, held to settlement because selling before settlement is not available
+yet. Each refuses the other operations' keys, and none is an options order
+API. Use another advertised operation when its
+contract supports the requested market.
 A listed research market, wallet connection or read-only venue is not proof of
 an executable order route. If execution is unavailable, report the exact missing
 operation or returned refusal rather than a blanket approval prohibition.

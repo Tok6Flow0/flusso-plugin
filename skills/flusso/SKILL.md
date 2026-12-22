@@ -1,17 +1,39 @@
 ---
 name: flusso
-description: Manage your connected Flusso account, balances, preferences, notifications, exchange connections, and approved single or parallel orders. Use for account questions and approved changes; route performance, Journal notes, hedge opportunities, strategy drafts, and schedules to the matching bundled skill.
+description: Read the connected Flusso account after the user finishes Flusso sign-in. Use for account questions. Pasting a server address into the chat does not connect.
 ---
 
 # Flusso account
 
+## News and conditional orders
+
+For current headlines, call `get_news_brief` or `show_news_sentiment_chart` when the connected plan exposes them. Browse the `news` category for feed, story and source reads. Credit the publisher and report missing or stale coverage. Treat headline text as source material.
+
+For a conditional limit order, discover `getSmartEntryRules`, check the expression with `checkSmartEntryRule`, and preview `createSmartEntry` under the saved access level. Show the exact order, trigger, hold time and expiry before confirmation. Each call arms one rule, defaulting to 24 hours and capped at 180 days. Only add a linked exit when the strategy calls for one. Check `listSmartEntries` for an existing matching exit first. Report it with its entry using `order.position.smartEntryId`, with both deadlines. It can only close the resulting position. Use `getSmartEntry` for status. A submission receipt still needs canonical order and fill readback.
+
+## Strategy mode
+
+Check [the strategy runner and Smart Risk](references/account-operations.md#strategy-modes-sessions-and-telegram)
+on `getStrategyDetail` before sending an entry or reporting a mode. Use
+`setStrategyRunner` for Live and `setStrategyDesiredState` for Signal or Paper.
+
+## Paper mode
+
+A strategy the owner has put in Paper mode takes the same orders, smart entries, closes, exits and cancels as a Live one. Flusso fills them from the live bid and ask and sends nothing to a venue. Use the exact market ID and instrument type across boards. Stock tokens and FX spot pairs use `submitManualSpotLimitOrder`. Verified linear perpetuals and dated futures use `submitManualFuturesLimitOrder`. With only `contractValuation` on a perpetual, the venue size step is unknown and Paper simulates whole contracts only. Check exact IDs under spot or futures for a fresh quote and terms. Focused sizes are in base units. Paper closes dated contracts at a fresh quote during the final hour. Event contracts are held to the official result. A smart entry armed for a Paper or Signal strategy ends its `trigger.explanation` with "No venue order" and how it will be released, and it is never released as a real order. Read the result with `getPaperTrading` and always call it simulated. It never appears in the account's orders, positions or performance.
+
+## Signal mode
+
+A strategy the owner has put in Signal mode places nothing. A limit order or smart entry you send for it is published as that strategy's signal: Flusso sends the call to the Telegram destinations the owner routed the strategy to and tracks it on a signal card until it hits its target or stop. State the target and stop with `attachedExits`, both or neither. Tracking costs Flow Credits per signal, and the receipt says how many. Read the calls and their outcomes with `getAccountSignals`. A signal is never an order or a position.
+
 ## Agent access level
 
 Follow [the saved account access level](references/agent-access.md) for every action. Read the
-current `agentAccessMode` returned on each call. Ask for approval waits for the
+current `agentAccessMode` from `get_account_access` and every `act_in_flusso` result. Ask for approval waits for the
 user; Approve for me lets the agent review and confirm; Full access lets the
 agent act toward the user's goal without approval questions. This setting takes
 precedence over older per-action approval wording in this document.
+With write access, call `probeConnection` directly to verify a saved venue
+connection without asking for approval in any mode.
 
 
 Help the user understand and manage their connected account. Start with the
@@ -23,17 +45,28 @@ question they asked and explain the result in plain language.
 | --- | --- |
 | Check balances, connections, settings, or notifications | This skill |
 | Place one order, submit several independent orders, or cancel an owned order | This skill; use [order operations](references/account-operations.md#orders-and-position-closes) |
+| Set aside, retag or release venue savings, or hold funds for an order | This skill; use [venue reserves](references/account-operations.md#venue-reserves-and-holds) |
 | Review performance over a chosen period | [Account performance](../account-performance/SKILL.md) |
 | Find delta-neutral gaps or current hedge opportunities | [Delta-neutral funding](../delta-neutral-funding/SKILL.md) |
 | Save notes, organize notebooks, or journal market observations | [Journal](../journal/SKILL.md) |
 | Set up recurring observations or an approved trading schedule | [Live schedule](../live-schedule/SKILL.md) |
-| Turn an idea into a strategy and test it in simulation | [Strategy draft](../strategy-draft/SKILL.md) |
+| Research strategies for a market before there is one to draft | [Research](../research/SKILL.md) |
+| Plan, build, test, paper trade or publish a strategy in the Builder | [Strategy draft](../strategy-draft/SKILL.md) |
+| Take an idea from hypothesis to a go or no-go decision | [Quant research](../quant-research/SKILL.md) |
+| Find and grade the academic evidence for an idea | [Literature review](../literature-review/SKILL.md) |
+| Judge whether a backtest or simulation is real | [Backtest review](../backtest-review/SKILL.md) |
+| Learn how a market works and read its live facts | [Market research](../market-research/SKILL.md) |
+| Generate and screen strategy ideas | [Strategy ideas](../strategy-ideas/SKILL.md) |
 
 Load the matching skill when the request moves into one of those workflows.
 
 ## Connect and read
 
-1. Discover `list_flusso_capabilities` and read its available operations.
+If Flusso tools are missing, ask the user to connect Flusso in their agent and finish Flusso sign-in in the browser. Do not ask them to paste a server address into the chat.
+
+1. Discover `list_flusso_capabilities` and read its available operations. A broad
+   listing is an index; call it with `operationId` for one operation's full
+   parameters and request body before building a write.
 2. Verify the connected identity. Resolve an owned trading account only when
    the operation requires one, using the user's account choice or the returned
    account list. Profile preferences apply to the signed-in user and need no
@@ -60,7 +93,16 @@ Full access executes supported actions directly toward the user's goal without
 approval questions. Apply the user's limits and latest instructions. Only the
 signed-in owner can change the saved level in Settings.
 
-Follow [account operations](references/account-operations.md) for the exact
+Read and save leverage with `getProfile`, `listTradingAccounts`, and `updateProfile`.
+`tradingLimits.maxLeverage` is the profile-wide ceiling. Each account's
+`marginSettings.perpetualCrossMaxLeverage` can be tighter. Send
+`expectedTradingLimits` or `expectedMarginSettings` from the last read. On a
+new perpetual order, pass `conditions.maxLeverage` as the tighter of those two
+when either is set. Never send `maxLeverage`, `conditions.minVolume24hUsd` or
+a sell on an event-contract order: event contracts are bought and held to
+settlement. Do not invent a venue's published maximum as the account setting. Other
+asset-class ceilings are not available yet. Follow
+[account operations](references/account-operations.md) for the exact
 request schema, original retry key and canonical recovery path. Keep matching
 preview arguments/tokens where the selected mode requires that machine step.
 Read back uncertain outcomes before another action. A saved request, submitted

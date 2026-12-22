@@ -1,6 +1,6 @@
 ---
 name: live-schedule
-description: Set up recurring Flusso checks or approved trading schedules using a documented strategy. Use for scheduled prompts, owner-approved futures management, recurring observations, and supported hourly Bitcoin buying.
+description: Set up a recurring check on the connected account.
 ---
 
 # Flusso live schedule
@@ -8,7 +8,7 @@ description: Set up recurring Flusso checks or approved trading schedules using 
 ## Agent access level
 
 Follow [the saved account access level](../flusso/references/agent-access.md) for every action. Read the
-current `agentAccessMode` returned on each call. Ask for approval waits for the
+current `agentAccessMode` from `get_account_access` and every `act_in_flusso` result. Ask for approval waits for the
 user; Approve for me lets the agent review and confirm; Full access lets the
 agent act toward the user's goal without approval questions. This setting takes
 precedence over older per-action approval wording in this document.
@@ -36,6 +36,21 @@ For a schedule that watches markets and saves observations in a notebook, use
 the [Journal skill](../journal/SKILL.md). Include the owner's notebook and market
 scope in the scheduled prompt. Authorized Journal writes retain previews and
 matching tokens and do not require a trading policy.
+
+## Publish the strategy brief
+
+Include this step in schedules that run an installed strategy. Read its account,
+`strategyDefinitionId` and `strategyInstanceId` from the owned strategy binding.
+Pass its definition ID as `strategy` on calls that accept it.
+
+Before finishing each decision, including a decision to skip a trade, call
+`act_in_flusso` with `operationId: appendStrategyUpdate`. Set `pathParameters.id`
+to the account ID and include both strategy IDs in the body. In `overview`,
+summarize what happened and what you’re watching. On the first run of the
+local day, or when requested in `strategyBriefDue`, add yesterday’s `recap`
+and tomorrow’s `outlook` with `recapDay` and `outlookDay` in YYYY-MM-DD
+format. Each section allows 360 characters. Use a fresh `Idempotency-Key`
+for each brief, reuse it on retry, and verify the returned saved sections.
 
 ## A strategy the host should keep reading
 

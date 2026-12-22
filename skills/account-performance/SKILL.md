@@ -8,7 +8,7 @@ description: Review Flusso performance, returns, P&L, and reports over any reque
 ## Agent access level
 
 Follow [the saved account access level](../flusso/references/agent-access.md) for every action. Read the
-current `agentAccessMode` returned on each call. Ask for approval waits for the
+current `agentAccessMode` from `get_account_access` and every `act_in_flusso` result. Ask for approval waits for the
 user; Approve for me lets the agent review and confirm; Full access lets the
 agent act toward the user's goal without approval questions. This setting takes
 precedence over older per-action approval wording in this document.
@@ -17,6 +17,10 @@ precedence over older per-action approval wording in this document.
 Use this skill when the user asks how the account did. A typical question is
 "What's my performance over the past 30 days?" Other period questions use the
 same reads.
+
+To show the result as a chart in the conversation, use the
+[account charts skill](../account-charts/SKILL.md): `show_performance_chart`
+draws the same settled figures the Performance tab shows.
 
 Call `list_flusso_capabilities` first. Read the connected identity and choose
 an owned account. Performance is a read. Do not propose a trade, a schedule,
@@ -27,6 +31,47 @@ On the ChatGPT connection, `get_portfolio_snapshot` takes the same window.
 For the past 30 days that is `windowStartUtc` only. Its performance resource
 is that period. Balances, positions, reconciliation and integrity stay
 current observations.
+
+## Answer dashboard questions
+
+For "where am I versus expectations?" start with this `read_flusso` call.
+Use the selected account and the dashboard's display time zone.
+
+```json
+{
+  "operationId": "getTradingAccountResource",
+  "pathParameters": { "id": "<accountId>", "resource": "performance-series" },
+  "query": { "dashboard": "overview", "timeZone": "America/Barbados", "window": "30d", "horizon": "90d" }
+}
+```
+
+Read current equity and venue coverage from `current30d.balance`. Report the
+rolling marked result in `current30d.performance` separately from `settled`.
+Compare `outlook.onTrack.latest.actual` with p50 and p5–p95 on the same date
+in `onTrack.unit`. These are cumulative results over days held out of the
+simulation. They cannot establish an archived balance target. Never substitute
+breakeven, today's projection or a missing historical observation for one.
+
+To find contributors, read `getStrategyPolicy` and repeat the overview with
+`scopeType: "instance"`, `scopeId` set to the installed strategyInstanceId and
+its exact `strategyDefinitionId`. Compare the same window, coverage, activity,
+fees and funding. Strategy scopes can overlap. For manual performance use
+`scopeType: "manual"` and `scopeId: "manual"`. A residual does not identify
+manual trades. On settlement rows `strategyIdentitySource: "account_strategy_list"`
+means an unambiguous legacy code and lane match.
+
+For one chart, select its `dashboard` name. Send only the applicable selectors.
+
+| Question | Dashboard selections | Optional selector |
+| --- | --- | --- |
+| Performance, daily ledger, cumulative results or observed portfolio values | `performance`, `calendar`, `curve`, `equity` | `window` of `24h`, `7d`, `30d`, `90d`, `ytd`, `1y` or `all` |
+| Simulation, fan, terminal changes, goal odds, sample paths, drawdown, chance of gains and highs | `projections`, `fan`, `outcomes`, `goals`, `paths`, `drawdown`, `probabilities` | `horizon` of `30d`, `90d`, `6m` or `1y` |
+| Actual versus simulated, monthly outlook and risk | `onTrack`, `monthly`, `ranges`, `lossLimits`, `sizing`, `stress` | None |
+
+Use `nextOffset` as `offset` for older calendar, curve or equity points.
+`simulation.paths` counts all simulated paths. Only a sample is plotted.
+Fan and sampled levels use `simulation.unit`. Terminal changes are differences.
+For exact custom periods, omit the dashboard selectors and follow the window rules below.
 
 ## Read the period they asked for
 

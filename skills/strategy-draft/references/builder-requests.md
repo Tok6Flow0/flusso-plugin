@@ -28,7 +28,7 @@ Only then repeat the same operation, path, headers and body with the returned
 | `listCustomStrategies` (read) | `id`; query `exactName` | none |
 | `getCustomStrategyCapabilities` (read) | `id` | none |
 | `saveCustomStrategyDraft` | `id` | `{ "name": "EUR/USD breakout", "prompt": "Trade the London open breakout on EUR/USD." }` |
-| `createCustomStrategyPlanningSession` (fork a Library idea) | `id` | `{ "libraryStrategyId": "delta_neutral_funding" }` |
+| `createCustomStrategyPlanningSession` (fork one of Flusso's own Community strategies) | `id` | `{ "libraryStrategyId": "delta_neutral_funding" }` |
 | `createCustomStrategyPlanningSession` (fork a Community repository) | `id` | `{ "sourceRepository": "owner/name" }` |
 | `createCustomStrategyPlanningSession` (resume a saved strategy) | `id` | `{ "strategyId": "<strategyId>" }` |
 | `getCustomStrategySource` (read) | `id`, `strategyId` | none |

@@ -44,8 +44,8 @@ conditions independently.
 ## Read the exact published strategy
 
 Use this workflow to evaluate or run an existing strategy release. For
-independent revisions, [fork the Library idea in Builder](../../strategy-draft/SKILL.md#1-connect-to-the-strategy)
-and keep its new strategy ID. Following an idea in the Library alone does
+independent revisions, [fork the Community strategy in Builder](../../strategy-draft/SKILL.md#1-connect-to-the-strategy)
+and keep its new strategy ID. A fork alone does
 not authorize trading. A pair the owner names directly ("long BTC on Bybit, short on
 KuCoin") is a manual hedge and does not need the release artifact.
 

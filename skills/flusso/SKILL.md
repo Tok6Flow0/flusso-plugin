@@ -74,7 +74,7 @@ If Flusso tools are missing, ask the user to connect Flusso in their agent and f
 3. Use the advertised tool and returned schema. Before calling it, read the
    relevant section of [account operations](references/account-operations.md).
    It covers connection setup, history and reports, account changes, orders,
-   Library, saved chats, strategies, sessions, Telegram, and briefings.
+   Library signals, saved chats, strategies, sessions, Telegram, and briefings.
 4. Lead with the requested result. Keep its units, period, source timestamps,
    and quality. Missing or stale values remain visible and unavailable.
 

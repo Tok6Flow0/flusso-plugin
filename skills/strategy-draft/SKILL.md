@@ -1,6 +1,6 @@
 ---
 name: strategy-draft
-description: Drive the Flusso Strategy Builder end to end. Open a named or linked strategy, fork a Library idea or create a strategy, plan it with the Builder planner, answer its questions, build and validate, fix blockers, run the simulation and backtest, start a paper run, and publish a sealed version for the account. Use whenever the user wants to create, revise, test or publish a strategy.
+description: Drive the Flusso Strategy Builder end to end. Open a named or linked strategy, fork a Community strategy or create a strategy, plan it with the Builder planner, answer its questions, build and validate, fix blockers, run the simulation and backtest, start a paper run, and publish a sealed version for the account. Use whenever the user wants to create, revise, test or publish a strategy.
 ---
 
 # Flusso strategy builder
@@ -26,14 +26,14 @@ Exact bodies are in [Builder requests](references/builder-requests.md).
 2. A named strategy: `listCustomStrategies` with `exactName`. A link such as
    `https://flusso.stream/app/studio/builder?strategy=<id>` carries the
    `strategyId`. Two strategies with one name: ask which one.
-3. To fork a Library idea, read `getStrategyDefinitions` for that account.
-   Pass the listed idea's exact `strategyId` as `libraryStrategyId` to
+3. To fork one of Flusso's own Community strategies, read
+   `getStrategyDefinitions` for that account. Pass the listed strategy's exact
+   `strategyId` as `libraryStrategyId` to
    `createCustomStrategyPlanningSession` with one stable Idempotency-Key.
    Verify `data.accountId`, `data.strategyId`, `data.sessionId` and
    `data.latestTurn.plan`. Reuse that new strategy and session for revisions.
-   Following an idea in the Library simply tracks updates. Neither action
-   changes a running strategy or grants permission to trade.
-   To fork a Community repository instead, send only
+   A fork never changes a running strategy or grants permission to trade.
+   To fork any other Community repository, send only
    `{ "sourceRepository": "owner/name" }` with one stable Idempotency-Key. It
    must be listed in Community; a URL is refused. The answer has
    `data.strategyId` and `data.sessionId` and no `latestTurn`: the draft holds

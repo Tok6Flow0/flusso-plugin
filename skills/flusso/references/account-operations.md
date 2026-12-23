@@ -712,17 +712,18 @@ remain unavailable.
 Source package updates and discovered capabilities do not establish that a host has
 installed this skill, that the backend adopted the source, or that a live trade succeeded.
 
-## Library and saved conversations
+## Library signals and saved conversations
 
-For Library performance, use the existing `getLibrarySignalPerformance` read
-with the exact `strategyId` of a Library idea from `getStrategyDefinitions`. This connection
+For Library signal performance, use the existing `getLibrarySignalPerformance` read
+with the exact `strategyId` of one of Flusso's own Community strategies from
+`getStrategyDefinitions`. This connection
 returns the first 50 trades per strategy unless you set `tradeLimit` from 1 to
 500. Continue using the returned `tradePage.nextCursor` unchanged as
 `tradeCursor` for the same strategy and the same limit. Whole-book windows and
 cohorts remain on every page; the trades are only that declared page.
 `tradesTruncated` includes all trades outside it, including previous pages.
 Retrieve all pages from one `asOfUtc` before claiming complete history. On
-`409`, restart without the cursor and never merge snapshots. A missing idea
+`409`, restart without the cursor and never merge snapshots. A missing strategy
 returns unavailable, never zero.
 
 A trade `status` is only `open`, `won`, `lost`, or `settled`. `won` is a
@@ -731,9 +732,9 @@ voided event contract, not a win or a loss. A stated horizon does not close a
 directional watch, and a null return is unavailable, not zero. These figures
 measure Library signals. Use account records for fills and P&L.
 
-Following an idea in the Library shows its latest version without changing a
-running strategy. To customize one, [fork it in Builder](../../strategy-draft/SKILL.md#1-connect-to-the-strategy)
-and use the returned custom strategy ID for future edits.
+To customize one of Flusso's own Community strategies, [fork it in Builder](../../strategy-draft/SKILL.md#1-connect-to-the-strategy)
+and use the returned custom strategy ID for future edits. A fork never changes
+a running strategy.
 
 Use listed `getStudioChats` to discover the selected owned account's retained
 regular Studio chats. It returns at most 80 chats, with the existing bounded
@@ -964,7 +965,7 @@ connection signs in to Flusso; it does not grant Sign in with ChatGPT, ChatGPT
 history access or ChatGPT-plan inference inside Flusso.
 
 Use the public share token with the named `get_signal_card` tool to show a
-Library card directly in the conversation. Preserve its image and source link.
+Library signal card directly in the conversation. Preserve its image and source link.
 For strategy cleanup discover `deleteCustomStrategy` and for an earlier draft
 discover `rollbackCustomStrategy`. Bind the exact owned identifiers and version
 or name before acting. Re-read the roster or version history after a mutation.

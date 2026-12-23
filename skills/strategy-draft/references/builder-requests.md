@@ -29,7 +29,11 @@ Only then repeat the same operation, path, headers and body with the returned
 | `getCustomStrategyCapabilities` (read) | `id` | none |
 | `saveCustomStrategyDraft` | `id` | `{ "name": "EUR/USD breakout", "prompt": "Trade the London open breakout on EUR/USD." }` |
 | `createCustomStrategyPlanningSession` (fork a Library idea) | `id` | `{ "libraryStrategyId": "delta_neutral_funding" }` |
+| `createCustomStrategyPlanningSession` (fork a Community repository) | `id` | `{ "sourceRepository": "owner/name" }` |
 | `createCustomStrategyPlanningSession` (resume a saved strategy) | `id` | `{ "strategyId": "<strategyId>" }` |
+| `getCustomStrategySource` (read) | `id`, `strategyId` | none |
+| `setCustomStrategySourceFollow` | `id`, `strategyId` | `{ "followEnabled": false }` |
+| `markCustomStrategySourceSeen` | `id`, `strategyId` | none |
 | `getCustomStrategyPlanningSession` (read) | `id`, `sessionId` | none |
 | `streamCustomStrategyPlanningTurn` | `id`, `sessionId` | `{ "message": "<instruction or answers>" }` |
 | `buildAndValidateCustomStrategy` | `id`, `strategyId` | none |

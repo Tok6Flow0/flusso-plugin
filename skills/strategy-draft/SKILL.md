@@ -139,6 +139,9 @@ Read the working draft with `listCustomStrategies`. To edit it, send its UUID in
 `saveCustomStrategyDraft.body.id` and copy its exact `updatedAtUtc` into
 `expectedUpdatedAtUtc`. Save the revised procedure or graph with a fresh
 caller key. If the draft changed, read it again and merge the intended edits.
+Send the flow chart as `graph.flow` when the logic changes, so the chart and the
+rules agree. The format, an example and each refusal are in
+[Strategy flow chart](references/strategy-flow.md).
 
 Build with `buildAndValidateCustomStrategy`, read `listCustomStrategyVersions`,
 and publish the exact version and lowercase content SHA-256 with
@@ -155,6 +158,7 @@ write, read the owned draft and immutable versions before retrying.
 | `idempotency_key_required`, `idempotency_conflict` | Send a stable key; a changed request needs a new key |
 | `custom_strategy_changed` | The draft changed elsewhere. Read the session and retry |
 | `custom_strategy_not_built`, `custom_strategy_not_validated` | Build & Validate first and clear every blocker |
+| `strategy_flow_invalid` | The flow chart breaks a rule or contradicts the strategy. Nothing was saved. Fix each numbered point, or leave `graph.flow` out |
 | `strategy_version_changed`, `strategy_content_changed` | Re-read versions and use the new pins |
 | `custom_strategy_already_published` | Publish the next version in Flusso itself |
 | `paper_market_binding_unavailable` | The market has no live facts for paper yet. Change the source or wait |

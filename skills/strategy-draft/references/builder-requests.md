@@ -45,6 +45,7 @@ separate draft. Keep the returned `data.strategyId` and `data.sessionId`.
 
 `saveCustomStrategyDraft` takes `name` (up to 160 characters) and `prompt` (up
 to 20,000). For an existing draft, include `id` and `expectedUpdatedAtUtc`. A text-only edit keeps the existing graph. Supply `graph` when revising its declarative rules.
+`graph.flow` is the strategy's flow chart: see [Strategy flow chart](strategy-flow.md).
 
 `streamCustomStrategyPlanningTurn` takes `message` (1 to 20,000 characters) and
 an optional `youtubeImportId` naming a completed research import in the same

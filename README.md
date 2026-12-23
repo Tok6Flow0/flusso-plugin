@@ -9,7 +9,7 @@ agent act toward the user's goal without approval questions. This setting takes
 precedence over older per-action approval wording in this document.
 
 
-Version `0.1.98` connects your Flusso account to ChatGPT,
+Version `0.1.99` connects your Flusso account to ChatGPT,
 Claude, and other compatible AI agents. Check performance, explore opportunities,
 research markets with academic evidence, record observations in your private
 Journal, and build, test and publish a strategy in the Strategy Builder.
@@ -24,6 +24,10 @@ listing is a short index, with full schemas for one `operationId`; and reads
 leave out pipeline provenance unless the agent asks `read_flusso` for
 `detail: "full"`.
 
+A strategy now carries its flow chart as data. Your agent can write it with the
+draft: inputs, decisions with named outcomes, parallel lanes and outputs. See
+[Strategy flow chart](skills/strategy-draft/references/strategy-flow.md).
+
 Choose Ask for approval, Approve for me or Full access in Flusso Settings → AI connections → Agent access. That saved level governs account actions and trading schedules within your goal and limits. Your connected account, plan, and approved access determine
 which operations are available.
 
@@ -32,7 +36,7 @@ publication or a completed live trade. Verify the installed host separately.
 
 ### Install the plugin
 
-[Download the portable plugin](https://flusso.stream/downloads/flusso-0.1.98.zip)
+[Download the portable plugin](https://flusso.stream/downloads/flusso-0.1.99.zip)
 or clone this repository. Keep the hidden host files when extracting it.
 Choose your [client](#package-and-connection), sign in to Flusso and try a
 [prompt from the skills catalog](skills/CATALOG.md). Each person connects

@@ -824,6 +824,8 @@ Read the working draft with `listCustomStrategies`. To edit it, send its UUID in
 `saveCustomStrategyDraft.body.id` and copy its exact `updatedAtUtc` into
 `expectedUpdatedAtUtc`. Save the revised procedure or graph with a fresh
 caller key. If the draft changed, read it again and merge the intended edits.
+`graph.flow` carries the strategy's flow chart. Its format, an example and each
+refusal are in [Strategy flow chart](../../strategy-draft/references/strategy-flow.md).
 
 Build with `buildAndValidateCustomStrategy`, read `listCustomStrategyVersions`,
 and publish the exact version and lowercase content SHA-256 with

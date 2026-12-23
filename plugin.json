@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "flusso",
-  "version": "0.1.97",
+  "version": "0.1.98",
   "description": "Use your AI agent to check performance, research markets, build and test strategies, journal observations, and run approved schedules with Flusso.",
   "author": {
     "name": "Flusso",

@@ -500,8 +500,11 @@ event-contract buy that came from this owner's own order with
 `cancelTradingAccountOrder`; an order placed directly on Kalshi or Polymarket
 is refused as `order_lineage_unavailable`.
 
-An answered read, a change carried out, or a change whose outcome is unknown uses
-1 Flow Credit; a refused or failed operation uses none; a retry of the same request
+A read costs 1 Flow Credit per 20 answered reads, charged when the twentieth
+lands. An action that changes something costs 1 Flow Credit when it is carried
+out or its outcome is unknown. Flusso decides which a call is from the
+operation it ran, not from anything the call says. A refused or failed
+operation uses none; a retry of the same request
 with its original Idempotency-Key within 24 hours is not charged again where the
 operation's replayBehavior is `same_request_or_reject`. Any other write is charged
 each time it is carried out. The Flow Credits balance is two parts that add up: included

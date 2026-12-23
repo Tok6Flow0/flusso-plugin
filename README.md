@@ -9,7 +9,7 @@ agent act toward the user's goal without approval questions. This setting takes
 precedence over older per-action approval wording in this document.
 
 
-Version `0.1.94` connects your Flusso account to ChatGPT,
+Version `0.1.95` connects your Flusso account to ChatGPT,
 Claude, and other compatible AI agents. Check performance, explore opportunities,
 research markets with academic evidence, record observations in your private
 Journal, and build, test and publish a strategy in the Strategy Builder.
@@ -32,7 +32,7 @@ publication or a completed live trade. Verify the installed host separately.
 
 ### Install the plugin
 
-[Download the portable plugin](https://flusso.stream/downloads/flusso-0.1.94.zip)
+[Download the portable plugin](https://flusso.stream/downloads/flusso-0.1.95.zip)
 or clone this repository. Keep the hidden host files when extracting it.
 Choose your [client](#package-and-connection), sign in to Flusso and try a
 [prompt from the skills catalog](skills/CATALOG.md). Each person connects

@@ -77,7 +77,7 @@ returns as a lead to check, not as a fact about the user's account or venues.
 and stored with the account. A `webTopic` import searches scholarly sources
 first and leaves out blogs; phrase the topic in academic terms ("time-series
 momentum in cryptocurrency" rather than "best crypto trend strategy"). It uses
-the account's weekly allowance and Flow Credits, so say that before you start
+the account's Flow Credits (included credits first, then additional), so say that before you start
 and follow the access level.
 
 1. Reuse the draft the user chose, or an earlier research draft for the same

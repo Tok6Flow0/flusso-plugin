@@ -504,8 +504,11 @@ An answered read, a change carried out, or a change whose outcome is unknown use
 1 Flow Credit; a refused or failed operation uses none; a retry of the same request
 with its original Idempotency-Key within 24 hours is not charged again where the
 operation's replayBehavior is `same_request_or_reject`. Any other write is charged
-each time it is carried out. Credits come from the owner's weekly
-allowance, then from prepaid Flow Credits they have turned on. Listing
+each time it is carried out. The Flow Credits balance is two parts that add up: included
+credits (the plan's weekly allowance, replaced at each reset) and additional
+credits (bought or awarded, never reset, never expire). Included credits are
+spent first, then additional credits the owner turned on. `getBilling`
+states both in `summary.flowCredits`. Listing
 capabilities, reading account access and previewing a change use none. That is what limits a connected
 AI or app. No paid plan sets a daily cap on orders, so do not count or ration
 them. Orders the owner places in Flusso itself are not

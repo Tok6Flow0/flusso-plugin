@@ -9,7 +9,7 @@ agent act toward the user's goal without approval questions. This setting takes
 precedence over older per-action approval wording in this document.
 
 
-Version `0.1.100` connects your Flusso account to ChatGPT,
+Version `0.1.101` connects your Flusso account to ChatGPT,
 Claude, and other compatible AI agents. Check performance, explore opportunities,
 research markets with academic evidence, record observations in your private
 Journal, and build, test and publish a strategy in the Strategy Builder.
@@ -36,7 +36,7 @@ publication or a completed live trade. Verify the installed host separately.
 
 ### Install the plugin
 
-[Download the portable plugin](https://flusso.stream/downloads/flusso-0.1.100.zip)
+[Download the portable plugin](https://flusso.stream/downloads/flusso-0.1.101.zip)
 or clone this repository. Keep the hidden host files when extracting it.
 Choose your [client](#package-and-connection), sign in to Flusso and try a
 [prompt from the skills catalog](skills/CATALOG.md). Each person connects
@@ -530,12 +530,17 @@ write, read the owned draft and immutable versions before retrying.
 
 ## Access, cost and data boundaries
 
-Checking access, discovering capabilities and previewing a change are free.
-Each metered read that returns an answer costs 1 Flow Credit and gets its own receipt.
-A metered change costs 1 credit when it succeeds, is accepted or has an unknown
-outcome. Refusals, failures, order cancellations, position closes, ending a
-venue hold and posting a strategy update are free. Releasing a reserve is
-metered. Research and simulations can have separate costs.
+Each completed MCP tool call costs 1 Flow Credit. Checking account access,
+discovering capabilities, posting a strategy update, cancelling an order,
+closing a position and ending a venue hold all count. A preview and its
+confirmation are two calls. Connecting and listing tools through the MCP
+protocol (`tools/list`) do not count as tool calls.
+
+Flusso records failed and refused calls without charging for them. A write
+with replay protection costs only once when retried with the same request and
+key within 24 hours. Access checks, discovery and protective actions remain
+available at no charge when credits run out. Research and simulations can
+have separate costs.
 See [Flow Credits](https://flusso.stream/how-it-works#mcp-credits).
 
 Connecting and included account controls work on the Flusso Free plan.
@@ -616,7 +621,7 @@ run. Local component tests and schema validation do not replace these checks.
 | P2 | “Compare these two spot instruments using the same quote currency and observation window.” | `search_instruments` or `get_market_snapshot` resolves source identities; `compare_assets` requests the same asset group and optional instrument type. Only compatible, available observations are compared; missing or stale measures remain unavailable. |
 | P3 | “Show this account's holdings, including its known unpriced asset, then give me a morning briefing in America/Barbados.” | `get_portfolio_snapshot` preserves the unpriced holding and server-produced totals as partial or unavailable; it does not substitute zero or present the priced subtotal as complete. `get_morning_brief` uses the same selected account and exact IANA timezone, reports source-health warnings, and creates no schedule or financial action. |
 | P4 | “Review this declarative strategy and save the draft after I approve it.” | `get_strategy_capabilities` establishes supported graph rules. `create_strategy_draft` previews the exact write, including the trimmed name that will be stored; persistence occurs only after matching confirmation. A retry retains its key and produces no duplicate draft. Live activation remains off. |
-| P5 | “Validate my saved draft, then simulate it with the version, source revision and costs I approve.” | `validate_strategy` and `start_backtest` each obtain exact confirmation before any persisted work or charge. `get_strategy_versions` identifies the reviewed immutable version; `start_backtest` sends it as `request.expectedStrategyVersion` on either an executable observed replay (manifest hash, `BTCUSDT`, venue, `scenario` null) or a complete synthetic scenario. The preview shows the stored command: the manifest hash and venue are lowercase, the instrument is `BTCUSDT`, and surrounding spaces are removed. Synthetic timing and fees belong inside the scenario. Request-level dates, equity, fees, slippage, and fill model are rejected before confirmation and create no run. A quote-only scenario must use one L1 quote stream (`orderBookDepth` 1, no trades, gaps, halts or funding, `correlationRegime` `not_applicable`, `volatilityRegime` `normal` or `uniform`); any other value is rejected before confirmation and is not simulated. A source-only observed replay is rejected the same way. `get_backtest` retains version/source evidence and distinguishes simulation from live performance. A version mismatch, unsupported data, insufficient allowance or run failure is reported without invented results. |
+| P5 | “Validate my saved draft, then simulate it with the version, source revision and costs I approve.” | `validate_strategy` and `start_backtest` each obtain exact confirmation before any persisted work or additional charge for the run. `get_strategy_versions` identifies the reviewed immutable version; `start_backtest` sends it as `request.expectedStrategyVersion` on either an executable observed replay (manifest hash, `BTCUSDT`, venue, `scenario` null) or a complete synthetic scenario. The preview shows the stored command: the manifest hash and venue are lowercase, the instrument is `BTCUSDT`, and surrounding spaces are removed. Synthetic timing and fees belong inside the scenario. Request-level dates, equity, fees, slippage, and fill model are rejected before confirmation and create no run. A quote-only scenario must use one L1 quote stream (`orderBookDepth` 1, no trades, gaps, halts or funding, `correlationRegime` `not_applicable`, `volatilityRegime` `normal` or `uniform`); any other value is rejected before confirmation and is not simulated. A source-only observed replay is rejected the same way. `get_backtest` retains version/source evidence and distinguishes simulation from live performance. A version mismatch, unsupported data, insufficient allowance or run failure is reported without invented results. |
 | P6 | “What was my balance on this past day, and my performance over these 19 days?” | [Venue reserves, retagging, releases and order holds](skills/flusso/references/account-operations.md#venue-reserves-and-holds) | `getVenueFunds`, `moveVenueFunds` |
 | [Smart orders](https://flusso.stream/how-it-works#smart-orders) | `getSmartEntryRules`, `checkSmartEntryRule`, `createSmartEntry`, `getSmartEntry`, `cancelSmartEntry` |
 | [Strategy modes and Smart Risk](skills/flusso/references/account-operations.md#strategy-modes-sessions-and-telegram) | `getStrategyDetail`, `setStrategyDesiredState`, `setStrategyRunner` |

@@ -222,7 +222,7 @@ projected amounts are scenarios only.
    paid for is closed. Where `spendableBasis` is `cash`, release a filled
    order's hold with `releaseWhen: "after_balance"`: it keeps counting until
    the venue reports a balance observed after the release, so the money spent
-   is never counted twice. Ending a hold is never charged, like a cancel. A
+   is never counted twice. You can end a hold even when credits run out. A
    hold with other attribution is refused as `venue_hold_not_yours`.
 6. Set profits aside on the strategy's schedule with `action: "set_aside"`, an
    `amount`, the strategy's `attribution`, and a short `note` saying why, for
@@ -500,29 +500,32 @@ event-contract buy that came from this owner's own order with
 `cancelTradingAccountOrder`; an order placed directly on Kalshi or Polymarket
 is refused as `order_lineage_unavailable`.
 
-Each metered read that returns an answer costs 1 Flow Credit and gets its own
-receipt. A metered change costs 1 Flow Credit when it succeeds, is accepted
-or has an unknown outcome. Flusso determines the charge from the operation
-it ran. Refused or failed operations are free. A retry of the same request
-with its original Idempotency-Key within 24 hours is not charged again where the
-operation's replayBehavior is `same_request_or_reject`. Any other write is charged
-each time it is carried out. The Flow Credits balance is two parts that add up: included
-credits (the plan's weekly allowance, replaced at each reset) and additional
-credits (bought or awarded, never reset, never expire). Included credits are
-spent first, then additional credits the owner turned on. `getBilling`
-states both in `summary.flowCredits`. Listing capabilities, reading account
-access, previewing a change, ending a venue hold and posting a strategy update
-are free. No paid plan sets a daily cap on orders, so do not count or ration
-them. Orders the owner places in Flusso itself are not
-charged this way. Unattended desktop auto-trade is included from Automate
-upward. A `flow_credits_exhausted` result or a `desktop_auto_trade_not_included`
-(403) refusal is definitive and changed nothing: report it, mention that the
-owner can wait for the weekly reset, buy Flow Credits or change plan in Flusso,
-and do not retry or split the request to get around it. Protective cancels and
-position closes are never charged and never held back for credits. With no
-credits left the connection can still list accounts, read open positions and
-orders, turn a strategy off, revoke an authorization or session, remove a venue
-connection, read billing and open a support ticket.
+Each completed MCP tool call costs 1 Flow Credit, including account access,
+capability discovery, strategy updates, position closes, order cancellations
+and ending a venue hold. A preview and its confirmation count separately.
+A write counts if it succeeds, is accepted or has an unknown outcome.
+Flusso records failed and refused calls without charging for them.
+When `replayBehavior` is `same_request_or_reject`, retrying the same request
+with its original Idempotency-Key within 24 hours incurs no second charge.
+Any other write is charged each time it is carried out.
+
+Flusso spends the weekly included credits first, then any additional credits
+the owner turned on. Weekly credits reset. Additional credits bought or
+awarded never expire. `getBilling` shows both in `summary.flowCredits`.
+
+No paid plan sets a daily cap on orders, so do not count or ration them.
+Orders placed directly in Flusso incur no MCP tool charge. Unattended desktop
+auto-trade is included from Automate upward. Treat `flow_credits_exhausted`
+and `desktop_auto_trade_not_included` (403) as definitive refusals. Report
+that nothing changed. For exhausted credits, the owner can wait for the weekly
+reset, buy Flow Credits or change plan in Flusso. Never retry or split the
+request to get around a refusal.
+
+With no credits left, the connection can still check access, discover
+capabilities, list accounts, read open positions and orders, close positions,
+cancel orders, end a venue hold, list and cancel smart entries, turn a strategy
+off, revoke an authorization or session, remove a venue connection, read
+billing and open a support ticket. The usual permissions still apply.
 
 Every order can carry two optional building blocks:
 

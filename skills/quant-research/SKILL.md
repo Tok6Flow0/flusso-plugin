@@ -30,11 +30,11 @@ negative next-day returns on KuCoin, because crowded longs unwind" is testable.
 "Funding matters" is not.
 
 State the economic reason. Is it a **risk premium** (someone is paid to hold
-risk), a **behavioural** effect (someone trades badly and predictably) or a
+risk), a **behavioral** effect (investors make a predictable error) or a
 **structural** edge (rules, flows or frictions force a trade)? An idea with no
 reason is a pattern, and patterns found by search usually fail out of sample.
 
-Gate: one falsifiable sentence, a named reason, and what result would kill it.
+Gate: one falsifiable sentence, a named reason, and the result that would reject it.
 
 ## 2. Literature
 
@@ -54,22 +54,22 @@ liquidity. Check `getCustomStrategyCapabilities` to see whether the market has
 a live stream venue in the Builder. List every series the test needs, where it
 comes from, its frequency, and its known gaps. Missing data stays missing.
 
-Gate: every input has a source and a freshness bound, or the idea is parked.
+Gate: every input has a source and a freshness bound, or the idea is put on hold.
 
 ## 4. Test design (before any result)
 
 Fill in the pre-registration record: the exact signal rule, entry and exit, the
 metric (net Sharpe, hit rate, drawdown), the threshold that counts as success,
 the costs assumed, the in-sample and out-of-sample split, and the number of
-variants you will try. Count every variant. The count sets the bar in step 5.
+variants you will try. Count every variant. The count sets the multiple-testing haircut in step 5.
 
 Map the design onto what Flusso can run:
 
 | Flusso test | What it shows | What it cannot show |
 | --- | --- | --- |
-| Synthetic simulation | The rules execute and behave sanely in set price regimes | Any historical edge; funding is zero |
-| Observed backtest | The rules on recorded BTCUSDT data from a manifest | Other instruments, today |
-| Paper run | Forward behaviour on live facts with virtual fills | Real slippage, fills or capacity |
+| Synthetic simulation | The rules execute as designed in set price regimes | Any historical edge; funding is zero |
+| Observed backtest | The rules on recorded BTC data from a manifest | Other instruments, venues or periods |
+| Paper run | Forward behavior on live facts with virtual fills | Real slippage, fills or capacity |
 | Library signal performance | Recorded outcomes of official strategies | This account's results |
 
 Build the strategy with the [strategy builder skill](../strategy-draft/SKILL.md).
@@ -90,7 +90,7 @@ Gate: the result survives costs, the haircut, and at least one regime split.
 Choose one, and write why in two sentences:
 
 - **Paper trade**: evidence and robustness pass. Start a paper run with a set
-  length and a kill rule.
+  length and a rejection criterion.
 - **Revise**: one named weakness has a fix. A revision is a new variant and
   counts toward the trial total.
 - **Drop**: the gate failed or the reason did not hold. Record it so it is not
@@ -114,4 +114,4 @@ permission to trade live.
 - "Research whether BTC funding extremes predict next-day returns, end to end."
 - "Take my ETH breakout idea through hypothesis, evidence and a paper test."
 - "Is the EUR/USD carry trade still worth testing? Give me a go or no-go."
-- "Pre-register a test for buying Kalshi favourites priced above 90 cents."
+- "Pre-register a test for buying Kalshi favorites priced above 90 cents."

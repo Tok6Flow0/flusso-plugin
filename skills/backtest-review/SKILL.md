@@ -1,6 +1,6 @@
 ---
 name: backtest-review
-description: Critique a backtest or simulation before anyone trusts it. Check look-ahead and survivorship bias, costs, funding and slippage, overfitting with the deflated Sharpe ratio and a multiple-testing haircut, walk-forward and regime splits, and capacity. Reads Flusso simulation, backtest and paper-run results. Use when the user asks whether a backtest is real, robust or good enough to trade.
+description: Critique a backtest or simulation. Check look-ahead and survivorship bias, costs, funding and slippage, overfitting with the deflated Sharpe ratio and a multiple-testing haircut, walk-forward and regime splits, and capacity. Reads Flusso simulation, backtest and paper-run results. Use when the user asks whether a backtest is real, robust or good enough to trade.
 ---
 
 # Backtest review
@@ -38,8 +38,8 @@ Only a finished run (`succeeded`) has a result to judge. `failed`,
 
 | Flusso run | `quality` | It can show | It cannot show |
 | --- | --- | --- | --- |
-| Synthetic simulation | `synthetic` | Rules fire, orders size and exit as designed, behaviour in set regimes | Any historical edge. Funding is fixed at zero, one quote stream only |
-| Observed backtest | `observed` | Rules on recorded BTCUSDT data from one manifest | Other instruments, venues or periods |
+| Synthetic simulation | `synthetic` | Rules fire, orders size and exit as designed, behavior in set regimes | Any historical edge. Funding is fixed at zero, one quote stream only |
+| Observed backtest | `observed` | Rules on recorded BTC data from one manifest | Other instruments, venues or periods |
 | Paper run | `live` | Forward decisions on live facts with virtual fills | Real fills, queue position, market impact |
 
 Say which one you are reviewing in the first line. Never describe a synthetic
@@ -86,8 +86,8 @@ when an input is missing instead of guessing it.
 - **Regime splits**: bull, bear, sideways, high and low volatility, before and
   after major venue or rule changes. Flusso's four synthetic regimes are a
   quick rule check, not a regime study.
-- **Parameter stability**: move each parameter one step either side. A cliff
-  edge means the result is a fit.
+- **Parameter stability**: move each parameter one step either side. A sharp
+  drop in results means the rule is overfit.
 - **Cost stress**: double fees and slippage. Does the edge survive?
 - **Concentration**: what share of profit comes from the top 5 trades or one
   asset?
@@ -99,7 +99,7 @@ when an input is missing instead of guessing it.
 
 Give one of: **credible**, **promising but unproven**, or **not credible**.
 Then list the failures in order of severity, what would fix each, and the next
-test. A credible backtest earns a paper run, not live trading.
+test. A credible backtest justifies a paper run, not live trading.
 
 Report figures exactly as Flusso returned them, with units and the run's
 `quality`. Do not annualise, extrapolate or recompute Flusso's figures and

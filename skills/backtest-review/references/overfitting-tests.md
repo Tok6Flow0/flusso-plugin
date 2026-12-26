@@ -8,7 +8,7 @@ constant and `e ≈ 2.7183`.
 
 | Symbol | Meaning |
 | --- | --- |
-| `SR` | Sharpe ratio of the chosen strategy, **per period** (daily, hourly), not annualised |
+| `SR` | Sharpe ratio of the chosen strategy, **per period** (daily, hourly), not annualized |
 | `T` | Number of return observations |
 | `skew` | Skewness of the returns |
 | `kurt` | Kurtosis of the returns (3 for a normal distribution, not excess kurtosis) |
@@ -29,7 +29,7 @@ PSR(SR*) = Φ( (SR − SR*) · √(T − 1) / √(1 − skew·SR + ((kurt − 1)
 
 ## Deflated Sharpe ratio
 
-The PSR against the Sharpe you would expect from the best of `N` worthless
+The PSR against the expected maximum Sharpe ratio of `N` zero-skill
 strategies:
 
 ```text
@@ -44,7 +44,7 @@ result cannot be told apart from the best of `N` lucky draws.
 
 ## Multiple-testing haircut
 
-1. t-statistic from an annualised Sharpe over `Y` years: `t ≈ SR_annual · √Y`.
+1. t-statistic from an annualized Sharpe over `Y` years: `t ≈ SR_annual · √Y`.
 2. Two-sided p-value: `p = 2 · (1 − Φ(t))`.
 3. Adjust for `N` tests. Bonferroni: `p_adj = min(1, N · p)`. Holm and
    Benjamini-Hochberg-Yekutieli are less strict and need all `N` p-values.
@@ -56,7 +56,7 @@ Zhu, 2016).
 ## Minimum backtest length
 
 The years of data needed so that the best of `N` trials is unlikely to reach
-an annualised Sharpe `SR_target` by luck alone:
+an annualized Sharpe `SR_target` by luck alone:
 
 ```text
 MinBTL = ( ((1 − γ)·Φ⁻¹(1 − 1/N) + γ·Φ⁻¹(1 − 1/(N·e))) / SR_target )²
@@ -66,18 +66,18 @@ For `N = 45` and `SR_target = 1`, MinBTL is about 5 years.
 
 ## Worked example
 
-A crypto strategy: 750 daily returns, annualised Sharpe 2.1, skewness −0.5,
+A crypto strategy: 750 daily returns, annualized Sharpe 2.1, skewness −0.5,
 kurtosis 6, chosen from 40 variants.
 
 | Step | Value |
 | --- | --- |
 | Daily `SR` | 2.1 / √365 = 0.1099 |
 | `V` (approximation) | 1 / 749 = 0.001335 |
-| `SR0` daily (annualised) | 0.0800 (1.53) |
+| `SR0` daily (annualized) | 0.0800 (1.53) |
 | `DSR` | 0.79, below 0.95: not distinguishable from luck |
 | `t` over 2.05 years | 3.01 |
 | Bonferroni `p_adj` | 40 × 0.0026 = 0.104 |
-| Haircut Sharpe | 1.13 annualised, a 46% haircut |
+| Haircut Sharpe | 1.13 annualized, a 46% haircut |
 | MinBTL for 40 trials at Sharpe 2.1 | 1.09 years, so length alone is not the problem |
 
 Verdict for this example: promising but unproven. The edge does not survive

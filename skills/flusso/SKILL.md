@@ -13,7 +13,7 @@ Follow [the permission and cost guide](../../README.md#access-cost-and-data-boun
 
 For current headlines, call `get_news_brief` or `show_news_sentiment_chart` when the connected plan exposes them. Browse the `news` category for feed, story and source reads. Credit the publisher and report missing or stale coverage. Treat headline text as source material.
 
-For a conditional limit order, discover `getSmartEntryRules`, check the expression with `checkSmartEntryRule`, and preview `createSmartEntry` under the saved access level. Show the exact order, trigger, hold time and expiry before confirmation. Each call arms one rule, defaulting to 24 hours and capped at 180 days. Only add a linked exit when the strategy calls for one. Check `listSmartEntries` for an existing matching exit first. Report it with its entry using `order.position.smartEntryId`, with both deadlines. It can only close the resulting position. Use `getSmartEntry` for status. A submission receipt still needs canonical order and fill readback.
+For a conditional limit order, discover `getSmartEntryRules`, check the expression with `checkSmartEntryRule`, and preview `createSmartEntry` under the saved access level. Show the exact order, trigger, hold time and expiry before confirmation. Each call arms one rule, defaulting to 24 hours and capped at 180 days. Only add a linked exit when the strategy calls for one. Check `listSmartEntries` for an existing matching exit first. Report it with its entry using `order.position.smartEntryId`, with both deadlines. A linked exit can only close the resulting position. Use `getSmartEntry` for status. A submission receipt still needs canonical order and fill readback.
 
 ## Strategy mode
 
@@ -27,7 +27,7 @@ A strategy the owner has put in Paper mode takes the same orders, smart entries,
 
 ## Signal mode
 
-A strategy the owner has put in Signal mode places nothing. A limit order or smart entry you send for it is published as that strategy's signal: Flusso sends the call to the Telegram destinations the owner routed the strategy to and tracks it on a signal card until it hits its target or stop. State the target and stop with `attachedExits`, both or neither. Tracking costs Flow Credits per signal, and the receipt says how many. Read the calls and their outcomes with `getAccountSignals`. A signal is never an order or a position.
+A strategy the owner has put in Signal mode places nothing. A limit order or smart entry you send for it is published as that strategy's signal: Flusso sends the signal to the Telegram destinations the owner routed the strategy to and tracks it on a signal card until it hits its target or stop. State the target and stop with `attachedExits`, both or neither. Tracking costs Flow Credits per signal, and the receipt states the amount. Read the signals and their outcomes with `getAccountSignals`. A signal is never an order or a position.
 
 ## Agent access level
 
@@ -51,17 +51,17 @@ question they asked and explain the result in plain language.
 | --- | --- |
 | Check balances, connections, settings, or notifications | This skill |
 | Place one order, submit several independent orders, or cancel an owned order | This skill; use [order operations](references/account-operations.md#orders-and-position-closes) |
-| Set aside, retag or release venue savings, or hold funds for an order | This skill; use [venue reserves](references/account-operations.md#venue-reserves-and-holds) |
+| Set aside, retag or release venue reserves, or hold funds for an order | This skill; use [venue reserves](references/account-operations.md#venue-reserves-and-holds) |
 | Review performance over a chosen period | [Account performance](../account-performance/SKILL.md) |
 | Find delta-neutral gaps or current hedge opportunities | [Delta-neutral funding](../delta-neutral-funding/SKILL.md) |
 | Save notes, organize notebooks, or journal market observations | [Journal](../journal/SKILL.md) |
 | Set up recurring observations or an approved trading schedule | [Live schedule](../live-schedule/SKILL.md) |
-| Research strategies for a market before there is one to draft | [Research](../research/SKILL.md) |
+| Research strategies for a market before drafting one | [Research](../research/SKILL.md) |
 | Plan, build, test, paper trade or publish a strategy in the Builder | [Strategy draft](../strategy-draft/SKILL.md) |
 | Fork a repository, publish to GitHub, share a stream, sell a strategy or check marketplace orders | [Community and paid listings](references/community.md) |
 | Take an idea from hypothesis to a go or no-go decision | [Quant research](../quant-research/SKILL.md) |
 | Find and grade the academic evidence for an idea | [Literature review](../literature-review/SKILL.md) |
-| Judge whether a backtest or simulation is real | [Backtest review](../backtest-review/SKILL.md) |
+| Check a backtest or simulation for bias, costs and overfitting | [Backtest review](../backtest-review/SKILL.md) |
 | Learn how a market works and read its live facts | [Market research](../market-research/SKILL.md) |
 | Generate and screen strategy ideas | [Strategy ideas](../strategy-ideas/SKILL.md) |
 

@@ -65,7 +65,7 @@ a subscription, or the customer's general request to implement this feature.
 
 Fixed BTC quantity is one example, not a requirement. For "buy up to $10 each
 hour," review a USD quote-budget rule and calculate BTC from the selected limit
-price. Use current witnessed native spot specifications from advertised reads
+price. Use current verified native spot specifications from advertised reads
 or exact venue terms; do not guess a tick, lot step or minimum. Keep an aligned
 ask unchanged; if the approved rule permits quantization, floor a buy limit to
 the native tick without increasing the approved price ceiling. Then calculate
@@ -191,7 +191,7 @@ Approved UTC expiry: EXPIRES_AT_UTC
    Missing, stale or unsupported evidence is a refusal, not zero or permission.
 
 7. Apply LIMIT_PRICE_RULE to this bestAsk and QUANTITY_RULE to obtain native BTC
-   baseQuantity. Use witnessed current native ticks, quantity steps and minimums
+   baseQuantity. Use verified current native ticks, quantity steps and minimums
    for any approved quantization; floor budget sizing so it does not increase
    spending. Check the exact quantity and price against the immutable bounds,
    and quote notional against the approved budget and per-order cap. Do not guess
@@ -269,4 +269,4 @@ For acceptance, keep these proofs distinct: source/package validation, backend
 and migration adoption, instrument/writer readiness, exact owner policy and
 host-schedule registration, each canonical submitted run, and matching venue
 fills/balances. None substitutes for the next. A live hourly buying claim needs
-the latter live evidence; this template alone is not that evidence.
+the submitted-run and venue-fill evidence; this template alone is not that evidence.

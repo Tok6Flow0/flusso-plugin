@@ -52,7 +52,7 @@ and tomorrow’s `outlook` with `recapDay` and `outlookDay` in YYYY-MM-DD
 format. Each section allows 360 characters. Use a fresh `Idempotency-Key`
 for each brief, reuse it on retry, and verify the returned saved sections.
 
-## A strategy the host should keep reading
+## Run a pinned strategy version
 
 For a saved procedure, resolve the exact name with `list_strategies` or
 `listCustomStrategies` and its `exactName` query. Ask the owner to choose a

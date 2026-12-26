@@ -1,6 +1,6 @@
 ---
 name: delta-neutral-funding
-description: Read the saved delta-neutral notes and the current market evidence for the connected account.
+description: Read the published delta-neutral funding strategy and the current market evidence for the connected account.
 ---
 
 # Flusso delta-neutral funding
@@ -38,10 +38,10 @@ Compare the published release with what the account and the market reads can
 support right now. A gap is a missing published input, stale or partial funding
 history, a book that is not deep enough, a venue that is not connected, or an
 open hedge that no longer matches the release. Name each gap and the read that
-showed it. Missing evidence is a gap, not a zero and not a quiet all-clear.
+showed it. Report missing evidence as a gap, never as zero or as a passed check.
 
 On ChatGPT, use `list_account_strategies`, then `get_account_strategy` for
-the instance. `list_strategies` is custom drafts and will not show this
+the instance. `list_strategies` returns custom drafts only and will not show this
 strategy. Every other host reads the same facts with `getStrategyPolicy`,
 `getStrategyDetail`, and `getStrategyRuntimeStatus`. For Live, check
 `runner.live` and `runner.smartRiskStatus` on the exact instance using
@@ -68,7 +68,7 @@ own interval before comparing short funding receipts minus long funding
 payments. Both rates may be positive or both negative; opposing signs are not
 required. Recommend a best current hedge only when the evidence supports one,
 and scope any highest-earning claim to the candidates actually compared. Show
-both legs, both venues, and why the others lost. If none qualifies, report
+both legs, both venues, and why the other pairs ranked lower. If none qualifies, report
 "no validated opportunity among the examined pairs," with the examined count,
 coverage gaps and conditional watchlist. Unexamined pairs or failed evidence
 reads do not prove that no opportunity exists anywhere.
@@ -79,7 +79,7 @@ funding read is unavailable, read that same pair once more with
 `maxAgeSeconds` 900, the widest bound this connection accepts. Report partial
 hourly coverage instead of calling the pair missing. If it is still
 unavailable, name that reason and rank the pairs whose evidence you do have.
-A carry figure is a hypothesis until private risk accepts the size.
+A carry figure is a hypothesis until execution's risk checks accept the size.
 
 An hourly scan or an hourly income target does not require hourly funding
 settlement. Preserve each leg's actual payout interval, distinguish indicative
@@ -87,8 +87,8 @@ hourly accrual from settled cash, and never promise an hourly profit.
 
 ## Preparing the hedge
 
-A hedge is not a special order. It is this strategy's instructions applied to
-the same building blocks every order uses:
+A hedge has no special order type. Apply this strategy's rules through
+the standard order operation, in four parts:
 
 1. **Data**: the funding and depth reads above for the chosen pair.
 2. **Two orders**: a `buy` for the selected long leg and a `sell` for the
@@ -101,7 +101,7 @@ the same building blocks every order uses:
    `maxSlippagePct: 3` so neither leg is placed more than 3% from its live
    price, `minVolume24hUsd` as a liquidity floor and `maxNotionalUsd` as a size
    cap, and `maxLeverage` as an order leverage ceiling. Execution binds a
-   witnessed native per-order choice where supported; otherwise configured
+   verified per-order leverage setting where supported; otherwise configured
    leverage must be proven at or below the ceiling.
    Use the release's thresholds or the owner's; Flusso adds none. A combined
    notional ceiling must also fit the two proposed rows together. Do not raise

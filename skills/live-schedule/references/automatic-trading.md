@@ -60,7 +60,7 @@ the original order or position attribution.
 Use canonical position and order IDs for reductions and cancellations. After an
 action, reconcile the returned command, order, fill and remaining exposure before
 freeing capacity or placing a replacement. Reserve capacity for pending, partial
-or unknown outcomes. Keep original retry identities; never retry uncertainty
+or unknown outcomes. Keep original retry identities; never retry an uncertain request
 under a fresh key or claim a submitted command was filled.
 
 ## Recurring prompt

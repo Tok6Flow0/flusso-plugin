@@ -30,7 +30,7 @@ Finance, Journal of Portfolio Management, Financial Analysts Journal.
 | JKP global factors (Jensen, Kelly and Pedersen) | https://jkpfactors.com | Replicated factors across 93 countries |
 | Kenneth French data library | https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html | Standard factor and portfolio returns |
 
-## Never evidence
+## Excluded sources
 
 Blogs, Medium, Substack, YouTube, podcasts, social media, Discord and Telegram
 groups, forum posts, vendor and broker marketing, paid newsletters, exchange
@@ -50,7 +50,7 @@ Headline result: Figure with units, period and t-statistic.
 Out of sample:   Holdout, other markets, or post-publication results.
 Replication:     Who reproduced it, and how much of it survived.
 Capacity:        Liquidity of the assets that drive the result.
-Relevance:       How far this travels to the user's market on Flusso.
+Relevance:       How far the result applies to the user's market on Flusso.
 Grade:           A, B, C or D, with one line on why.
 ```
 
@@ -65,7 +65,7 @@ Grade:           A, B, C or D, with one line on why.
 
 Lower a grade one step when the t-statistic is below 3.0 and the paper does
 not say how many specifications were tried, when the sample has no stress
-period, or when the effect sits in the smallest, least liquid assets.
+period, or when the effect is concentrated in the smallest, least liquid assets.
 
 ## Citing
 

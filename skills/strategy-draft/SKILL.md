@@ -118,14 +118,14 @@ OANDA EUR/USD quotes. Keep every other rule."), and build again.
 Pin `expectedStrategyVersion` to the built version on every run.
 
 - **Synthetic simulation**: `startCustomStrategyBacktest` with `sourceKind:
-  synthetic_scenario` and a complete scenario: a made-up BTC path, never history.
+  synthetic_scenario` and a complete scenario: a generated BTC price path, never historical data.
 - **Observed backtest** uses `sourceKind: observed_replay` and `scenario: null`.
   Read `historicalReplay` from strategy capabilities. Use its exact `sourceRevision`,
   `venue`, `instrumentIds` and one window’s `dataManifestHash`. Show UTC dates,
   credits and source substitution before starting. Coinbase BTC-USD requires a
   BTC/USD spot draft. Keep legacy BTCUSDT manifests on their original venue.
   Never substitute synthetic prices for unavailable history. Report the simulated
-  fills, fees, bid-marked inventory and final-third change from execution.research.
+  fills, fees, open BTC valued at the final bid, and final third P&L change from `execution.research`.
 - **Paper run**: `startCustomStrategyPaperRun` runs the built version on live
   market facts with virtual fills. An accepted start is not a finished test.
 - Poll `getCustomStrategyBacktest` with the `runId` every few seconds, backing
@@ -164,7 +164,6 @@ write, read the owned draft and immutable versions before retrying.
 | `custom_strategy_not_built`, `custom_strategy_not_validated` | Build & Validate first and clear every blocker |
 | `strategy_flow_invalid` | The flow chart breaks a rule or contradicts the strategy. Nothing was saved. Fix each numbered point, or leave `graph.flow` out |
 | `strategy_version_changed`, `strategy_content_changed` | Re-read versions and use the new pins |
-| `custom_strategy_already_published` | Publish the next version in Flusso itself |
 | `paper_market_binding_unavailable` | The market has no live facts for paper yet. Change the source or wait |
 | `historical_replay_unavailable`, `observed_replay_manifest_required` | No usable manifest. Run the synthetic simulation or a paper run |
 | `saved_strategy_limit_reached`, `strategy_builder_not_enabled`, `insufficient_credits`, `billing_account_on_hold` | A plan limit, credits or billing block the Builder. Report it; do not retry |

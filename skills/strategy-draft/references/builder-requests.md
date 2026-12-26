@@ -146,10 +146,11 @@ The observed branch replays recorded market data from an immutable manifest:
 }
 ```
 
-`instrumentIds` must be exactly `["BTCUSDT"]` today. Flusso does not list
-replay manifests through the AI connection, so take the hash, revision and
-venue from the user or from an earlier observed run of this strategy
-(`getCustomStrategyBacktest` returns them). Never invent a hash. A third,
+`instrumentIds` must be `["BTC-USD"]` or `["BTCUSDT"]`. For Coinbase `BTC-USD`,
+copy the revision, venue and hash from `historicalReplay` in strategy
+capabilities. For a `BTCUSDT` manifest, take them from the user or from an
+earlier observed run of this strategy (`getCustomStrategyBacktest` returns
+them). Never invent a hash. A third,
 older shape sends `observed_replay` with no manifest: it only records an
 unavailable result (`historical_replay_unavailable`) and never runs. Do not
 send it.

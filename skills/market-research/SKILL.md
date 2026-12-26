@@ -13,9 +13,9 @@ user; Approve for me lets the agent review and confirm; Full access lets the
 agent act toward the user's goal without approval questions. This setting takes
 precedence over older per-action approval wording in this document.
 
-Market research is reads only. It never places an order or changes a setting.
+Market research is read-only. It never places an order or changes a setting.
 
-## 1. Pin down the market
+## 1. Identify the market
 
 Map the request to a Flusso asset group and say which one you used.
 
@@ -67,11 +67,11 @@ whose `assetKey` is the one asked about.
 For the chosen market, answer each question in the
 [market mechanics checklist](references/market-mechanics.md): how it is priced,
 what it costs to hold and to trade, how and when it settles, how deep it is,
-when it trades, and what can force you out. Take fee schedules, funding
+when it trades, and what can force an exit. Take fee schedules, funding
 formulas and contract rules from the venue's official documentation or
 rulebook and link it. Quote a figure only with its source and date.
 
-## 4. Look for the academic picture
+## 4. Check the academic evidence
 
 When the user asks why a market behaves as it does, or whether a pattern is
 known, follow the [literature review skill](../literature-review/SKILL.md).

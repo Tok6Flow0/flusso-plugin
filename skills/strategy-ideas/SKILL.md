@@ -13,10 +13,10 @@ user; Approve for me lets the agent review and confirm; Full access lets the
 agent act toward the user's goal without approval questions. This setting takes
 precedence over older per-action approval wording in this document.
 
-Generating ideas is reads only. It never creates a strategy or places an order
+Generating ideas is read-only. It never creates a strategy or places an order
 until the user picks one and moves to the [strategy builder skill](../strategy-draft/SKILL.md).
 
-## 1. Ask for the frame
+## 1. Set the scope
 
 Ask once, only for what is missing: the market (crypto perpetuals, spot,
 prediction markets, equities, FX), the holding period (minutes, days, weeks),
@@ -28,7 +28,7 @@ market-neutral ideas. Default to the market the user named and say so.
 Call `list_flusso_capabilities` and pick the owned account. Then:
 
 - `getCustomStrategyCapabilities`: which venues stream which markets live.
-  An idea whose data has no live stream venue is parked, not proposed.
+  An idea whose data has no live stream venue is put on hold, not proposed.
 - `getConnections`: which venues the account can trade.
 - `getStrategyDefinitions` and `getLibrarySignalPerformance`: official
   strategies already covering the idea, and their recorded outcomes.
@@ -45,14 +45,14 @@ should pay, the evidence to check, and the Flusso markets it fits:
 | Family | Why it might pay |
 | --- | --- |
 | Carry | Paid to hold an asset others want to hedge or fund |
-| Funding | Perpetual funding transfers from crowded side to the other |
+| Funding | Perpetual funding transfers from the crowded side to the other |
 | Basis | Futures and spot converge at expiry or through funding |
 | Momentum | Slow reaction and trend-following flows |
 | Mean reversion | Liquidity providers paid for absorbing short-term imbalance |
 | Value | Prices overshoot fundamentals and revert slowly |
 | Event-driven | Predictable flows or mispricing around scheduled events |
 | Cross-venue | The same asset trades at different prices on different venues |
-| Prediction-market biases | Longshots overpriced, favourites underpriced |
+| Prediction-market biases | Longshots overpriced, favorites underpriced |
 | Volatility premium | Option sellers paid for crash insurance |
 
 Generate three to six concrete ideas, each with a rule a planner could turn
@@ -62,16 +62,16 @@ into a strategy: market, venue, signal, entry, exit, holding period, size cap.
 
 Score each idea on six questions and drop any that fail the first two.
 
-1. **Reason**: is there a risk premium, behavioural or structural reason?
+1. **Reason**: is there a risk premium, behavioral or structural reason?
 2. **Data**: can Flusso stream every input live, at the needed frequency?
 3. **Evidence**: what grade would a [literature review](../literature-review/SKILL.md)
    give it? Has it decayed since publication?
 4. **Costs**: does the expected edge survive fees, spread, funding and
    slippage at the user's size?
-5. **Capacity and crowding**: how much can it take before it moves the
-   market? Is everyone running it?
+5. **Capacity and crowding**: what position size would move the
+   market? Is the trade crowded?
 6. **Testability**: which Flusso test applies: synthetic simulation (BTC
-   rules only, no funding), observed backtest (BTCUSDT with a manifest), or a
+   rules only, no funding), observed backtest (BTC with a manifest), or a
    paper run on live facts?
 
 ## Output
@@ -79,7 +79,7 @@ Score each idea on six questions and drop any that fail the first two.
 A ranked shortlist, three to five ideas. For each: one-line rule, the family
 and reason, the evidence to check with one or two starting citations, the
 data and venues on Flusso, the main way it loses, the screen scores, and a
-kill rule. Then ask which one to take further, through the
+rejection criterion. Then ask which one to take further, through the
 [quant research skill](../quant-research/SKILL.md) for a full test or the
 [strategy builder skill](../strategy-draft/SKILL.md) to draft it.
 

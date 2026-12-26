@@ -31,7 +31,7 @@ tool answers `account_required` with the accounts; ask which one, then call
 again with its `accountId`. The risk-limits chart takes no arguments: the
 limits span every owned account and count a day from 00:00 UTC.
 
-## What comes back
+## Chart results
 
 - Hosts that run apps (ChatGPT, Claude) show the chart itself in the
   conversation, drawn in and switchable between windows. In a host that cannot

@@ -97,7 +97,7 @@ for newer replications with the [literature review skill](../../literature-revie
 
 ## Prediction-market biases
 
-- **Reason**: bettors overpay for longshots and underpay for favourites.
+- **Reason**: bettors overpay for longshots and underpay for favorites.
 - **Breaks**: fees, capital locked until resolution, thin books, rule disputes.
 - **Flusso**: Kalshi and Polymarket through the `prediction` group.
 - **Check**: return per day of capital locked, fees near the price, sample by

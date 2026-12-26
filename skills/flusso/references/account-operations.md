@@ -51,7 +51,7 @@ messages, saved files or logs. After an uncertain create/rotation or revocation,
 read the connection metadata and preserve the original request and caller key
 for any retry. A probe has no durable caller-key replay guarantee. A configured
 row, a successful save and a usable venue probe are separate observations.
-`probeStatus` `configured` is not one fact. Read `probeMessage`. A degraded
+`probeStatus` `configured` covers more than one state. Read `probeMessage`. A degraded
 latest balance reading means the venue did respond and still does not prove
 that credential scope. "Not yet verified" means there is no balance reading.
 A null `lastProbedAtUtc` does not contradict either message. Do not describe
@@ -164,7 +164,7 @@ permits a trade or an unrelated account change.
 
 ### Venue reserves and holds
 
-A venue reserve is savings kept out of trading at that venue. It is
+A venue reserve is money set aside from trading at that venue. It is
 bookkeeping in Flusso: nothing moves at the venue, and the venue can still
 spend the money, so the reserve only works if every order is sized from it.
 `reserved`, `held`, `available`, `spendable`, `shortfall`, holds and moves are
@@ -180,8 +180,8 @@ in `breakdown.allocations` and `breakdown.trends`. Keep currencies separate.
 For the reserve over time add `query.historyRange` (`24h`, `7d`, `30d`,
 `90d` or `1y`); only then does the read carry each
 trend's `levels`: its reserve at the end of each UTC hour, day, week from
-Monday or month (`bucket`), oldest first, the last ending at `asOfUtc` so
-far, each with that period's `net` set aside less released. Add
+Monday or month (`bucket`), oldest first; the last, partial period ends at `asOfUtc`.
+Each level has that period's `net` (set aside less released). Add
 `query.historyBy: "category"` to split those levels by category in each
 trend's `categories` (`reserveTag`, null without one, and `reserved` per level,
 adding up to every level). `90d` and `1y`
@@ -218,7 +218,7 @@ projected amounts are scenarios only.
    hold cannot be extended. Keep `move.holdId` from the receipt.
 5. End the hold with `action: "release_hold"`, that `holdId`, and the same
    `attribution`. Use `releaseWhen: "now"` for an order that was not placed or
-   was canceled, and, where `spendableBasis` is `equity`, once the position it
+   was cancelled, and, where `spendableBasis` is `equity`, once the position it
    paid for is closed. Where `spendableBasis` is `cash`, release a filled
    order's hold with `releaseWhen: "after_balance"`: it keeps counting until
    the venue reports a balance observed after the release, so the money spent
@@ -227,7 +227,7 @@ projected amounts are scenarios only.
 6. Set profits aside on the strategy's schedule with `action: "set_aside"`, an
    `amount`, the strategy's `attribution`, and a short `note` saying why, for
    example a tenth of yesterday's realized profit.
-7. `release_reserve` returns savings to available funds. Only the owner can,
+7. `release_reserve` returns reserved funds to available funds. Only the owner can,
    unless the owner allowed it for that venue (`aiCanRelease` is true). Then an
    AI releases only its own `byStrategy` entry: its strategy's, sent with the
    same `attribution` as the `set_aside`, or the unassigned entry when it sends
@@ -263,7 +263,7 @@ projected amounts are scenarios only.
    }
    ```
 
-9. To organize existing savings, read the current `breakdown.allocations`.
+9. To organize an existing reserve, read the current `breakdown.allocations`.
    Use `moveVenueFunds` with `action: "retag_reserve"`, the venue, matching
    attribution and an amount up to the current category balance. Use the
    exact share from step 8 and always include `releaseFrom.reserveTag`
@@ -301,7 +301,7 @@ Each action takes only its own fields: `amount` for `set_aside`,
 `releaseFrom` only for `release_reserve` or `retag_reserve`.
 `attribution` is the same as on an order; a `groupId` is accepted and not kept.
 Omit it, or send `{ "scope": "unassigned" }`, when no strategy drove the
-change. Product refuses an amount above `available` (above `spendable` for a
+change. Flusso refuses an amount above `available` (above `spendable` for a
 hold) as `venue_funds_insufficient`, and its message names the most you can
 use. A venue with no reported balance is `venue_balance_missing`; when the
 balance read failed it is `venue_balance_unavailable`, so read again later. A
@@ -374,7 +374,7 @@ orders in one list, each with its own conditions and an optional shared
 Reserved and held funds are not free: size from `getVenueFunds` `spendable`,
 never from a balance, a probe, or an order preview's cost, which states only
 what the venue requires. Execution does not enforce the reserve, so an order
-sized from the raw balance spends the owner's savings. Hold the order's full
+sized from the raw balance spends the owner's reserve. Hold the order's full
 cost first and end the hold as [venue reserves](#venue-reserves-and-holds)
 describes.
 
@@ -431,8 +431,8 @@ do not reclassify an exit to the strategy currently scanning.
 
 
 For perpetual-futures limit orders, read current capabilities and owned account
-facts before using listed `submitManualFuturesLimitOrder`. Placing an order is
-only placing an order: Flusso does not ask why, and there is no special hedge,
+facts before using listed `submitManualFuturesLimitOrder`. Flusso does
+not ask for a reason, and there is no special hedge,
 pair or strategy order. One order is `product.manual_order_request.v1`. A list
 of 1–6,000 orders is `product.manual_order_request.v3`: each element is an
 independent order, dispatched with bounded concurrency. Use supported futures
@@ -483,7 +483,7 @@ outcomes are not yes and no. A contract or share pays $1 if its outcome happens.
 A Kalshi buy needs free US dollars on Kalshi for quantity times limit price plus
 Kalshi's taker fee; a Polymarket buy needs free collateral (pUSD) on Polymarket
 for quantity times limit price plus at most 0.07 times shares times price times
-(1 − price) in fee; nothing more. `conditions` are `maxSlippagePct` and
+(1 − price) in fee. `conditions` are `maxSlippagePct` and
 `maxNotionalUsd`, which caps the premium (quantity times limit price) and does
 not count Kalshi's fee or Polymarket's. `conditions.minVolume24hUsd` is refused
 as `event_contract_min_volume_unsupported`, because Kalshi reports 24-hour
@@ -492,7 +492,7 @@ volume, not dollars over 24 hours. `maxLeverage`, `marginMode` and
 `attachedExits` are refused by name. A prediction row can be marked not
 executable and still take an order, for example `provider_not_certified` when
 Flusso has not certified the provider's facts: execution reads the market's
-current definition, and the order receipt is the answer. A row whose
+current definition, and the order receipt states the result. A row whose
 `executionUnavailableReason` is `market_not_tradeable` is refused, so skip it.
 The futures and spot operations refuse event-contract keys and name this
 operation; `kalshi:KXBTCPERP` stays a futures key. Cancel a resting
@@ -527,7 +527,7 @@ cancel orders, end a venue hold, list and cancel smart entries, turn a strategy
 off, revoke an authorization or session, remove a venue connection, read
 billing and open a support ticket. The usual permissions still apply.
 
-Every order can carry two optional building blocks:
+Every order can carry two optional fields:
 
 - `conditions`: the owner's own risk rules for that order, checked by execution
   just before it is sent. `maxSlippagePct` (a buy at
@@ -539,7 +539,7 @@ Every order can carry two optional building blocks:
   `conditions` when no conditions apply; an empty object is invalid.
   `maxLeverage` is at least 1 and requires fresh authenticated capability evidence
   for that account and instrument. Where native per-order leverage is supported,
-  execution binds a choice within the witnessed native bounds and the ceiling,
+  execution binds a choice within the verified venue bounds and the ceiling,
   preserving margin mode. Otherwise it requires proven configured leverage at or
   below the ceiling. Missing proof refuses the order; a public venue maximum is
   not the account's setting. Passing `conditions.maxLeverage` does not change
@@ -576,7 +576,7 @@ If a needed term is absent, check the exact instrument's official venue
 specifications or ask for that input. Do not infer multiplier units. For
 `usdPerQuoteUnit`, a USD quote is 1; for a USDT quote use the depth
 evidence's `quoteValuation.usdPerQuoteUnit` (Kraken's observed USDT/USD midpoint)
-when it is returned. Other quote currencies need their own witnessed USD
+when it is returned. Other quote currencies need their own verified USD
 conversion; USDT/USD is not USDC/USD. A sizing estimate that assumes 1 must say
 so in the preview and does not establish compliance with a USD cap. This is
 sizing only: execution values the order again before anything is sent, and
@@ -586,7 +586,7 @@ verified in base units,
 Quantize the limit price first without relaxing the user's buy ceiling or sell
 floor, then calculate quantity at that price.
 If the native order unit is already base quantity, omit the contract conversion.
-Other contract styles require their witnessed venue formula and supported order
+Other contract styles require their verified venue formula and supported order
 capability; do not apply the linear formula blindly. Use calculation tools when
 helpful and show the units and inputs used.
 
@@ -766,7 +766,7 @@ as a complete transcript export or invoke provider planning during discovery.
 ## Financial evidence
 
 Recorded orders are placements, including cancels and separate hedge legs.
-On ChatGPT they are `get_recorded_orders`. Completed trades are
+On ChatGPT, read them with `get_recorded_orders` and completed trades with
 `get_completed_fills`. Do not describe an order count as completed trades.
 
 Read the available tool schemas before calling them. Preserve source units,
@@ -873,12 +873,12 @@ account facts and any decision the user needs to make. A briefing request alone
 does not create a recurring schedule. When the user requests recurrence, the
 host owns it: confirm cadence, account, timezone, destination and stop behavior,
 manually verify the briefing first, then use the host's supported scheduler.
-Keep repeated unchanged checks quiet unless the user requested status reports.
+Do not report repeated unchanged checks unless the user requested status reports.
 If account, cadence, IANA timezone, destination or stop behavior is missing,
 ask for the missing fields before scheduling. State the host's DST behavior,
 retain each fact's observed time and source freshness decision, and agree what
 counts as a meaningful change. Stale/unavailable facts need an explicit warning;
-they must not become a reassuring unchanged check.
+never report them as an unchanged check.
 
 ## Strategy modes, sessions and Telegram
 
@@ -893,9 +893,9 @@ and per-strategy caps; do not conflate them.
    every owned account and add the signed `dailySettledPnl.netUsd` readings for
    the same UTC day. A missing reading leaves the total unknown: fail closed on
    new risk-increasing entries only when a broad MaxDailyLossUsd is set.
-2. Per strategy book (agent-enforced): each Live own_ai book may keep its own
-   `dailyLossGateUsd` in that book's store policy (for example DN
-   `/cursor/stores/self/delta-neutral/daily-loss-policy.json`). Strategy-book
+2. Per strategy book (agent-enforced): each strategy a connected AI runs Live may keep its own
+   `dailyLossGateUsd` in that strategy's own policy file.
+   Strategy-book
    gates are not MaxDailyLossUsd and must not block a different strategy.
    Directional Signals and Delta Neutral must not share one USD gate unless the
    owner explicitly asks for a broad-account limit.
@@ -906,7 +906,7 @@ Read `getRiskConfiguration` before changing account risk settings. Listed
 Idempotency-Key on retries. Omitted preference fields retain their saved value;
 explicit null clears a nullable limit. A null limit is unconfigured. Preview
 the account-wide effect and apply the saved access level before submitting.
-Unsupported models and amounts the owner would round are rejected before preview.
+Unsupported models and amounts that would need rounding are rejected before preview.
 Read back the receipt and configuration: `pending` means saved, not applied,
 and saving limits does not prove a live strategy, writer lease or trading readiness.
 
@@ -921,7 +921,7 @@ uses observed equity. Neither setting guarantees a fill price or closes a positi
 Check `getStrategyDetail` for `runner.smartRiskStatus` on every run. A Paper or
 Signal hold routes attributed orders to that mode. Preserve attribution and never
 retry the order as Live. When paused, checking, expired or revoked, stop sending
-entries. Only arm `setStrategyRunner` with `smartRisk` alone on explicit request.
+entries. Arm Smart Risk only on explicit request, by sending `smartRisk` alone to `setStrategyRunner`.
 Include a fresh policy UUID and UTC expiry. An optional `resumeWhen` allows the
 same runner to resume after Paper if all triggers clear and recovery checks pass.
 An optional `closePositionIds` authorizes only the exact listed legs. Check each
@@ -956,9 +956,8 @@ Password and MFA changes use the secure browser settings flow at
 `getTelegramSignalPreferences` reads saved destinations, `botConfigured`,
 `verifiedAtUtc` and `lastDeliveredAtUtc`. These are distinct observations: a saved
 chat or an accepted test does not prove ongoing signal delivery. The existing
-plan must include Telegram signals. Individually approve destination creation,
-editing, deletion, preferences, routing or sending one exact test message before
-using the corresponding write. A test may consume existing communication usage
+plan must include Telegram signals. Follow the saved access level before each
+destination, preference or routing change and before each exact test message. A test may consume existing communication usage
 and requires the exact saved `channelId`; omitting it does not select the default.
 Approve the preview's final normalized `message`, which defaults to
 "Flusso Telegram connection test" when omitted. `updateTelegramSignalPreferences`

@@ -22,7 +22,7 @@ Turn the request into a search question with four parts: the effect (for
 example momentum, carry, funding), the market (crypto perpetuals, FX, equities,
 prediction markets), the horizon, and the claim (it earns, it predicts, it
 survives costs). Write two to four search phrases, including the academic name
-of the effect ("time-series momentum", "favourite-longshot bias", "currency
+of the effect ("time-series momentum", "favorite-longshot bias", "currency
 carry", "perpetual futures funding").
 
 ## 2. Search scholarly sources first
@@ -62,13 +62,13 @@ alone. The card template and grading rubric are in [sources](references/sources.
   change, or only one bull market?
 - **Universe**: which assets, venues, and how they were chosen. Survivorship?
 - **Method**: signal, portfolio construction, rebalancing, holding period.
-- **Costs**: fees, spreads, funding, borrow, slippage. Gross returns only is a
-  weakness, not a detail.
+- **Costs**: fees, spreads, funding, borrow, slippage. Reporting only gross returns is a
+  weakness.
 - **Out of sample**: a holdout period, other markets, or post-publication data.
 - **Replication**: has anyone else reproduced it? Did it shrink?
 - **Statistics**: t-statistic, number of strategies tried. Below 3.0 with many
   tries is weak.
-- **Capacity**: does the effect live in small, illiquid assets?
+- **Capacity**: is the effect concentrated in small, illiquid assets?
 
 ## 4. Grade and synthesise
 
@@ -78,9 +78,9 @@ decay: many published effects weaken after publication.
 
 Translate the evidence to the user's market on Flusso. A result on US stocks
 from 1965 to 2010 is weak evidence for a crypto perpetual today; say how far
-the evidence travels.
+the evidence applies.
 
-## 5. Cite and keep
+## 5. Cite and save
 
 Cite every claim with authors, year, title, venue, and a DOI or stable URL.
 Prefer `https://doi.org/<DOI>`. Check that the DOI resolves before citing it;
@@ -101,6 +101,6 @@ or the [backtest review skill](../backtest-review/SKILL.md).
 ## Example prompts
 
 - "What does the academic research say about time-series momentum in crypto?"
-- "Find peer-reviewed evidence on the favourite-longshot bias in prediction markets."
+- "Find peer-reviewed evidence on the favorite-longshot bias in prediction markets."
 - "Review the literature on currency carry since 2008, with DOIs."
 - "Is there replicated evidence that perpetual funding rates predict returns?"

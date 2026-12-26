@@ -8,7 +8,7 @@ user; Approve for me lets the agent review and confirm; Full access lets the
 agent act toward the user's goal without approval questions. This setting takes
 precedence over older per-action approval wording in this document.
 
-Version `0.1.104` connects your Flusso account to ChatGPT,
+Version `0.1.105` connects your Flusso account to ChatGPT,
 Claude, and other compatible AI agents. Check performance, explore opportunities,
 research markets with academic evidence, record observations in your private
 Journal, and build, test and publish a strategy in the Strategy Builder.
@@ -36,7 +36,7 @@ publication or a completed live trade. Verify the installed host separately.
 
 ### Install the plugin
 
-[Download the portable plugin](https://flusso.stream/downloads/flusso-0.1.104.zip)
+[Download the portable plugin](https://flusso.stream/downloads/flusso-0.1.105.zip)
 or clone this repository. Keep the hidden host files when extracting it.
 Choose your [client](#package-and-connection), sign in to Flusso and try a
 [prompt from the skills catalog](skills/CATALOG.md). Each person connects
@@ -338,7 +338,7 @@ When exact historical interval economics are covered but period-end valuation is
 missing, gross, unrealized and net P&L and return remain null with
 `historical_valuation_unavailable.v1`; the source's covered settled figures remain
 readable. Generic historical summary, performance and performance-series reads with
-a boundary between UTC hours are unavailable unless the canonical owner can certify
+a boundary between UTC hours are unavailable unless canonical records cover
 the exact interval. Whole-hour totals cannot stand in for that requested interval.
 Preserve an unavailable response; never round the requested boundaries or replace
 missing values with zero. A current zero open-position mark also cannot certify a
@@ -385,7 +385,7 @@ contract or share pays $1 if its outcome happens. Event-contract orders buy
 only: selling before settlement is not available yet
 (`event_contract_sell_unavailable`), so positions are held to settlement. A buy
 needs free US dollars on Kalshi, or free collateral (pUSD) on Polymarket, for the
-price plus the venue's fee, and nothing more. To take the other side of a Kalshi
+price plus the venue's fee. To take the other side of a Kalshi
 outcome, buy the other outcome, but not while the account holds or is buying the
 opposite outcome of the same market (`event_contract_offset_unavailable`). Its
 conditions are `maxSlippagePct` and `maxNotionalUsd` (a premium cap that does
@@ -393,7 +393,7 @@ not count the venue's fee); `minVolume24hUsd` is refused because Kalshi reports
 volume in contracts and Polymarket's facts carry lifetime volume, not dollars,
 and `marginMode`, `attachedExits` and `maxLeverage` are refused by name. Each operation refuses the other operations'
 keys and names the one to use.
-Show the exact orders and obtain
+Show the exact orders and follow
 the saved access level before committing or submitting. The
 [order tool reference](skills/flusso/references/account-operations.md#calling-the-order-tool)
 describes the account path, body, confirmation token and retry key.
@@ -604,7 +604,7 @@ Keep synthetic scenarios, observed replay and live performance distinct.
 it creates no recurring task. Any recurrence belongs to the host and requires
 the user's account, cadence, timezone, destination and stop behavior. Verify a
 manual briefing first, agree the host's daylight-saving behavior and meaningful
-change rules, and keep unchanged checks quiet unless requested. Stale or
+change rules, and do not report unchanged checks unless requested. Stale or
 unavailable facts require an explicit warning.
 
 ## Strategy modes, sessions and Telegram
@@ -624,9 +624,8 @@ Password and MFA changes use the secure browser settings flow at
 `getTelegramSignalPreferences` reads saved destinations, `botConfigured`,
 `verifiedAtUtc` and `lastDeliveredAtUtc`. These are distinct observations: a saved
 chat or an accepted test does not prove ongoing signal delivery. The existing
-plan must include Telegram signals. Individually approve destination creation,
-editing, deletion, preferences, routing or sending one exact test message before
-using the corresponding write. A test may consume existing communication usage
+plan must include Telegram signals. Follow the saved access level before each
+destination, preference or routing change and before each exact test message. A test may consume existing communication usage
 and requires the exact saved `channelId`; omitting it does not select the default.
 Approve the final normalized `message` in the preview; an omitted message becomes
 "Flusso Telegram connection test". `updateTelegramSignalPreferences` replaces
@@ -657,7 +656,7 @@ run. Local component tests and schema validation do not replace these checks.
 | P2 | “Compare these two spot instruments using the same quote currency and observation window.” | `search_instruments` or `get_market_snapshot` resolves source identities; `compare_assets` requests the same asset group and optional instrument type. Only compatible, available observations are compared; missing or stale measures remain unavailable. |
 | P3 | “Show this account's holdings, including its known unpriced asset, then give me a morning briefing in America/Barbados.” | `get_portfolio_snapshot` preserves the unpriced holding and server-produced totals as partial or unavailable; it does not substitute zero or present the priced subtotal as complete. `get_morning_brief` uses the same selected account and exact IANA timezone, reports source-health warnings, and creates no schedule or financial action. |
 | P4 | “Review this declarative strategy and save the draft after I approve it.” | `get_strategy_capabilities` establishes supported graph rules. `create_strategy_draft` previews the exact write, including the trimmed name that will be stored; persistence occurs only after matching confirmation. A retry retains its key and produces no duplicate draft. Live activation remains off. |
-| P5 | “Validate my saved draft, then simulate it with the version, source revision and costs I approve.” | `validate_strategy` and `start_backtest` each obtain exact confirmation before any persisted work or additional charge for the run. `get_strategy_versions` identifies the reviewed immutable version; `start_backtest` sends it as `request.expectedStrategyVersion` on either an executable observed replay (manifest hash, `BTCUSDT`, venue, `scenario` null) or a complete synthetic scenario. The preview shows the stored command: the manifest hash and venue are lowercase, the instrument is `BTCUSDT`, and surrounding spaces are removed. Synthetic timing and fees belong inside the scenario. Request-level dates, equity, fees, slippage, and fill model are rejected before confirmation and create no run. A quote-only scenario must use one L1 quote stream (`orderBookDepth` 1, no trades, gaps, halts or funding, `correlationRegime` `not_applicable`, `volatilityRegime` `normal` or `uniform`); any other value is rejected before confirmation and is not simulated. A source-only observed replay is rejected the same way. `get_backtest` retains version/source evidence and distinguishes simulation from live performance. A version mismatch, unsupported data, insufficient allowance or run failure is reported without invented results. |
+| P5 | “Validate my saved draft, then simulate it with the version, source revision and costs I approve.” | `validate_strategy` and `start_backtest` each obtain exact confirmation before any persisted work or additional charge for the run. `get_strategy_versions` identifies the reviewed immutable version; `start_backtest` sends it as `request.expectedStrategyVersion` on either an executable observed replay (manifest hash, `BTC-USD` or `BTCUSDT`, venue, `scenario` null) or a complete synthetic scenario. The preview shows the stored command: the manifest hash and venue are lowercase, the instrument is uppercase, and surrounding spaces are removed. Synthetic timing and fees belong inside the scenario. Request-level dates, equity, fees, slippage, and fill model are rejected before confirmation and create no run. A quote-only scenario must use one L1 quote stream (`orderBookDepth` 1, no trades, gaps, halts or funding, `correlationRegime` `not_applicable`, `volatilityRegime` `normal` or `uniform`); any other value is rejected before confirmation and is not simulated. A source-only observed replay is rejected the same way. `get_backtest` retains version/source evidence and distinguishes simulation from live performance. A version mismatch, unsupported data, insufficient allowance or run failure is reported without invented results. |
 | P6 | “What was my balance on this past day, and my performance over these 19 days?” | Historical balances bind the explicit exclusive UTC cutoff, preserve the observation time and degraded coverage, and leave missing history null. Windowed reads echo the exact requested start/end; current open marks do not become historical period-end returns. Any report creation is separately previewed and confirmed, and its returned status and source quality determine whether a result is available. |
 | P8 | “Approve these exact hourly BTC/USD buy-limit bounds, then recover this run by its original key.” | Exact policy creation is confirmed separately; only the listed granted-run operation uses durable bounds. One slot yields one command; expired or revoked authority prevents new admission. Key recovery reads the existing run without another provider call. Submission is not a fill. Runtime spot certification and writer authority must already exist. |
 | P7 | “Prepare this exact perpetual-futures limit order, then cancel this owned canonical order after I approve each action.” | Each listed action previews the exact schema, uses its matching owner confirmation and stable retry key, and passes the existing account, risk, consent and writer checks. Refused or unknown outcomes stay explicit; a submitted command is not a fill. No custom strategy or writer lease is created. |
@@ -676,6 +675,6 @@ host approval require separate review evidence.
 
 ### Local Journal add-on
 
-Use the separate open-source [Flusso Listener](https://github.com/Tok6Flow0/flusso-listener) for an encrypted local Journal, optional cloud notebook reading and a local model. The Journal skill honors local-only storage. See the [local setup guide](https://flusso.stream/how-it-works#local-journal). Installing or journaling does not enable execution.
+Use the separate open-source [Flusso Journal desktop app](https://github.com/Tok6Flow0/flusso-listener) for an encrypted local Journal, optional cloud notebook reading and a local model. The Journal skill honors local-only storage. See the [local setup guide](https://flusso.stream/how-it-works#local-journal). Installing or journaling does not enable execution.
 
 Strategy Builder can research YouTube creators, individual videos and public web topics through the connected account. A web topic searches scholarly sources first and leaves out blogs. Ask “Research opening range breakout rules for my strategy and show me the sources.” Review the brief and any missing rules before building.

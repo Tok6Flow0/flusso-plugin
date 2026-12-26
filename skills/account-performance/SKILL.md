@@ -29,7 +29,7 @@ including a compound request, through the shared confirmation rules.
 
 On the ChatGPT connection, `get_portfolio_snapshot` takes the same window.
 For the past 30 days that is `windowStartUtc` only. Its performance resource
-is that period. Balances, positions, reconciliation and integrity stay
+covers that period. Balances, positions, reconciliation and integrity stay
 current observations.
 
 Decline to report a total if a page is missing, assets are unpriced, rows
@@ -71,7 +71,7 @@ For one chart, select its `dashboard` name. Send only the applicable selectors.
 | Question | Dashboard selections | Optional selector |
 | --- | --- | --- |
 | Performance, daily ledger, cumulative results or observed portfolio values | `performance`, `calendar`, `curve`, `equity` | `window` of `24h`, `7d`, `30d`, `90d`, `ytd`, `1y` or `all` |
-| Simulation, fan, terminal changes, goal odds, sample paths, drawdown, chance of gains and highs | `projections`, `fan`, `outcomes`, `goals`, `paths`, `drawdown`, `probabilities` | `horizon` of `30d`, `90d`, `6m` or `1y` |
+| Simulation, fan, terminal changes, target probability, sample paths, drawdown, probability of profit and time to new high | `projections`, `fan`, `outcomes`, `goals`, `paths`, `drawdown`, `probabilities` | `horizon` of `30d`, `90d`, `6m` or `1y` |
 | Actual versus simulated, monthly outlook and risk | `onTrack`, `monthly`, `ranges`, `lossLimits`, `sizing`, `stress` | None |
 
 Use `nextOffset` as `offset` for older calendar, curve or equity points.
@@ -79,7 +79,7 @@ Use `nextOffset` as `offset` for older calendar, curve or equity points.
 Fan and sampled levels use `simulation.unit`. Terminal changes are differences.
 For exact custom periods, omit the dashboard selectors and follow the window rules below.
 
-## Read the period they asked for
+## Read the requested period
 
 For "the past 30 days," read summary or performance the way the account screen
 does. Pass only `windowStartUtc`, set to the start of the current UTC hour
@@ -101,7 +101,7 @@ echoes. If `valuationMethod` is `historical_valuation_unavailable.v1`, keep
 null gross, unrealized, net, and return, and still report settled fees,
 funding, and realized P&L. Do not call that null net zero, and do not replace
 it with the screen's current-mark net. A boundary between UTC hours is
-unavailable. Preserve that result; do not slide it onto a nearby hour.
+unavailable. Preserve that result; do not round it to a nearby hour.
 
 When the source returns `kalshi_observed_cohort_period_mtm.v1`, keep its
 opening and closing cohorts and say the coverage is that cohort, not the whole
@@ -114,7 +114,7 @@ an exclusive `asOfUtc` at the next midnight in the user's timezone. It is the
 latest retained observation, not proof that every venue was present. Never
 replace a missing historical balance with today's balance or with zero.
 
-## Say what the figures are
+## State the basis of the figures
 
 Lead with the period, the valuation method, and whether the read is complete.
 Canonical amounts use the performance `currency`, which is USD. On ChatGPT,

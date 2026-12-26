@@ -125,7 +125,7 @@ other's payments. Inspect both histories and their original payout intervals;
 do not normalize historical averages using today's interval when that interval
 changed. Use the selected release's stability, holding and cost criteria before
 making a net-return claim. Any carry illustration remains a labeled hypothesis;
-private risk owns final sizing, economics and admission.
+execution's risk checks decide final sizing, economics and admission.
 
 An hourly monitor or hourly income target does not require hourly settlement.
 Show each leg's actual settlement cadence and distinguish indicative hourly
@@ -141,7 +141,7 @@ ask only when that distinction changes the proposed hedge. Equal contract counts
 are not equal exposure across venues. Size both legs to the release's hedge rule,
 apply each venue's size and price steps, and show both resulting notionals and any
 residual exposure. Respect both the owner's combined ceiling and each order's
-ceiling; neither is a required allocation. A leverage ceiling permits a witnessed
+ceiling; neither is a required allocation. A leverage ceiling permits a verified
 native per-order choice where supported, otherwise it requires proven configured
 leverage within the ceiling. It does not change account-wide leverage or margin
 settings. Read depth at the resulting per-leg size when it is available. If no
@@ -226,7 +226,7 @@ canonical orders, fills and positions and correlate returned command and order
 identifiers. After an unknown or lost response, retain the original list and
 key and inspect those reads before any retry; never replace the key, resize an
 order or send a second list. If lineage cannot be recovered, remain
-unresolved; never guess IDs. Missing rows do not prove flat.
+unresolved; never guess IDs. Missing rows do not prove the position is flat.
 
 Monitor both funding histories and canonical exposure for drift, partial fills,
 carry reversal and the selected release's exit criteria. A requested schedule
@@ -239,5 +239,5 @@ orders opened. Name each leg to close (compose both ids in one batch of ≤25, o
 closes); never assume selecting one leg closes the pair. Keep each result status;
 rejected or `not_found` is not closed. Read fresh authoritative exposure and fills
 afterward. Reconcile any unresolved or open opening orders too: they may still fill
-after a close. Claim flat only when the canonical owner proves no exposure or
+after a close. Claim flat only when canonical records prove no exposure or
 remaining opening-order risk.

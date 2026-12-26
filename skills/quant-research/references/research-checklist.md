@@ -10,24 +10,24 @@ Write and save this before any simulation, backtest or paper run starts.
 | Field | Example |
 | --- | --- |
 | Hypothesis | BTC perpetual funding above 0.05% per 8 hours predicts a negative next-day return on KuCoin. |
-| Economic reason | Crowded leveraged longs pay to hold and unwind on small shocks (behavioural and structural). |
-| Kill result | Net next-day return not below zero after costs in the out-of-sample period. |
+| Economic reason | Crowded leveraged longs pay to hold and unwind on small shocks (behavioral and structural). |
+| Rejection criterion | Net next-day return not below zero after costs in the out-of-sample period. |
 | Market and venue | KuCoin BTCUSDT perpetual; funding read through Flusso `getMarketFacts`. |
 | Signal rule | Funding at the last settlement above 0.05% per 8 hours. |
 | Entry and exit | Short at the next hour open; exit after 24 hours or at a 3% stop. |
 | Sizing | Fixed notional; no leverage above 2x. |
 | Costs assumed | Taker fee both sides, funding paid or received while held, 5 bps slippage. |
-| Metric and threshold | Net annualised Sharpe above 1.0 and deflated Sharpe probability above 0.95. |
+| Metric and threshold | Net annualized Sharpe above 1.0 and deflated Sharpe probability above 0.95. |
 | Sample split | In-sample to 2024-12-31; out-of-sample from 2025-01-01. |
 | Variants planned | 6 (two thresholds, three holding periods). |
-| Flusso tests | Synthetic simulation for rule sanity; paper run for 30 days. |
+| Flusso tests | Synthetic simulation for rule checks; paper run for 30 days. |
 | Evidence grade | From the literature review: A, B, C or none. |
 
 ## Stage gates
 
 | Stage | Deliverable | Gate |
 | --- | --- | --- |
-| Hypothesis | One falsifiable sentence and a reason | A kill result is written down |
+| Hypothesis | One falsifiable sentence and a reason | A rejection criterion is written down |
 | Literature | Graded evidence with DOIs or URLs | Grade recorded, or "no credible evidence" |
 | Data | Source, frequency, freshness and gaps for each input | No input is assumed |
 | Test design | The record above, saved | Saved before any run |

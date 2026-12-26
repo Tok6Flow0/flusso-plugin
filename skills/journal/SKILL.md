@@ -1,6 +1,6 @@
 ---
 name: journal
-description: Read and update your private Flusso Journal with Markdown articles or structured asset and strategy observations, in your cloud account or a configured local Flusso Listener. Use for research notes, signal logs, notebooks, approved recurring observations, and optional Journal Telegram alerts.
+description: Read and update your private Flusso Journal with Markdown articles or structured asset and strategy observations, in your cloud account or a configured Flusso Journal desktop app. Use for research notes, signal logs, notebooks, approved recurring observations, and optional Journal Telegram alerts.
 ---
 
 # Flusso Journal
@@ -20,7 +20,7 @@ a strategy, or establish a trade's outcome.
 
 ## Choose local or cloud storage
 
-Follow the user's chosen destination. For a configured local Flusso Listener,
+Follow the user's chosen destination. For a configured Flusso Journal desktop app,
 read its installed README and use its Journal CLI with content on stdin. Reuse
 the same Markdown body and optional `product.journal_signal.v1` snapshot; retain
 source timestamps, units and missing values. Read the saved entry back and keep
@@ -130,13 +130,13 @@ close a short, so one does not establish the other. Copy an action, reference
 price, quantity, or USD notional only when the source or user actually supplies
 it, and explain user-supplied or derived figures in `body`.
 
-An amount needs its meaning: keep `quantity`, `quantityUnit`
+Keep `quantity`, `quantityUnit`
 (`tokens`/`contracts`/`base`/`quote`), and `quantityAsset` together. A cash budget
 is not a token or contract count. If a useful estimate is requested, use the
 source price and applicable published unit conversion, identify the inputs and
 label the result as an estimate; ask only when ambiguity changes the requested
 note. Leave missing size, unit, direction, price, and source clocks null. An
-unsized or degraded observation can still be journaled honestly. Saving it
+unsized or degraded observation can still be journaled with its gaps stated. Saving it
 never submits, schedules, or authorizes an order.
 
 ## Journal ordinary proposed orders
@@ -159,7 +159,7 @@ tighter value as `conditions.maxLeverage`. Do not invent a venue's published
 maximum. The ordinary order tool can carry
 each order's own `conditions`, including `maxNotionalUsd` and `maxLeverage`; execution
 checks them using its authoritative instrument and account facts. For leverage,
-execution binds a witnessed native per-order choice where supported; otherwise
+execution binds a verified per-order leverage setting where supported; otherwise
 it requires proven configured leverage within the ceiling. Missing private proof
 is unavailable, not permission to use a public venue maximum.
 
@@ -168,7 +168,7 @@ A hedge uses two independent ordinary submissions in one
 concurrency. A shared `placeAtUtc` can coordinate dispatch but cannot make the
 orders atomic or guarantee simultaneous fills.
 
-**Research vs executable ticket.** A short opportunity can stay `reviewed` with
+**Research vs executable ticket.** A short-lived opportunity can stay `reviewed` with
 `signal: null`. When the scan already has exact public instrument, side,
 contract quantity, and limit price on each leg, save a **separate** `watching`
 entry whose body contains exactly one fenced `flusso-orders` JSON ticket
@@ -181,13 +181,13 @@ account and instrument. Sending `maxLeverage` without that proof is refused.
 For owned CLOSE with verified canonical position IDs, save a separate
 `watching` entry with one `flusso-close` fence (`id`, `positionIds`); the
 listener calls reduce-only `closeTradingAccountPositions`. Do not invent
-non-reduce limit sells/buys that look like new exposure. Missing size, price or
-position IDs → research only. Do not turn an old research note into a ticket by
+limit orders without reduce-only that can open new exposure. If size, price or
+position IDs are missing, keep the note research-only. Do not turn an old research note into a ticket by
 editing it, or reuse a refused ticket `id`. A model ticket is accepted only
-when it repeats fields stated in the note and passes the same checks as a fence. The local Flusso Journal app must be running with auto-trade
+when it repeats fields stated in the note and passes the same checks as a fence. The Flusso Journal desktop app must be running with auto-trade
 on, the notebook in scope, and write-connected Flusso; otherwise the ticket
-waits until those gaps close inside the action window. The on-device Qwen model may return one ticket copied from fields in the note.
-It cannot call MCP. Submission is the desktop listener’s Flusso connection.
+waits until those conditions are met within the action window. The on-device Qwen model may return one ticket copied from fields in the note.
+It cannot call MCP. The desktop listener submits through its Flusso connection.
 The listener refuses a ticket that is missing a required field. Setup and downloads:
 https://flusso.stream/how-it-works#local-journal and
 https://github.com/Tok6Flow0/flusso-listener/releases.

@@ -2,6 +2,8 @@
 
 Every skill in the Flusso plugin for Claude, ChatGPT, Codex, Cursor and Grok.
 Paste a prompt into your AI after connecting Flusso.
+Each metered read that returns an answer costs 1 Flow Credit. See
+[which calls are free](../README.md#access-cost-and-data-boundaries).
 
 | Skill | What it does | Try asking |
 | --- | --- | --- |

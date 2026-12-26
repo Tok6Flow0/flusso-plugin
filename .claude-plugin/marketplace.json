@@ -6,14 +6,14 @@
   },
   "metadata": {
     "description": "Use your AI agent to check performance, research markets, build and test strategies, journal observations, and run approved schedules with Flusso.",
-    "version": "0.1.99"
+    "version": "0.1.100"
   },
   "plugins": [
     {
       "name": "flusso",
       "source": "./",
       "description": "Use your AI agent to check performance, research markets, build and test strategies, journal observations, and run approved schedules with Flusso.",
-      "version": "0.1.99",
+      "version": "0.1.100",
       "homepage": "https://flusso.stream/how-it-works#tools"
     }
   ]

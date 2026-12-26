@@ -9,7 +9,7 @@ agent act toward the user's goal without approval questions. This setting takes
 precedence over older per-action approval wording in this document.
 
 
-Version `0.1.99` connects your Flusso account to ChatGPT,
+Version `0.1.100` connects your Flusso account to ChatGPT,
 Claude, and other compatible AI agents. Check performance, explore opportunities,
 research markets with academic evidence, record observations in your private
 Journal, and build, test and publish a strategy in the Strategy Builder.
@@ -36,7 +36,7 @@ publication or a completed live trade. Verify the installed host separately.
 
 ### Install the plugin
 
-[Download the portable plugin](https://flusso.stream/downloads/flusso-0.1.99.zip)
+[Download the portable plugin](https://flusso.stream/downloads/flusso-0.1.100.zip)
 or clone this repository. Keep the hidden host files when extracting it.
 Choose your [client](#package-and-connection), sign in to Flusso and try a
 [prompt from the skills catalog](skills/CATALOG.md). Each person connects
@@ -531,11 +531,12 @@ write, read the owned draft and immutable versions before retrying.
 ## Access, cost and data boundaries
 
 Checking access, discovering capabilities and previewing a change are free.
-A read costs 1 Flow Credit per 20 answered reads. An action that changes
-something costs 1 credit when it succeeds, is accepted or has an unknown outcome.
-Refusals, failures, order cancellations, position closes and ending an order
-hold are free. Releasing a reserve is metered. Research and simulations can
-have separate costs. See [Flow Credits](https://flusso.stream/how-it-works#mcp-credits).
+Each metered read that returns an answer costs 1 Flow Credit and gets its own receipt.
+A metered change costs 1 credit when it succeeds, is accepted or has an unknown
+outcome. Refusals, failures, order cancellations, position closes, ending a
+venue hold and posting a strategy update are free. Releasing a reserve is
+metered. Research and simulations can have separate costs.
+See [Flow Credits](https://flusso.stream/how-it-works#mcp-credits).
 
 Connecting and included account controls work on the Flusso Free plan.
 Every operation still requires the appropriate consent scope, current identity

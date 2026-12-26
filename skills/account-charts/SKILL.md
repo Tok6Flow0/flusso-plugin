@@ -14,8 +14,8 @@ never change the account, so no approval question is needed to show one.
 ## Which chart
 
 Each chart is one tool. Call it directly; there is no need to list
-capabilities first. Each call is one read: a read costs 1 Flow Credit per 20
-answered reads, and none when it is refused or fails.
+capabilities first. Each chart call costs 1 Flow Credit when it returns
+an answer. Refused or failed calls are free.
 
 | The user asks | Call |
 | --- | --- |

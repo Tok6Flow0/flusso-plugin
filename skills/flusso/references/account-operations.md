@@ -500,20 +500,19 @@ event-contract buy that came from this owner's own order with
 `cancelTradingAccountOrder`; an order placed directly on Kalshi or Polymarket
 is refused as `order_lineage_unavailable`.
 
-A read costs 1 Flow Credit per 20 answered reads, charged when the twentieth
-lands. An action that changes something costs 1 Flow Credit when it is carried
-out or its outcome is unknown. Flusso decides which a call is from the
-operation it ran, not from anything the call says. A refused or failed
-operation uses none; a retry of the same request
+Each metered read that returns an answer costs 1 Flow Credit and gets its own
+receipt. A metered change costs 1 Flow Credit when it succeeds, is accepted
+or has an unknown outcome. Flusso determines the charge from the operation
+it ran. Refused or failed operations are free. A retry of the same request
 with its original Idempotency-Key within 24 hours is not charged again where the
 operation's replayBehavior is `same_request_or_reject`. Any other write is charged
 each time it is carried out. The Flow Credits balance is two parts that add up: included
 credits (the plan's weekly allowance, replaced at each reset) and additional
 credits (bought or awarded, never reset, never expire). Included credits are
 spent first, then additional credits the owner turned on. `getBilling`
-states both in `summary.flowCredits`. Listing
-capabilities, reading account access and previewing a change use none. That is what limits a connected
-AI or app. No paid plan sets a daily cap on orders, so do not count or ration
+states both in `summary.flowCredits`. Listing capabilities, reading account
+access, previewing a change, ending a venue hold and posting a strategy update
+are free. No paid plan sets a daily cap on orders, so do not count or ration
 them. Orders the owner places in Flusso itself are not
 charged this way. Unattended desktop auto-trade is included from Automate
 upward. A `flow_credits_exhausted` result or a `desktop_auto_trade_not_included`

@@ -55,7 +55,7 @@ for newer replications with the [literature review skill](../../literature-revie
 - **Reason**: liquidity providers are paid to absorb short-term order
   imbalance; related assets drift apart and back.
 - **Breaks**: a real change in fundamentals, so the gap never closes; costs
-  eat small edges.
+  exceed small edges.
 - **Flusso**: crypto pairs across venues or assets, FX crosses.
 - **Check**: half-life of the spread, costs per round trip, stability of the
   relationship out of sample.

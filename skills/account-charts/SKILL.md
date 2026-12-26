@@ -1,6 +1,6 @@
 ---
 name: account-charts
-description: Show the customer's Flusso charts in the conversation - performance, outlook (simulated futures), positions and exposure, and risk limits. Use when the user asks to show, chart, graph or draw their performance, returns, outlook, projected returns, positions, exposure or risk limits.
+description: Show the customer's Flusso charts in the conversation - performance, outlook (simulated paths), positions and exposure, and risk limits. Use when the user asks to show, chart, graph or draw their performance, returns, outlook, projected returns, positions, exposure or risk limits.
 ---
 
 # Flusso account charts
@@ -44,14 +44,14 @@ limits span every owned account and count a day from 00:00 UTC.
   tab and the same simulation as the Projections tab. Never recompute,
   annualize or extrapolate them yourself.
 - The outlook is a simulation from the account's own recent settled days. Call
-  it an outlook or a range of simulated futures, never a forecast, a target or
+  it an outlook or a range of simulated paths, never a forecast, a target or
   a promise.
 - A limit the account has not set reads "Not set": it is not zero and not
   unlimited. `limitsAvailable: false` means the limits could not be read, and
   a null usage (today's loss, open positions) could not be read either.
-- The exposure total is the priced positions added up. When `measure` is
+- The exposure total is the sum of priced positions. When `measure` is
   "Priced exposure", some positions had no price or the book ran past one page;
-  say what was left out.
+  say what is missing.
 - An error result keeps Flusso's code. `flow_credits_exhausted` is definitive:
   report it and do not retry.
 - `no_trading_account`, `no_settled_history` and `insufficient_history` are

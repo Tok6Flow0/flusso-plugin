@@ -54,7 +54,7 @@ Fee tiers, funding caps and contract rules change; never quote one from memory.
   early-resolution rules.
 - Settlement timing, and capital locked until then: the return per day held
   matters more than the return per contract.
-- Fee formula and where it bites (often largest near 50 cents).
+- Fee formula and the prices where the fee is highest (often near 50 cents).
 - Related outcomes: mutually exclusive outcomes should sum to about 100;
   the gap is the venue's margin plus fees.
 - Position limits and who may trade (jurisdiction).

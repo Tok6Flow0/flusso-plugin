@@ -13,11 +13,11 @@ user; Approve for me lets the agent review and confirm; Full access lets the
 agent act toward the user's goal without approval questions. This setting takes
 precedence over older per-action approval wording in this document.
 
-Research reads and writes nothing to the account until a step below says so.
+Research only reads. It writes nothing to the account until a step below says so.
 It never places an order. Simulations, paper runs and research imports use the
 account's allowance and Flow Credits, so say that before starting one.
 
-This skill is the spine. Each stage ends in a written deliverable and a gate.
+Follow the stages in order. Each stage ends in a written deliverable and a gate.
 Do not move on until the gate passes, and do not go back and edit an earlier
 deliverable to fit a result. Use the [research checklist](references/research-checklist.md)
 for the template and the pre-registration record.

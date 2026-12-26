@@ -52,12 +52,12 @@ read the connection metadata and preserve the original request and caller key
 for any retry. A probe has no durable caller-key replay guarantee. A configured
 row, a successful save and a usable venue probe are separate observations.
 `probeStatus` `configured` is not one fact. Read `probeMessage`. A degraded
-latest balance reading means the venue did answer and still does not prove
-that credential scope. "Has not answered" means there is no balance reading.
+latest balance reading means the venue did respond and still does not prove
+that credential scope. "Not yet verified" means there is no balance reading.
 A null `lastProbedAtUtc` does not contradict either message. Do not describe
 either row as ready to trade. `balanceStatus` `unavailable` means this
 credential row has no attributed amount. When `probeMessage` says the venue
-answered, read `balances` for that venue. A venue that appears only in
+confirmed the account, read `balances` for that venue. A venue that appears only in
 balances is not a configured connection. Do not invent one.
 `integrity` `report.valid` false is a diagnostic count. It does not erase
 positions, fills, or balances that were returned. Report the issue codes.
@@ -891,7 +891,7 @@ and per-strategy caps; do not conflate them.
    not zero and is not a shared strategy budget. For an owner-set account daily
    loss limit, request `getRiskConfiguration` with `includeDailyPnl: true` for
    every owned account and add the signed `dailySettledPnl.netUsd` readings for
-   the same UTC day. A missing reading leaves the total unknown — fail closed on
+   the same UTC day. A missing reading leaves the total unknown: fail closed on
    new risk-increasing entries only when a broad MaxDailyLossUsd is set.
 2. Per strategy book (agent-enforced): each Live own_ai book may keep its own
    `dailyLossGateUsd` in that book's store policy (for example DN

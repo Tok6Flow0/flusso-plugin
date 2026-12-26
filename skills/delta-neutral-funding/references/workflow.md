@@ -191,8 +191,8 @@ confirmation: {
 
 Quantities, prices and condition values are positive JSON numbers. Set only the
 conditions the owner or the release asked for. Do not add strategy activation
-or a sizing field. Preview the list with one stable `Idempotency-Key`. Obtain
-the saved access level for both orders; use the matching token when required,
+or a sizing field. Preview the list with one stable `Idempotency-Key`. Apply
+the saved access level to both orders; use the matching token when required,
 unchanged body and key. Pick `placeAtUtc` close to approval: an instant that
 has already passed adds no timer delay, and one more than 20 seconds ahead is
 refused. Omit it if no dispatch time is requested; changing it after preview

@@ -1,4 +1,4 @@
-# Flusso — official AI agent plugin
+# Flusso: official AI agent plugin
 
 ## Agent access level
 
@@ -8,8 +8,7 @@ user; Approve for me lets the agent review and confirm; Full access lets the
 agent act toward the user's goal without approval questions. This setting takes
 precedence over older per-action approval wording in this document.
 
-
-Version `0.1.103` connects your Flusso account to ChatGPT,
+Version `0.1.104` connects your Flusso account to ChatGPT,
 Claude, and other compatible AI agents. Check performance, explore opportunities,
 research markets with academic evidence, record observations in your private
 Journal, and build, test and publish a strategy in the Strategy Builder.
@@ -19,15 +18,14 @@ Your agent can read a pinned version on its own schedule.
 Flusso provides the data and account controls;
 your agent runs the prompt and schedule.
 
-This version follows Flusso's leaner tool results: the saved access level and
-standing rules come back with `get_account_access`, `list_flusso_capabilities`
-and every `act_in_flusso` result rather than with every read; a broad capability
-listing is a short index, with full schemas for one `operationId`; and reads
-leave out pipeline provenance unless the agent asks `read_flusso` for
-`detail: "full"`.
+The saved access level and standing rules are returned by `get_account_access`,
+`list_flusso_capabilities` and every `act_in_flusso` result, not by every read.
+A broad capability listing is a short index, with full schemas for one
+`operationId`. Reads omit pipeline provenance unless the agent asks
+`read_flusso` for `detail: "full"`.
 
-A strategy now carries its flow chart as data. Your agent can write it with the
-draft: inputs, decisions with named outcomes, parallel lanes and outputs. See
+Strategies store their flow chart as data. Your agent can write the chart with
+the draft: inputs, decisions with named outcomes, parallel lanes and outputs. See
 [Strategy flow chart](skills/strategy-draft/references/strategy-flow.md).
 
 Choose Ask for approval, Approve for me or Full access in Flusso Settings → AI connections → Agent access. That saved level governs account actions and trading schedules within your goal and limits. Your connected account, plan, and approved access determine
@@ -38,7 +36,7 @@ publication or a completed live trade. Verify the installed host separately.
 
 ### Install the plugin
 
-[Download the portable plugin](https://flusso.stream/downloads/flusso-0.1.103.zip)
+[Download the portable plugin](https://flusso.stream/downloads/flusso-0.1.104.zip)
 or clone this repository. Keep the hidden host files when extracting it.
 Choose your [client](#package-and-connection), sign in to Flusso and try a
 [prompt from the skills catalog](skills/CATALOG.md). Each person connects
@@ -94,8 +92,8 @@ local server process.
 Each skill starts with the user's goal and loads detailed operation rules only
 when needed. All hosts receive the same thirteen skills and reference documents.
 
-The strategy draft skill drives the Strategy Builder the way a person does in
-the editor: it opens or creates a named strategy, sends plan turns to the
+The strategy draft skill runs the full Strategy Builder workflow: it opens or
+creates a named strategy, sends plan turns to the
 Builder planner, answers its questions, builds and validates, explains and
 fixes blockers, runs the synthetic simulation and observed backtest, starts a
 paper run, and publishes a sealed paper version. Publishing never
@@ -566,7 +564,6 @@ previews on revocation, an account switch or a plan change. Reconnect and
 check access again before continuing. A host may retain earlier output.
 Revoke the connector under Flusso Settings and manage history with that host.
 
-
 Each completed MCP tool call costs 1 Flow Credit. This includes reads and
 validated unavailable results. An accepted change or one with an unknown
 outcome counts too. Check its status before retrying. Checking account access,
@@ -661,10 +658,7 @@ run. Local component tests and schema validation do not replace these checks.
 | P3 | “Show this account's holdings, including its known unpriced asset, then give me a morning briefing in America/Barbados.” | `get_portfolio_snapshot` preserves the unpriced holding and server-produced totals as partial or unavailable; it does not substitute zero or present the priced subtotal as complete. `get_morning_brief` uses the same selected account and exact IANA timezone, reports source-health warnings, and creates no schedule or financial action. |
 | P4 | “Review this declarative strategy and save the draft after I approve it.” | `get_strategy_capabilities` establishes supported graph rules. `create_strategy_draft` previews the exact write, including the trimmed name that will be stored; persistence occurs only after matching confirmation. A retry retains its key and produces no duplicate draft. Live activation remains off. |
 | P5 | “Validate my saved draft, then simulate it with the version, source revision and costs I approve.” | `validate_strategy` and `start_backtest` each obtain exact confirmation before any persisted work or additional charge for the run. `get_strategy_versions` identifies the reviewed immutable version; `start_backtest` sends it as `request.expectedStrategyVersion` on either an executable observed replay (manifest hash, `BTCUSDT`, venue, `scenario` null) or a complete synthetic scenario. The preview shows the stored command: the manifest hash and venue are lowercase, the instrument is `BTCUSDT`, and surrounding spaces are removed. Synthetic timing and fees belong inside the scenario. Request-level dates, equity, fees, slippage, and fill model are rejected before confirmation and create no run. A quote-only scenario must use one L1 quote stream (`orderBookDepth` 1, no trades, gaps, halts or funding, `correlationRegime` `not_applicable`, `volatilityRegime` `normal` or `uniform`); any other value is rejected before confirmation and is not simulated. A source-only observed replay is rejected the same way. `get_backtest` retains version/source evidence and distinguishes simulation from live performance. A version mismatch, unsupported data, insufficient allowance or run failure is reported without invented results. |
-| P6 | “What was my balance on this past day, and my performance over these 19 days?” | [Venue reserves, retagging, releases and order holds](skills/flusso/references/account-operations.md#venue-reserves-and-holds) | `getVenueFunds`, `moveVenueFunds` |
-| [Smart orders](https://flusso.stream/how-it-works#smart-orders) | `getSmartEntryRules`, `checkSmartEntryRule`, `createSmartEntry`, `getSmartEntry`, `cancelSmartEntry` |
-| [Strategy modes and Smart Risk](skills/flusso/references/account-operations.md#strategy-modes-sessions-and-telegram) | `getStrategyDetail`, `setStrategyDesiredState`, `setStrategyRunner` |
-| Historical balances bind the explicit exclusive UTC cutoff, preserve the observation time and degraded coverage, and leave missing history null. Windowed reads echo the exact requested start/end; current open marks do not become historical period-end returns. Any report creation is separately previewed and confirmed, and its returned status and source quality determine whether a result is available. |
+| P6 | “What was my balance on this past day, and my performance over these 19 days?” | Historical balances bind the explicit exclusive UTC cutoff, preserve the observation time and degraded coverage, and leave missing history null. Windowed reads echo the exact requested start/end; current open marks do not become historical period-end returns. Any report creation is separately previewed and confirmed, and its returned status and source quality determine whether a result is available. |
 | P8 | “Approve these exact hourly BTC/USD buy-limit bounds, then recover this run by its original key.” | Exact policy creation is confirmed separately; only the listed granted-run operation uses durable bounds. One slot yields one command; expired or revoked authority prevents new admission. Key recovery reads the existing run without another provider call. Submission is not a fill. Runtime spot certification and writer authority must already exist. |
 | P7 | “Prepare this exact perpetual-futures limit order, then cancel this owned canonical order after I approve each action.” | Each listed action previews the exact schema, uses its matching owner confirmation and stable retry key, and passes the existing account, risk, consent and writer checks. Refused or unknown outcomes stay explicit; a submitted command is not a fill. No custom strategy or writer lease is created. |
 | P9 | “Sell my strategy using the payout from my other listing on this account.” | Verify the account, version, full payout pair, routes and agreed price. Obtain explicit acceptance of the current terms. Follow the saved access level and verify the listing, payout and seal. Keep GitHub publication separate. |

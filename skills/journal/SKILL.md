@@ -177,7 +177,7 @@ submits. Prose alone is not submitted until the local model returns that same
 ticket from fields stated in the note.
 Prefer notional ceilings in `conditions` (`maxNotionalUsd`); only add
 `maxLeverage` when fresh authenticated configured leverage is known for that
-account and instrument — sending `maxLeverage` without that proof is refused.
+account and instrument. Sending `maxLeverage` without that proof is refused.
 For owned CLOSE with verified canonical position IDs, save a separate
 `watching` entry with one `flusso-close` fence (`id`, `positionIds`); the
 listener calls reduce-only `closeTradingAccountPositions`. Do not invent

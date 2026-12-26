@@ -224,7 +224,7 @@ Approved UTC expiry: EXPIRES_AT_UTC
    not get a second order in this hour. On expiry, revocation, missing current
    authorization or unresolved unknown execution, stop new trading and report
    the exact required next step. Do not create a replacement policy, schedule,
-   credential, writer lease, or cancellation without its the saved agent access level.
+   credential, writer lease, or cancellation without the approval the saved agent access level requires.
 ```
 
 The retry key is ASCII, deterministic, scoped to the immutable authorization

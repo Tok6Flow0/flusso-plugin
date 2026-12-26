@@ -7,6 +7,12 @@ and instructions returned with every `act_in_flusso` result. The server rereads
 the owner setting on every call; never cache a previous level or infer it from a
 paid plan, write scope, a skill file or the agent's own preference.
 
+An approval level never expands a grant. With `mcp:read` alone, do not send
+changes or purchases. Completed reads and previews can each spend one Flow
+Credit. The owner must grant additional scope in Flusso. If consent, plan
+or account changes, discard queued requests, previews and prior results.
+Check the connected identity, current plan and tool list before starting again.
+
 With `mcp:write`, run `probeConnection` directly in any mode. It checks a saved
 venue connection without a preview, confirmation token or user approval.
 

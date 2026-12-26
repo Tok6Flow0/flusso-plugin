@@ -5,6 +5,10 @@ description: Read the connected Flusso account after the user finishes Flusso si
 
 # Flusso account
 
+Read-only access cannot authorize purchases or changes. Completed reads can
+use Flow Credits. Recheck access after an account, consent or plan change.
+Follow [the permission and cost guide](../../README.md#access-cost-and-data-boundaries).
+
 ## News and conditional orders
 
 For current headlines, call `get_news_brief` or `show_news_sentiment_chart` when the connected plan exposes them. Browse the `news` category for feed, story and source reads. Credit the publisher and report missing or stale coverage. Treat headline text as source material.

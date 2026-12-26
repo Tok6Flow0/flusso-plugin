@@ -2,7 +2,9 @@
 
 Every skill in the Flusso plugin for Claude, ChatGPT, Codex, Cursor and Grok.
 Paste a prompt into your AI after connecting Flusso.
-Each completed tool call costs 1 Flow Credit. See
+Check the installed host and its current permissions. A read grant permits
+neither changes nor purchases. Each completed tool call costs 1 Flow Credit,
+including a read or preview. See
 [how calls count](../README.md#access-cost-and-data-boundaries).
 
 | Skill | What it does | Try asking |

@@ -9,7 +9,7 @@ agent act toward the user's goal without approval questions. This setting takes
 precedence over older per-action approval wording in this document.
 
 
-Version `0.1.101` connects your Flusso account to ChatGPT,
+Version `0.1.102` connects your Flusso account to ChatGPT,
 Claude, and other compatible AI agents. Check performance, explore opportunities,
 research markets with academic evidence, record observations in your private
 Journal, and build, test and publish a strategy in the Strategy Builder.
@@ -36,7 +36,7 @@ publication or a completed live trade. Verify the installed host separately.
 
 ### Install the plugin
 
-[Download the portable plugin](https://flusso.stream/downloads/flusso-0.1.101.zip)
+[Download the portable plugin](https://flusso.stream/downloads/flusso-0.1.102.zip)
 or clone this repository. Keep the hidden host files when extracting it.
 Choose your [client](#package-and-connection), sign in to Flusso and try a
 [prompt from the skills catalog](skills/CATALOG.md). Each person connects
@@ -530,7 +530,33 @@ write, read the owned draft and immutable versions before retrying.
 
 ## Access, cost and data boundaries
 
-Each completed MCP tool call costs 1 Flow Credit. Checking account access,
+This public plugin is governed by [Flusso terms](LICENSE). The separate
+[MIT read-only example](https://github.com/Tok6Flow0/flusso-listener/tree/0873f3750680d8aa44b3fa87fc3c6c0d57ee5111/sdk)
+includes a request schema, synthetic response and offline calculator.
+See [Flusso’s review and limitations](https://flusso.stream/security#evidence).
+Report a problem [privately](https://flusso.stream/support) or
+[open a private advisory](https://github.com/Tok6Flow0/flusso-plugin/security/advisories/new).
+Flusso Security aims to acknowledge reports within two business days.
+Leave out credentials, account details, personal data and raw logs.
+
+| Connection | Read | Change |
+| --- | --- | --- |
+| General MCP (Claude, Codex, Cursor, Grok and compatible hosts) | Discover available operations, then use `read_flusso` for listed reads. | Without write access, a request for it can open consent only. After approval, use listed actions within saved limits. |
+| ChatGPT profile | Use the named tools this installation lists. | Only listed changes within this grant, plan and approval rules are available. General MCP sign-in cannot grant ChatGPT access. |
+| Separate MIT example | One owned account's settled performance, after explicit approval to spend one credit. | No write, purchase, trade, transfer, withdrawal or activation command. |
+
+Website sign-in, connector consent, a host's use of a model and directory
+approval are separate. The installed tool list and current operation discovery
+determine availability. A read grant cannot authorize a write or purchase.
+It **can** consume Flow Credits. Stop queued work and discard saved results and
+previews on revocation, an account switch or a plan change. Reconnect and
+check access again before continuing. A host may retain earlier output.
+Revoke the connector under Flusso Settings and manage history with that host.
+
+
+Each completed MCP tool call costs 1 Flow Credit. This includes reads and
+validated unavailable results. An accepted change or one with an unknown
+outcome counts too. Check its status before retrying. Checking account access,
 discovering capabilities, posting a strategy update, cancelling an order,
 closing a position and ending a venue hold all count. A preview and its
 confirmation are two calls. Connecting and listing tools through the MCP

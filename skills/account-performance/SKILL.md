@@ -32,6 +32,12 @@ For the past 30 days that is `windowStartUtc` only. Its performance resource
 is that period. Balances, positions, reconciliation and integrity stay
 current observations.
 
+Decline to report a total if a page is missing, assets are unpriced, rows
+are stale, currencies are mixed without a supported conversion or integrity
+returns `valid=false`, even after HTTP success. State the account scope,
+window, observation time and partial day. Discard pending and cached results
+on an account change, downgrade or revocation. See the [synthetic example](https://github.com/Tok6Flow0/flusso-listener/tree/0873f3750680d8aa44b3fa87fc3c6c0d57ee5111/sdk).
+
 ## Answer dashboard questions
 
 For "where am I versus expectations?" start with this `read_flusso` call.

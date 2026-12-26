@@ -1,8 +1,8 @@
 {
   "name": "flusso",
   "displayName": "Flusso",
-  "version": "0.1.102",
-  "description": "Use your AI agent to check performance, research markets, build and test strategies, journal observations, and run approved schedules with Flusso.",
+  "version": "0.1.103",
+  "description": "Check performance, research markets, test strategies, publish to GitHub, sell strategies in Community, journal and run approved Flusso schedules.",
   "author": {
     "name": "Flusso",
     "url": "https://flusso.stream"
@@ -21,7 +21,9 @@
     "strategies",
     "quant-research",
     "backtesting",
-    "journal"
+    "journal",
+    "community",
+    "github"
   ],
   "mcpServers": {
     "flusso": {

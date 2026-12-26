@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "flusso",
-  "version": "0.1.102",
-  "description": "Use your AI agent to check performance, research markets, build and test strategies, journal observations, and run approved schedules with Flusso.",
+  "version": "0.1.103",
+  "description": "Check performance, research markets, test strategies, publish to GitHub, sell strategies in Community, journal and run approved Flusso schedules.",
   "author": {
     "name": "Flusso",
     "url": "https://flusso.stream"
@@ -16,14 +16,16 @@
     "strategies",
     "quant-research",
     "backtesting",
-    "journal"
+    "journal",
+    "community",
+    "github"
   ],
   "extensions": {
     "com.openai": {
       "interface": {
         "displayName": "Flusso",
         "shortDescription": "Connect with Flusso sign-in",
-        "longDescription": "This plugin connects ChatGPT to a Flusso account. Install it, then finish Flusso sign-in when ChatGPT opens the browser. Pasting a server address into the chat does not connect. After sign-in, ask about the account, the Journal, or a strategy draft.",
+        "longDescription": "This plugin connects ChatGPT to a Flusso account. Install it, then finish Flusso sign-in when ChatGPT opens the browser. Pasting a server address into the chat does not connect. After sign-in, ask about your account, Journal, strategy drafts, GitHub publications or Community listings.",
         "developerName": "Flusso",
         "category": "Finance",
         "capabilities": [

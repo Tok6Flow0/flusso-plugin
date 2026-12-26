@@ -30,6 +30,8 @@ Only then repeat the same operation, path, headers and body with the returned
 | `saveCustomStrategyDraft` | `id` | `{ "name": "EUR/USD breakout", "prompt": "Trade the London open breakout on EUR/USD." }` |
 | `createCustomStrategyPlanningSession` (fork one of Flusso's own Community strategies) | `id` | `{ "libraryStrategyId": "delta_neutral_funding" }` |
 | `createCustomStrategyPlanningSession` (fork a Community repository) | `id` | `{ "sourceRepository": "owner/name" }` |
+| `createCustomStrategyPlanningSession` (copy the owner's repository into an independent draft) | `id` | `{ "sourceRepository": "owner/name", "keepRepository": false }` |
+| `createCustomStrategyPlanningSession` (keep the owner's GitHub link, auto-sync off) | `id` | `{ "sourceRepository": "owner/name", "keepRepository": true }` |
 | `createCustomStrategyPlanningSession` (resume a saved strategy) | `id` | `{ "strategyId": "<strategyId>" }` |
 | `getCustomStrategySource` (read) | `id`, `strategyId` | none |
 | `setCustomStrategySourceFollow` | `id`, `strategyId` | `{ "followEnabled": false }` |

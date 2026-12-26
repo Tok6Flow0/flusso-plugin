@@ -20,6 +20,10 @@ runs and publication are writes: apply the level to each. Reads use
 of 8 to 160 visible ASCII characters: reuse it only to retry the same request.
 Exact bodies are in [Builder requests](references/builder-requests.md).
 
+For a [Community fork, GitHub publication or paid listing](../flusso/references/community.md),
+follow that workflow separately. Before revising a published strategy, check
+whether its repository or paid listing automatically follows new versions.
+
 ## 1. Connect to the strategy
 
 1. Call `list_flusso_capabilities` and pick the owned account.

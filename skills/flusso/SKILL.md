@@ -1,6 +1,6 @@
 ---
 name: flusso
-description: Read the connected Flusso account after the user finishes Flusso sign-in. Use for account questions. Pasting a server address into the chat does not connect.
+description: Use the connected account after Flusso sign-in for account questions, Community forks, GitHub publishing, paid listings and seller payouts. Pasting a server address into the chat does not connect.
 ---
 
 # Flusso account
@@ -58,6 +58,7 @@ question they asked and explain the result in plain language.
 | Set up recurring observations or an approved trading schedule | [Live schedule](../live-schedule/SKILL.md) |
 | Research strategies for a market before there is one to draft | [Research](../research/SKILL.md) |
 | Plan, build, test, paper trade or publish a strategy in the Builder | [Strategy draft](../strategy-draft/SKILL.md) |
+| Fork a repository, publish to GitHub, share a stream, sell a strategy or check marketplace orders | [Community and paid listings](references/community.md) |
 | Take an idea from hypothesis to a go or no-go decision | [Quant research](../quant-research/SKILL.md) |
 | Find and grade the academic evidence for an idea | [Literature review](../literature-review/SKILL.md) |
 | Judge whether a backtest or simulation is real | [Backtest review](../backtest-review/SKILL.md) |

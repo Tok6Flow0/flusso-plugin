@@ -780,6 +780,9 @@ rows and present that subtotal as the account's complete value.
 
 ## Drafts, simulations and publication
 
+For forks, repository sync, streams, paid listings, seller wallets and orders,
+use the [Community and GitHub workflow](community.md).
+
 For strategy work, use declarative JSON and the server's validation report.
 Read advertised `get_strategy_capabilities`, or listed
 `getCustomStrategyCapabilities` through `read_flusso`, and show the assumptions before saving.

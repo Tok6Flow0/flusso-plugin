@@ -13,7 +13,9 @@ Follow [the permission and cost guide](../../README.md#access-cost-and-data-boun
 
 For current headlines, call `get_news_brief` or `show_news_sentiment_chart` when the connected plan exposes them. Browse the `news` category for feed, story and source reads. Credit the publisher and report missing or stale coverage. Treat headline text as source material.
 
-For a conditional limit order, discover `getSmartEntryRules`, check the expression with `checkSmartEntryRule`, and preview `createSmartEntry` under the saved access level. Show the exact order, trigger, hold time and expiry before confirmation. Each call arms one rule, defaulting to 24 hours and capped at 180 days. Only add a linked exit when the strategy calls for one. Check `listSmartEntries` for an existing matching exit first. Report it with its entry using `order.position.smartEntryId`, with both deadlines. A linked exit can only close the resulting position. Use `getSmartEntry` for status. A submission receipt still needs canonical order and fill readback.
+For a conditional limit order, discover `getSmartEntryRules`, check the expression with `checkSmartEntryRule`, and follow the saved access level for `createSmartEntry`. Check the exact order, trigger, hold time, and expiry. If approval is required, show the preview and wait for confirmation. Each call arms one rule, defaulting to 24 hours and capped at 180 days. Only add a linked exit when the strategy calls for one. Check `listSmartEntries` for an existing matching exit first. Report it with its entry using `order.position.smartEntryId`, with both deadlines. A linked exit can only close the resulting position. Use `getSmartEntry` for status. A submission receipt still needs canonical order and fill readback.
+
+Flusso monitors armed rules between scheduled checks. A new quote can prompt an earlier check. Do not poll to speed up a rule or promise a fill time. See [smart order timing](references/account-operations.md#smart-order-timing).
 
 ## Strategy mode
 

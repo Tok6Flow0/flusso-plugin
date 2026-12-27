@@ -369,6 +369,18 @@ orders in one list, each with its own conditions and an optional shared
 
 ## Orders and position closes
 
+### Smart order timing
+
+Read `getSmartEntryRules` before arming. `checkIntervalSeconds` is the
+scheduled interval. Market updates can prompt an earlier check of a smart
+entry, exit, or edit. Several updates can lead to one check. Rules without
+a market to watch use the regular schedule.
+
+Keep the owner's hold time, data age limit, and edit cooldown. A linked exit
+waits for proof of the entry fill. Use `getSmartEntry` for the last check
+and verify the order and fills separately. A passing rule may still be
+refused if the account fails reconciliation.
+
 ### Size from the venue reserve
 
 Reserved and held funds are not free: size from `getVenueFunds` `spendable`,

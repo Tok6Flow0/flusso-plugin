@@ -25,6 +25,12 @@ on `getStrategyDetail` before sending an entry or reporting a mode. Use
 
 A strategy the owner has put in Paper mode takes the same orders, smart entries, closes, exits and cancels as a Live one. Flusso fills them from the live bid and ask and sends nothing to a venue. Use the exact market ID and instrument type across boards. Stock tokens and FX spot pairs use `submitManualSpotLimitOrder`. Verified linear perpetuals and dated futures use `submitManualFuturesLimitOrder`. With only `contractValuation` on a perpetual, the venue size step is unknown and Paper simulates whole contracts only. Check exact IDs under spot or futures for a fresh quote and terms. Focused sizes are in base units. Paper closes dated contracts at a fresh quote during the final hour. Event contracts are held to the official result. A smart entry armed for a Paper or Signal strategy ends its `trigger.explanation` with "No venue order" and how it will be released, and it is never released as a real order. Read the result with `getPaperTrading` and always call it simulated. It never appears in the account's orders, positions or performance.
 
+For Lighter Core, copy the exact spot or perpetual ID from `getMarketFacts`.
+Paper assumes zero maker and taker fees for regular Standard orders. Quote-based
+fills omit queue priority, exchange delays and partial fills. Check discovery
+before promising any live operation. Never ask for a wallet key or API secret
+in chat.
+
 ## Signal mode
 
 A strategy the owner has put in Signal mode places nothing. A limit order or smart entry you send for it is published as that strategy's signal: Flusso sends the signal to the Telegram destinations the owner routed the strategy to and tracks it on a signal card until it hits its target or stop. State the target and stop with `attachedExits`, both or neither. Tracking costs Flow Credits per signal, and the receipt states the amount. Read the signals and their outcomes with `getAccountSignals`. A signal is never an order or a position.

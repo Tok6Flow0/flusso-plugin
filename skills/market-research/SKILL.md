@@ -62,6 +62,12 @@ and report a missing or stale read as missing, never as zero. A text search
 can return a different asset whose symbol contains the letters; keep only rows
 whose `assetKey` is the one asked about.
 
+On Lighter Core, use the exact symbol from the returned row. The spot pair
+and the perpetual have different IDs. Read `spotOrderTerms` or
+`contractSpecification` before sizing. Standard regular orders have different
+fees from advanced orders and other account tiers. Paper uses top-of-book
+quotes and cannot prove passive fill rates or execution latency.
+
 ## 3. Check the mechanics
 
 For the chosen market, answer each question in the

@@ -8,7 +8,7 @@ user; Approve for me lets the agent review and confirm; Full access lets the
 agent act toward the user's goal without approval questions. This setting takes
 precedence over older per-action approval wording in this document.
 
-Version `0.1.105` connects your Flusso account to ChatGPT,
+Version `0.1.106` connects your Flusso account to ChatGPT,
 Claude, and other compatible AI agents. Check performance, explore opportunities,
 research markets with academic evidence, record observations in your private
 Journal, and build, test and publish a strategy in the Strategy Builder.
@@ -36,7 +36,7 @@ publication or a completed live trade. Verify the installed host separately.
 
 ### Install the plugin
 
-[Download the portable plugin](https://flusso.stream/downloads/flusso-0.1.105.zip)
+[Download the portable plugin](https://flusso.stream/downloads/flusso-0.1.106.zip)
 or clone this repository. Keep the hidden host files when extracting it.
 Choose your [client](#package-and-connection), sign in to Flusso and try a
 [prompt from the skills catalog](skills/CATALOG.md). Each person connects
@@ -606,6 +606,18 @@ the user's account, cadence, timezone, destination and stop behavior. Verify a
 manual briefing first, agree the host's daylight-saving behavior and meaningful
 change rules, and do not report unchanged checks unless requested. Stale or
 unavailable facts require an explicit warning.
+
+## Lighter Core in Paper mode
+
+Find a spot pair or perpetual with `getMarketFacts`, then read the exact returned
+instrument ID for current quotes and order minimums. Paper needs no exchange
+credential. It assumes [Standard regular-order fees](https://docs.lighter.xyz/trading/trading-fees)
+and simulates fills from the bid and ask. Queue position, exchange latency and
+partial fills are outside the simulation. Verify results with `getPaperTrading`.
+Check discovery for permitted operations. A public quote gives no live order authority.
+Enter a dedicated [market-restricted API key](https://docs.lighter.xyz/developers/integration-guides/api-keys#market-whitelist)
+only in Flusso Connections. Never share a wallet private key, seed phrase or
+API secret in chat.
 
 ## Strategy modes, sessions and Telegram
 

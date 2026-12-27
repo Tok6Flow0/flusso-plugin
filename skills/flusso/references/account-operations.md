@@ -594,7 +594,11 @@ Round quantity down to the permitted size step, respect observed venue minimums,
 notional limits and maximums, then recompute the proposed
 notional and remaining budget. A quantity increment is not proof of a venue's
 minimum order; `minimumQuantitySource: quantity_increment` is only that admission
-floor. If the smallest valid order exceeds the budget, explain its required amount
+floor. When `minimumQuantitySource` is `venue`, check the reported minimum
+quantity separately from the increment. Check `minimumNotional` in the quote
+asset as well. For Lighter Core, read `spotOrderTerms` on an exact spot row
+or `contractSpecification` on an exact perpetual row. Missing terms block
+sizing. If the smallest valid order exceeds the budget, explain its required amount
 and ask whether to increase the budget or choose another instrument. Do not
 silently round up, spend extra or present an indicative calculation as risk approval.
 Keep contract-data warnings separate from the arithmetic: name the exact missing

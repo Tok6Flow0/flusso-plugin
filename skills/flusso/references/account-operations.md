@@ -561,7 +561,10 @@ Pro comes in three sizes with the same features: Pro (`pro`), Pro Plus
 (`pro-plus`), and Pro Max (`pro-max`). They include 240,000, 600,000, and
 2,400,000 Flow Credits a week. On `getBilling`, `summary.launchPricing.stage`
 (1 to 7) is the launch stage that sets this account's monthly plan prices.
-`seatNumber` is null until the account's first plan payment.
+`seatNumber` is null until the account's first plan payment. A seat keeps its
+stage while the account holds a paid plan, and for 3 months after its last
+paid period ends. After that, `seatNumber` is null and `stage` is the open
+stage until the next plan payment, which the seat then takes.
 
 No paid plan sets a daily cap on orders, so do not count or ration them.
 Orders placed directly in Flusso incur no MCP tool charge. Unattended desktop

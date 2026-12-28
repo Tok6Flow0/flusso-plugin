@@ -94,8 +94,12 @@ to the intended account. Use `cancelMarketplaceOrder` only for an unpaid order.
 Read `listCommunityShares`, `getStrategyLiveStream` or
 `getMarketplaceListingLiveStream` for the requested subject. Before
 `setStrategyLiveStream`, check the exact strategy instance, audience,
-fields, amounts and history. Pass explicit `subject`, `access` and all five
-booleans in `shares` (`returns`, `chart`, `balance`, `trades`, `thinking`).
+fields, amounts and history. Pass explicit `subject`, `access` and all six
+booleans in `shares` (`returns`, `chart`, `balance`, `trades`, `thinking`,
+`venueAccount`). `venueAccount` needs a Live strategy and links to the public
+account it trades on: readers see everything the venue shows for that account,
+including trades outside the strategy. Read `venueAccounts` first and turn it
+on only when the owner asks for it.
 Set `returnsDisplay` for returns or a chart and `tradeHistory` for trades.
 Verify the resulting public or buyer preview.
 Manage notification choices with `listCommunityLiveFollows` and

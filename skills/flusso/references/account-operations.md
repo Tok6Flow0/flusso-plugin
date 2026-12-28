@@ -565,6 +565,8 @@ Pro comes in three sizes with the same features: Pro (`pro`), Pro Plus
 stage while the account holds a paid plan, and for 3 months after its last
 paid period ends. After that, `seatNumber` is null and `stage` is the open
 stage until the next plan payment, which the seat then takes.
+`stageReserved` true means the account holds no seat and `stage` is reserved
+for it: its first plan payment claims a seat at that stage.
 
 No paid plan sets a daily cap on orders, so do not count or ration them.
 Orders placed directly in Flusso incur no MCP tool charge. Unattended desktop

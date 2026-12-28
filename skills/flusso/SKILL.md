@@ -17,7 +17,7 @@ For a conditional limit order, discover `getSmartEntryRules`, check the expressi
 
 Flusso monitors armed rules between scheduled checks. A new quote can prompt an earlier check. Do not poll to speed up a rule or promise a fill time. See [smart order timing](references/account-operations.md#smart-order-timing).
 
-Only the owner can raise the live order request limit in Settings → Risk controls. Never try to change it through a tool. Arming a live Smart Entry counts once and submission counts again. On a rate refusal, respect the retry interval and verify the latest order state before considering another action. Never split a request to get around a limit.
+The current plan sets each trading account’s live order request limit automatically. Connected apps share the allowance. Arming a live Smart Order counts once. Submitting a Smart Entry counts again. Automatic checks use no requests. On a rate refusal, respect the retry interval and verify the latest order state before considering another action. Never split a request to get around a limit.
 
 ## Strategy mode
 

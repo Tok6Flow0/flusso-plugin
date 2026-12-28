@@ -383,14 +383,18 @@ waits for proof of the entry fill. Use `getSmartEntry` for the last check
 and verify the order and fills separately. A passing rule may still be
 refused if the account fails reconciliation.
 
-Account limits are shared across authorized clients. The usual allowance is
-20 strategy-control requests per 10-minute window. Only the owner can
-confirm an increase in Settings → Risk controls. The higher allowance of
-60 covers immediate single live orders and single live Smart Entries. It
-leaves plan, risk and venue checks in place. Arming counts once and sending
-counts again. Checking a rule does not use either of those requests.
-Changing the limit does not reset the count. Respect the retry interval
-on a rate refusal. Verify prior submissions before retrying.
+The current plan sets each trading account’s live order request limit.
+Every 10 minutes, Free allows 1,000 requests, Trader 5,000, Automate
+15,000, and Pro 30,000. The owner, connected apps, and strategies share
+the count. Changing plans keeps the count until the window ends.
+
+Sending a single live order now uses one request. Arming a live Smart
+Order uses one, and sending a Smart Entry uses another. Automatic checks
+use none. Batches and scheduled orders have separate limits. Free still
+allows up to five connected orders per day. Market access, owner approvals,
+risk controls and venue limits still apply. A request allowance does not
+guarantee execution speed or a fill. On HTTP 429, check the latest order
+status and respect `Retry-After`. Never split a request to bypass a limit.
 
 When discovery offers `read_flusso` with `fields` on `getTradingAccountResource`,
 request just the columns needed for a narrow question. For an order status,

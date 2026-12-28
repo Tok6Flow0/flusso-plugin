@@ -388,6 +388,14 @@ Every 10 minutes, Free allows 1,000 requests, Trader 5,000, Automate
 15,000, and Pro 30,000. The owner, connected apps, and strategies share
 the count. Changing plans keeps the count until the window ends.
 
+Read `plan.entitlements.liveOrderRequestsPerTenMinutes` in
+`get_account_access` for the full allowance. In ChatGPT, include
+`includePlanLimits: true`. Do not infer remaining capacity or treat an
+absent field as unlimited. The separate MCP limit of 240 requests per
+minute applies per user and client, including reads, previews and
+confirmations. A Smart Entry cancellation can start while Flusso checks
+the credit balance. Check the entry status to confirm the cancellation.
+
 Sending a single live order now uses one request. Arming a live Smart
 Order uses one, and sending a Smart Entry uses another. Automatic checks
 use none. Batches and scheduled orders have separate limits. Free still

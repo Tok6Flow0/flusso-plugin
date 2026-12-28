@@ -184,7 +184,9 @@ Monday or month (`bucket`), oldest first; the last, partial period ends at `asOf
 Each level has that period's `net` (set aside less released). Add
 `query.historyBy: "category"` to split those levels by category in each
 trend's `categories` (`reserveTag`, null without one, and `reserved` per level,
-adding up to every level). `90d` and `1y`
+adding up to every level), or `"allocation"` for
+`breakdown.allocationLevels`: what each venue, contributor and category
+held at every level. `90d` and `1y`
 can add a strategy whose reserve ended earlier; its `daily` values are zero.
 Releases use oldest deposits first within each debited share; `releaseFrom`
 (step 8) picks the share and category. A tag grants no authority. The

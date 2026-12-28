@@ -383,6 +383,24 @@ waits for proof of the entry fill. Use `getSmartEntry` for the last check
 and verify the order and fills separately. A passing rule may still be
 refused if the account fails reconciliation.
 
+Account limits are shared across authorized clients. The usual allowance is
+20 strategy-control requests per 10-minute window. Only the owner can
+confirm an increase in Settings → Risk controls. The higher allowance of
+60 covers immediate single live orders and single live Smart Entries. It
+leaves plan, risk and venue checks in place. Arming counts once and sending
+counts again. Checking a rule does not use either of those requests.
+Changing the limit does not reset the count. Respect the retry interval
+on a rate refusal. Verify prior submissions before retrying.
+
+When discovery offers `read_flusso` with `fields` on `getTradingAccountResource`,
+request just the columns needed for a narrow question. For an order status,
+use `venue`, `externalOrderId`, `status`, `filledQuantity` and `updatedAtUtc`.
+For fill timing, use `venue`, `externalOrderId`, `quantity`, `price`,
+`occurredAtUtc` and `recordedAtUtc`. The venue event time and Flusso's
+recording time can differ. Use complete records for reconciliation and
+risk checks. Never treat an omitted field as zero. On a host with named
+tools, follow their own input schemas.
+
 ### Size from the venue reserve
 
 Reserved and held funds are not free: size from `getVenueFunds` `spendable`,

@@ -9,7 +9,7 @@ including a read or preview. See
 
 | Skill | What it does | Try asking |
 | --- | --- | --- |
-| `flusso` | Checks balances, connections, settings, and notifications. Explains [smart order timing](flusso/references/account-operations.md#smart-order-timing). Manages [Community, GitHub and paid listings](flusso/references/community.md). | "What is my balance on each venue?" · "Prepare a listing for my breakout strategy and show me the payout wallet before publishing." |
+| `flusso` | Checks balances, connections, settings, and notifications. Explains [smart order timing and account request limits](flusso/references/account-operations.md#smart-order-timing). Manages [Community, GitHub and paid listings](flusso/references/community.md). | "What is my balance on each venue?" · "Prepare a listing for my breakout strategy and show me the payout wallet before publishing." |
 | `account-performance` | Reviews returns, P&L, fees and funding for any period, with the valuation method stated. | "What was my performance over the past 30 days?" |
 | `account-charts` | Draws your performance, outlook, exposure and risk-limit charts in the conversation. | "Show my performance chart for the last 90 days." · "Show my risk limits chart." |
 | `delta-neutral-funding` | Checks the documented funding strategy for gaps and ranks current hedge pairs from live funding and depth. | "Are there any delta-neutral funding opportunities right now?" |

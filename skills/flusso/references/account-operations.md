@@ -385,8 +385,8 @@ refused if the account fails reconciliation.
 
 The current plan sets each trading account’s live order request limit.
 Every 10 minutes, Free allows 1,000 requests, Trader 5,000, Automate
-15,000, and Pro 30,000. The owner, connected apps, and strategies share
-the count. Changing plans keeps the count until the window ends.
+15,000, and Pro, Pro Plus, and Pro Max 30,000 each. The owner, connected
+apps, and strategies share the count. Changing plans keeps the count until the window ends.
 
 Read `plan.entitlements.liveOrderRequestsPerTenMinutes` in
 `get_account_access` for the full allowance. In ChatGPT, include
@@ -556,6 +556,12 @@ Any other write is charged each time it is carried out.
 Flusso spends the weekly included credits first, then any additional credits
 the owner turned on. Weekly credits reset. Additional credits bought or
 awarded never expire. `getBilling` shows both in `summary.flowCredits`.
+
+Pro comes in three sizes with the same features: Pro (`pro`), Pro Plus
+(`pro-plus`), and Pro Max (`pro-max`). They include 240,000, 600,000, and
+2,400,000 Flow Credits a week. On `getBilling`, `summary.launchPricing.stage`
+(1 to 7) is the launch stage that sets this account's monthly plan prices.
+`seatNumber` is null until the account's first plan payment.
 
 No paid plan sets a daily cap on orders, so do not count or ration them.
 Orders placed directly in Flusso incur no MCP tool charge. Unattended desktop

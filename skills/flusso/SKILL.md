@@ -27,7 +27,7 @@ on `getStrategyDetail` before sending an entry or reporting a mode. Use
 
 ## Paper mode
 
-A strategy the owner has put in Paper mode takes the same orders, smart entries, closes, exits and cancels as a Live one. Flusso fills them from the live bid and ask and sends nothing to a venue. Use the exact market ID and instrument type across boards. Stock tokens and FX spot pairs use `submitManualSpotLimitOrder`. Verified linear perpetuals and dated futures use `submitManualFuturesLimitOrder`. With only `contractValuation` on a perpetual, the venue size step is unknown and Paper simulates whole contracts only. Check exact IDs under spot or futures for a fresh quote and terms. Focused sizes are in base units. Paper closes dated contracts at a fresh quote during the final hour. Event contracts are held to the official result. A smart entry armed for a Paper or Signal strategy ends its `trigger.explanation` with "No venue order" and how it will be released, and it is never released as a real order. Read the result with `getPaperTrading` and always call it simulated. It never appears in the account's orders, positions or performance.
+A strategy in Paper mode simulates orders, Smart Orders, full closes, exits and cancellations. Flusso fills them from the live bid and ask and sends nothing to a venue. Use the exact market ID and instrument type across boards. Stock tokens and FX spot pairs use `submitManualSpotLimitOrder`. Verified linear perpetuals and dated futures use `submitManualFuturesLimitOrder`. With only `contractValuation` on a perpetual, the venue size step is unknown and Paper simulates whole contracts only. Check exact IDs under spot or futures for a fresh quote and terms. Focused sizes are in base units. Paper closes dated contracts at a fresh quote during the final hour. Event contracts are held to the official result. A smart entry armed for a Paper or Signal strategy ends its `trigger.explanation` with "No venue order" and how it will be released, and it is never released as a real order. Read the result with `getPaperTrading` and always call it simulated. It never appears in the account's orders, positions or performance.
 
 For Lighter Core, copy the exact spot or perpetual ID from `getMarketFacts`.
 Paper assumes zero maker and taker fees for regular Standard orders. Quote-based
@@ -115,15 +115,21 @@ Read and save leverage with `getProfile`, `listTradingAccounts`, and `updateProf
 `marginSettings.perpetualCrossMaxLeverage` can be tighter. Send
 `expectedTradingLimits` or `expectedMarginSettings` from the last read. On a
 new perpetual order, pass `conditions.maxLeverage` as the tighter of those two
-when either is set. Never send `maxLeverage`, `conditions.minVolume24hUsd` or
-a sell on an event-contract order: event contracts are bought and held to
-settlement. Do not invent a venue's published maximum as the account setting. Other
+when either is set. Never send `maxLeverage` or `conditions.minVolume24hUsd`
+on an event-contract order. To reduce or close a holding before settlement,
+sell the exact outcome and available quantity at an explicit minimum price.
+Kalshi cancels unfilled sales immediately. Polymarket sales can rest. Do not invent a venue's published maximum as the account setting. Other
 asset-class ceilings are not available yet. Follow
 [account operations](references/account-operations.md) for the exact
 request schema, original retry key and canonical recovery path. Keep matching
 preview arguments/tokens where the selected mode requires that machine step.
 Read back uncertain outcomes before another action. A saved request, submitted
 order, simulation or enabled policy does not establish a fill or running strategy.
+
+Use `closeTradingAccountPositions` with one eligible live perpetual position ID,
+`quantity` and `limitPrice` for an exact reduce-only limit. Never omit the price or
+size to retry. Omitting both requests a full market close. A pending receipt
+confirms submission only. Check positions, orders and fills.
 
 ## Explain the result
 

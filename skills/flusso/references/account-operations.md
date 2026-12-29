@@ -114,7 +114,7 @@ listed oldest first; when `coverage.truncated` is true, only the trades after
 
 For account controls, call `list_flusso_capabilities` first. Use `read_flusso`
 for listed reads and `act_in_flusso` for listed profile changes, notifications,
-execution reports, bounded perpetual-futures and spot limit orders and Kalshi and Polymarket event-contract limit buys, canonical position closes, canonical cancellations of owned futures orders, owner- or prompt-origin spot orders and owner-origin event-contract orders, and exact prompt-policy creation/revocation or custom strategy publication and revisions. Apply the current saved access level to changes. The saved connection check runs directly. Full access can submit directly; Approve for me reviews and confirms the exact machine preview; Ask for approval waits for the user. A listed run marked `approvalMode: persisted_prompt_authorization` additionally uses its immutable policy bounds.
+execution reports, bounded perpetual-futures and spot limit orders and Kalshi and Polymarket event-contract limit orders, canonical position closes, canonical cancellations of owned futures orders, owner- or prompt-origin spot orders and owner-origin event-contract orders, and exact prompt-policy creation/revocation or custom strategy publication and revisions. Apply the current saved access level to changes. The saved connection check runs directly. Full access can submit directly; Approve for me reviews and confirms the exact machine preview; Ask for approval waits for the user. A listed run marked `approvalMode: persisted_prompt_authorization` additionally uses its immutable policy bounds.
 Follow the returned request schema; profile preferences already cover
 currency, timezone, sounds and other supported settings. Email, password, and
 any other field outside that schema are rejected before confirmation and are
@@ -501,6 +501,14 @@ venue or spot segment, or a NATIVE holding a colon or surrounding spaces, is
 refused by the spot operation as `instrument_key_not_canonical`; copy the key
 from spot market facts unchanged.
 
+To sell part of a spot balance, use only the free base amount on that account.
+Use pairs quoted in USD, USDC or USDT. Check the price and quantity increments
+and every minimum the pair requires. A minimum can apply to the base quantity,
+the value in the quote currency, or both. Never treat a missing minimum as
+zero or use the increment in its place. Check current account capabilities and
+the exact market before confirming. A pair listed for research can be unavailable
+for orders.
+
 For Kalshi and Polymarket event contracts, use listed
 `submitManualEventContractLimitOrder`. One order is
 `product.event_contract_order_request.v1` and a list of 1–6,000 independent
@@ -510,13 +518,28 @@ for example `kalshi:KXHIGHNY-26DEC05-B45.5:yes`, or as
 `'polymarket:' + nativeInstrumentId + ':' + outcome`, for example
 `polymarket:516706:yes`. A Polymarket market id is its digits as the row gives
 them, and the outcome is lowercase: on an Up/Down or Above/Below market, Up or
-Above is `yes` and Down or Below is `no`. `side` is `buy`: event-contract
-orders buy only. Selling before settlement is not available yet, so a sell is
-refused as `event_contract_sell_unavailable` and positions are held to
-settlement. To take the other side of a Kalshi outcome, buy the other outcome,
-but not while the account holds or is buying the opposite outcome of the same
-market, which is refused as `event_contract_offset_unavailable`; Polymarket has
-no such refusal. `limitPrice` is US dollars: a row priced in cents divides by
+Above is `yes` and Down or Below is `no`. Use `side: "buy"` to
+purchase. To offset all or part of a position before settlement, set
+`side: "sell"` and use the exact key for the outcome held. Check current
+positions, working sales and fills on the same account. Match the original
+strategy and instance or the original manual attribution. Only the available
+quantity can be sold. A sale gives up the sold quantity’s settlement payout.
+
+For example, to sell 4 of 10 Kalshi NO contracts for at least $0.61 each, keep
+the `:no` key, set `quantity: 4` and `limitPrice: 0.61`. The limit is the
+minimum per contract before fees. Kalshi sales are reduce-only. They fill at
+the limit or higher and cancel any unfilled quantity immediately. To wait for a
+bid, use `createSmartEntry` with the exact outcome’s `trigger.watch.selectionId`
+and the same sale as its single order. It submits once. Check the actual fills
+before placing another order. Buying the other outcome is refused while the
+account holds or is buying its opposite (`event_contract_offset_unavailable`).
+
+A Polymarket sale transfers the held outcome token. Any unfilled shares can
+rest until cancelled or the market closes. Buying the opposite token opens a
+separate holding. Never change a requested sale to a purchase. Each list
+element is independent. A buy in the same list cannot cover a sale.
+
+`limitPrice` is US dollars: a row priced in cents divides by
 100, and a probability row is used as it is. On Kalshi, `quantity` is a whole
 number of contracts, 1 or more, and `limitPrice` runs from 0.01 to 0.99 in
 steps of 0.01. On Polymarket, `quantity` is shares in steps of 0.01, at least
@@ -540,7 +563,7 @@ current definition, and the order receipt states the result. A row whose
 `executionUnavailableReason` is `market_not_tradeable` is refused, so skip it.
 The futures and spot operations refuse event-contract keys and name this
 operation; `kalshi:KXBTCPERP` stays a futures key. Cancel a resting
-event-contract buy that came from this owner's own order with
+event-contract order that came from this owner's own order with
 `cancelTradingAccountOrder`; an order placed directly on Kalshi or Polymarket
 is refused as `order_lineage_unavailable`.
 
@@ -721,6 +744,21 @@ canonical order's writer lane. Preserve risk and consent refusals. A submitted
 command is not a fill, a blocked outcome is a refusal, and an unknown outcome requires
 reading canonical orders/fills before requesting any new action. Retry the same intended
 action only with its original exact arguments, confirmation and idempotency key.
+
+For a reduce-only limit on one eligible live perpetual position, use
+`closeTradingAccountPositions` with one `positionIds` entry, `quantity` in the
+position’s units and `limitPrice` in the quote currency. For example, to sell
+0.1 units of a long at 125 or higher, send `quantity: 0.1` and `limitPrice: 125`.
+For a short, the limit is the most to pay. Match both terms to the current
+venue increments. Use the owner’s exact terms and saved approval rules. A
+`pending` receipt records submission only. Read the returned `orderId`, fills
+and remaining position before another action. Cancel only the remaining order.
+
+Omitting both terms requests a full market close. Never drop either term to
+retry a refused limit. Shared holdings, competing orders, unavailable terms
+or an unsupported venue or mode can prevent an exact reduction. A Smart Exit
+closes the whole position at market. To sell an event contract, use
+`submitManualEventContractLimitOrder` with `side: "sell"`.
 
 For listed `closeTradingAccountPositions`, read the owned account's canonical
 positions and select exact returned position IDs, never provider IDs or symbols.

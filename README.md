@@ -8,7 +8,7 @@ user; Approve for me lets the agent review and confirm; Full access lets the
 agent act toward the user's goal without approval questions. This setting takes
 precedence over older per-action approval wording in this document.
 
-Version `0.1.115` connects your Flusso account to ChatGPT,
+Version `0.1.116` connects your Flusso account to ChatGPT,
 Claude, and other compatible AI agents. Check performance, explore opportunities,
 research markets with academic evidence, record observations in your private
 Journal, and build, test and publish a strategy in the Strategy Builder.
@@ -36,7 +36,7 @@ publication or a completed live trade. Verify the installed host separately.
 
 ### Install the plugin
 
-[Download the portable plugin](https://flusso.stream/downloads/flusso-0.1.115.zip)
+[Download the portable plugin](https://flusso.stream/downloads/flusso-0.1.116.zip)
 or clone this repository. Keep the hidden host files when extracting it.
 Choose your [client](#package-and-connection), sign in to Flusso and try a
 [prompt from the skills catalog](skills/CATALOG.md). Each person connects
@@ -269,7 +269,7 @@ operation can have different request shapes.
 | Historical balances and period performance | `read_flusso` with listed `getTradingAccountResource` |
 | Execution reports | `act_in_flusso` with listed `createExecutionReport`; `read_flusso` with listed `listExecutionReports`, `getExecutionReport` or `downloadExecutionReport` |
 | Hourly spot Bitcoin buy-limit policy | `act_in_flusso` with listed `createPromptTradingAuthorization`, `revokePromptTradingAuthorization` and `runPromptTradingAuthorization`; `read_flusso` with listed authorization/run reads |
-| Confirmed futures and spot limit orders, Kalshi and Polymarket event-contract limit buys and canonical cancellations of owned futures orders, owner- or prompt-origin spot orders and owner-origin event-contract orders | `act_in_flusso` with listed `submitManualFuturesLimitOrder`, `submitManualSpotLimitOrder`, `submitManualEventContractLimitOrder` or `cancelTradingAccountOrder` |
+| Confirmed futures and spot limit orders, Kalshi and Polymarket event-contract limit orders and canonical cancellations of owned futures orders, owner- or prompt-origin spot orders and owner-origin event-contract orders | `act_in_flusso` with listed `submitManualFuturesLimitOrder`, `submitManualSpotLimitOrder`, `submitManualEventContractLimitOrder` or `cancelTradingAccountOrder` |
 | Confirmed canonical position closes for named ids only (max 25; compose both legs when needed) | `act_in_flusso` with listed `closeTradingAccountPositions` |
 | Canonical market observations | `search_instruments`, `get_market_snapshot`, `compare_assets` |
 | Account facts and briefing | `get_portfolio_snapshot`, `get_morning_brief`, `get_account_activity`, `get_open_positions`, `get_risk_limits` |
@@ -386,7 +386,11 @@ with an exact `venue:spot:NATIVE` key from spot market facts, a quantity in
 base-asset units and a limit price in the quote asset. A buy needs free quote
 cash and a sell needs the base asset on hand. Spot conditions are the futures
 ones without `maxLeverage`, and `marginMode` and `attachedExits` are refused by
-name. For a Kalshi or Polymarket event contract,
+name. To sell part of a spot holding, choose a pair quoted in USD, USDC or
+USDT. Check the size and price increments and the pair’s minimum quantity,
+minimum order value or both. Use current account permissions and market terms.
+
+For a Kalshi or Polymarket event contract,
 `submitManualEventContractLimitOrder` takes the same shape
 (`product.event_contract_order_request.v1` or
 `product.event_contract_order_request.v3`) with a `kalshi:TICKER:yes|no` or
@@ -396,14 +400,21 @@ market, Up or Above is `yes`). A Kalshi order names a whole number of contracts
 and a limit price in dollars from 0.01 to 0.99 (a row priced in cents divides by
 100); a Polymarket order names shares in steps of 0.01, at least the market's
 minimum, and a limit price in dollars below 1 on the market's own tick. A
-contract or share pays $1 if its outcome happens. Event-contract orders buy
-only: selling before settlement is not available yet
-(`event_contract_sell_unavailable`), so positions are held to settlement. A buy
-needs free US dollars on Kalshi, or free collateral (pUSD) on Polymarket, for the
-price plus the venue's fee. To take the other side of a Kalshi
-outcome, buy the other outcome, but not while the account holds or is buying the
-opposite outcome of the same market (`event_contract_offset_unavailable`). Its
-conditions are `maxSlippagePct` and `maxNotionalUsd` (a premium cap that does
+contract or share pays $1 if its outcome happens. A buy needs
+free US dollars on Kalshi or free collateral (pUSD) on Polymarket for the
+quantity times the price plus the venue's fee. To reduce or close a holding,
+use `side: "sell"` on the outcome you own. Check the account, original trade
+attribution, available quantity and open orders first.
+
+The sale limit is the minimum price per contract or share before fees. Kalshi
+fills up to the requested quantity without reversing the position and cancels
+any unfilled quantity immediately. A Smart Order can wait for the bid and
+submit once. Polymarket sells the outcome token and can leave a sale resting.
+Buying the other outcome opens a separate Polymarket position. On Kalshi an
+opposite buy is refused while you hold or are buying the other outcome
+(`event_contract_offset_unavailable`). Sold quantities no longer pay at settlement.
+
+The available order conditions are `maxSlippagePct` and `maxNotionalUsd` (a premium cap that does
 not count the venue's fee); `minVolume24hUsd` is refused because Kalshi reports
 volume in contracts and Polymarket's facts carry lifetime volume, not dollars,
 and `marginMode`, `attachedExits` and `maxLeverage` are refused by name. Each operation refuses the other operations'
@@ -432,6 +443,21 @@ submits directly. Preserve each receipt's status; rejected or `not_found` result
 not closed positions. After an uncertain close, read canonical positions and fills
 before deciding whether to request another close. A required Idempotency-Key does not
 establish a durable safe-retry guarantee for this operation.
+
+For a reduce-only limit on one eligible live perpetual position, use
+`closeTradingAccountPositions` with one `positionIds` entry, `quantity` in the
+position’s units and `limitPrice` in the quote currency. For example, to sell
+0.1 units of a long at 125 or higher, send `quantity: 0.1` and `limitPrice: 125`.
+For a short, the limit is the most to pay. Match both terms to the current
+venue increments. Use the owner’s exact terms and saved approval rules. A
+`pending` receipt records submission only. Read the returned `orderId`, fills
+and remaining position before another action. Cancel only the remaining order.
+
+Omitting both terms requests a full market close. Never drop either term to
+retry a refused limit. Shared holdings, competing orders, unavailable terms
+or an unsupported venue or mode can prevent an exact reduction. A Smart Exit
+closes the whole position at market. To sell an event contract, use
+`submitManualEventContractLimitOrder` with `side: "sell"`.
 
 For delta-neutral funding-rate arbitrage, use the
 [delta-neutral funding skill](skills/delta-neutral-funding/SKILL.md).

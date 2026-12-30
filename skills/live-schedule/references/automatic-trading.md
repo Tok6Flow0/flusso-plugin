@@ -25,6 +25,10 @@ native quantities, contract multipliers, price and size increments, settlement
 currency and valuation evidence specific to that instrument. Do not impose
 BTC/USD, USD quotes, one venue or one asset type on unrelated requests.
 
+For each spot order, read the exact pair’s `spotOrderTerms` in `getMarketFacts`.
+Check the price and quantity increments, applicable minimums, caps and the
+price limit for the requested side. A market listing does not grant trading access.
+
 The current `submitManualFuturesLimitOrder` operation submits perpetual-futures
 limit orders, `submitManualSpotLimitOrder` submits spot limit orders on
 `venue:spot:NATIVE` keys, and `submitManualEventContractLimitOrder` submits

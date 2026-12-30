@@ -62,6 +62,11 @@ and report a missing or stale read as missing, never as zero. A text search
 can return a different asset whose symbol contains the letters; keep only rows
 whose `assetKey` is the one asked about.
 
+For spot sizing, check `spotOrderTerms` on the exact pair. A single minimum
+is marked `base` or `notional`. A bounded pair has both minimums, two size
+limits and separate buy and sell price limits. Use every active constraint.
+If terms are unavailable, do not infer them from the quote.
+
 On Lighter Core, use the exact symbol from the returned row. The spot pair
 and the perpetual have different IDs. Read `spotOrderTerms` or
 `contractSpecification` before sizing. Standard regular orders have different

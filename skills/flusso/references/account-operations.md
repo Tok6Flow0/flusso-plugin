@@ -503,11 +503,19 @@ from spot market facts unchanged.
 
 To sell part of a spot balance, use only the free base amount on that account.
 Use pairs quoted in USD, USDC or USDT. Check the price and quantity increments
-and every minimum the pair requires. A minimum can apply to the base quantity,
+and every limit the pair requires. Request `getMarketFacts` with `assetGroup`
+set to `spot` and the exact key in `instrumentIds`. Read `spotOrderTerms`.
+A minimum can apply to the base quantity,
 the value in the quote currency, or both. Never treat a missing minimum as
 zero or use the increment in its place. Check current account capabilities and
 the exact market before confirming. A pair listed for research can be unavailable
 for orders.
+
+An explicit `orderMinimumBasis` of `base` or `notional` marks only that minimum
+as applicable. For `bounded`, check both minimums, `maximumQuantity` in base
+units, `maximumNotional` in quote units, `maximumBidPrice` for a buy and
+`minimumAskPrice` for a sell. Zero marks an inactive bound. A missing bound on
+a bounded pair is unavailable. Never round, split or resize a confirmed order.
 
 For Kalshi and Polymarket event contracts, use listed
 `submitManualEventContractLimitOrder`. One order is

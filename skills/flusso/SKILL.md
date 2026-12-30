@@ -29,6 +29,10 @@ on `getStrategyDetail` before sending an entry or reporting a mode. Use
 
 A strategy in Paper mode simulates orders, Smart Orders, full closes, exits and cancellations. Flusso fills them from the live bid and ask and sends nothing to a venue. Use the exact market ID and instrument type across boards. Stock tokens and FX spot pairs use `submitManualSpotLimitOrder`. Verified linear perpetuals and dated futures use `submitManualFuturesLimitOrder`. With only `contractValuation` on a perpetual, the venue size step is unknown and Paper simulates whole contracts only. Check exact IDs under spot or futures for a fresh quote and terms. Focused sizes are in base units. Paper closes dated contracts at a fresh quote during the final hour. Event contracts are held to the official result. A smart entry armed for a Paper or Signal strategy ends its `trigger.explanation` with "No venue order" and how it will be released, and it is never released as a real order. Read the result with `getPaperTrading` and always call it simulated. It never appears in the account's orders, positions or performance.
 
+Before a spot order, read `spotOrderTerms` for the exact `instrumentIds` key
+in `getMarketFacts`. Check each applicable minimum, size cap and price limit.
+Keep the approved quantity and price unchanged.
+
 For Lighter Core, copy the exact spot or perpetual ID from `getMarketFacts`.
 Paper assumes zero maker and taker fees for regular Standard orders. Quote-based
 fills omit queue priority, exchange delays and partial fills. Check discovery

@@ -85,6 +85,14 @@ asks, best first, with running contract and dollar totals. Size against it only
 when `fullDepth` is true and `bookTimestampUtc` meets your freshness bound;
 `fullDepth` false is the venue's top of book only. A null `orderBook` means no
 fresh book is held, not an empty market.
+
+For Kalshi, pass the YES and NO selection IDs for one ticker together in
+`instrumentIds`. Keep fractional seconds when comparing `bookTimestampUtc`
+and `sourceTimeUtc`. Each book carries its acquisition time. The listing’s
+`observedAtUtc` and `ageSeconds` describe the listing. If a strategy requires
+a simultaneous pair, skip the comparison when either book is missing, stale
+or from a different acquisition.
+
 When present, `focusedQuote.marketReference.prices.observedAtUtc` is when Flusso
 received the venue's mark and index prices. `openInterest.sourceTimeUtc` is the
 venue's separate sample time, and `quoteValue` uses `quoteCurrency`.

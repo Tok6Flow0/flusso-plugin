@@ -41,7 +41,10 @@ Call `list_flusso_capabilities`, pick the owned account, then:
    `dated_future` narrows the list. Follow `cursor` only as far as needed.
 2. **Exact read**: `getMarketFacts` with `instrumentIds`, up to 25 IDs copied
    from the browse (use `selectionId` for a prediction outcome). Leave out `q`,
-   `limit` and `cursor`. Check each quote's `sourceTimeUtc`.
+   `limit` and `cursor`. Check each quote's `sourceTimeUtc`. For a Kalshi
+   spread, request both outcomes of the same ticker together. Compare
+   `orderBook.bookTimestampUtc` at full precision before treating both books
+   as one observation. Check the age of each book separately.
 3. **Funding and depth** for a perpetual pair: `dataset`
    `futures_funding_context` or `futures_spread_depth`, with `assetKey`,
    `longVenue`, `longInstrument`, `shortVenue`, `shortInstrument`, and for depth

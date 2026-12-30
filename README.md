@@ -8,7 +8,7 @@ user; Approve for me lets the agent review and confirm; Full access lets the
 agent act toward the user's goal without approval questions. This setting takes
 precedence over older per-action approval wording in this document.
 
-Version `0.1.118` connects your Flusso account to ChatGPT,
+Version `0.1.119` connects your Flusso account to ChatGPT,
 Claude, and other compatible AI agents. Check performance, explore opportunities,
 research markets with academic evidence, record observations in your private
 Journal, and build, test and publish a strategy in the Strategy Builder.
@@ -36,7 +36,7 @@ publication or a completed live trade. Verify the installed host separately.
 
 ### Install the plugin
 
-[Download the portable plugin](https://flusso.stream/downloads/flusso-0.1.118.zip)
+[Download the portable plugin](https://flusso.stream/downloads/flusso-0.1.119.zip)
 or clone this repository. Keep the hidden host files when extracting it.
 Choose your [client](#package-and-connection), sign in to Flusso and try a
 [prompt from the skills catalog](skills/CATALOG.md). Each person connects
@@ -392,6 +392,11 @@ minimum order value or both. Read `spotOrderTerms` with the exact pair in
 `getMarketFacts`. For bounded pairs, check maximum quantity, maximum order
 value, the buy price ceiling and the sell price floor. Use current account
 permissions and market terms.
+
+For a Kalshi spread, request both outcome selection IDs together in
+`getMarketFacts`. Compare the full `orderBook.bookTimestampUtc` values and
+check the age of each book. Different times mean separate observations.
+Kalshi book times record when Flusso requested the book.
 
 For a Kalshi or Polymarket event contract,
 `submitManualEventContractLimitOrder` takes the same shape

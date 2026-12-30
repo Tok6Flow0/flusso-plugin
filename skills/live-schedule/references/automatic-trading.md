@@ -25,6 +25,11 @@ native quantities, contract multipliers, price and size increments, settlement
 currency and valuation evidence specific to that instrument. Do not impose
 BTC/USD, USD quotes, one venue or one asset type on unrelated requests.
 
+If a Kalshi rule needs a simultaneous YES and NO book, request both outcome
+selection IDs for the same ticker together. Require matching
+`orderBook.bookTimestampUtc` values, including fractional seconds, and
+enforce the rule’s freshness bound for both outcomes.
+
 For each spot order, read the exact pair’s `spotOrderTerms` in `getMarketFacts`.
 Check the price and quantity increments, applicable minimums, caps and the
 price limit for the requested side. A market listing does not grant trading access.

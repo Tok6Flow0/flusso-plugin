@@ -8,7 +8,7 @@ user; Approve for me lets the agent review and confirm; Full access lets the
 agent act toward the user's goal without approval questions. This setting takes
 precedence over older per-action approval wording in this document.
 
-Version `0.1.120` connects your Flusso account to ChatGPT,
+Version `0.1.121` connects your Flusso account to ChatGPT,
 Claude, and other compatible AI agents. Check performance, explore opportunities,
 research markets with academic evidence, record observations in your private
 Journal, and build, test and publish a strategy in the Strategy Builder.
@@ -36,7 +36,7 @@ publication or a completed live trade. Verify the installed host separately.
 
 ### Install the plugin
 
-[Download the portable plugin](https://flusso.stream/downloads/flusso-0.1.120.zip)
+[Download the portable plugin](https://flusso.stream/downloads/flusso-0.1.121.zip)
 or clone this repository. Keep the hidden host files when extracting it.
 Choose your [client](#package-and-connection), sign in to Flusso and try a
 [prompt from the skills catalog](skills/CATALOG.md). Each person connects
@@ -395,8 +395,9 @@ permissions and market terms.
 
 For a Kalshi spread, request both outcome selection IDs together in
 `getMarketFacts`. Compare the full `orderBook.bookTimestampUtc` values and
-check the age of each book. Different times mean separate observations.
-Kalshi book times record when Flusso requested the book.
+check the age of each book. Skip the spread if either book is unavailable,
+the times differ or either quote is stale. Kalshi book times record when
+Flusso requested the book.
 
 For a Kalshi or Polymarket event contract,
 `submitManualEventContractLimitOrder` takes the same shape
@@ -441,6 +442,11 @@ create, take over or recover a writer lease; cancellation uses the original orde
 A submitted command is not a fill. A blocked response is a refusal; an unknown result
 requires reading canonical orders/fills before any new action. Preserve the exact body
 and retry key to avoid duplicates.
+
+If a Kalshi cancellation returns `order_already_filled`, the full order
+filled before cancellation. Check fills and positions before another action.
+Order and fill history shows a verified NO purchase as a buy of NO. Keep the
+reported outcome and price together.
 
 For `closeTradingAccountPositions`, read the owned account's canonical positions
 and select exact returned position IDs, never provider IDs or symbols. Close only the

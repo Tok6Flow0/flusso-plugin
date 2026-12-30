@@ -324,6 +324,11 @@ fills, settlements, activity and performance-series are reads, not trading
 controls. Use the returned pagination, scope and timezone schema. An unavailable
 record or source-health warning is evidence to report, not an empty history.
 
+Kalshi order and fill history shows a verified NO purchase as `buy` on NO.
+Keep the side, outcome, price and fee as returned. For a refused order, check
+the receipt and the matching activity. A past pause describes the decision at
+the time. Check current permissions and risk limits before any new order.
+
 For a past day's balance, use `getTradingAccountResource` with resource `balances`,
 `projection: "portfolio"` and an explicit exclusive `asOfUtc` cutoff. Convert the
 day's next midnight in the user's IANA timezone to UTC. Verify that the response
@@ -584,7 +589,10 @@ The futures and spot operations refuse event-contract keys and name this
 operation; `kalshi:KXBTCPERP` stays a futures key. Cancel a resting
 event-contract order that came from this owner's own order with
 `cancelTradingAccountOrder`; an order placed directly on Kalshi or Polymarket
-is refused as `order_lineage_unavailable`.
+is refused as `order_lineage_unavailable`. A Kalshi cancellation that returns
+`order_already_filled` confirms a full fill. Do not retry the cancellation.
+Check the order, fills and positions before another action. If those records
+still disagree, report the discrepancy and wait for confirmation.
 
 Each completed MCP tool call costs 1 Flow Credit, including account access,
 capability discovery, strategy updates, position closes, order cancellations

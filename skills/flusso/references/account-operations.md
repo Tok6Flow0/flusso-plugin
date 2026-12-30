@@ -404,10 +404,17 @@ apps, and strategies share the count. Changing plans keeps the count until the w
 Read `plan.entitlements.liveOrderRequestsPerTenMinutes` in
 `get_account_access` for the full allowance. In ChatGPT, include
 `includePlanLimits: true`. Do not infer remaining capacity or treat an
-absent field as unlimited. The separate MCP limit of 240 requests per
-minute applies per user and client, including reads, previews and
-confirmations. A Smart Entry cancellation can start while Flusso checks
-the credit balance. Check the entry status to confirm the cancellation.
+absent field as unlimited. Read `plan.entitlements.mcpRequestsPerMinute`
+for the separate MCP limit per user and client. Free allows 440 requests
+per minute, Trader 1,240, Automate 3,240 and all Pro plans 6,240. Reads,
+previews and confirmations count separately.
+
+When the MCP allowance runs out, a client with write access can still make
+up to 60 extra requests per minute for `cancelTradingAccountOrder` and
+`cancelSmartEntry`. A preview and its confirmation use two requests.
+Follow the saved approval rules. A Smart Entry cancellation can start
+while Flusso checks the credit balance. Check status and fills to confirm
+the cancellation. On a rate refusal observe `Retry-After`.
 
 Sending a single live order now uses one request. Arming a live Smart
 Order uses one, and sending a Smart Entry uses another. Automatic checks
@@ -738,9 +745,10 @@ another. A `condition_*` refusal names the owner's condition that failed. If one
 leg of a plan is placed and another refused, say so and propose the next step for
 the saved agent access level. For an unknown result, read canonical orders and retry the
 same request and key. For cancellation, use listed `cancelTradingAccountOrder`
-with one owned canonical order ID returned by account orders, not a provider ID,
-and apply the owner's exact cancellation request or applicable approved standing
-timeout/cancellation rule. Cancellation remains available
+with one owned canonical order ID. Use `orderId` from the submitted Kalshi
+or Polymarket purchase receipt if present, otherwise read account orders.
+Never substitute a venue ID or command ID. Apply the owner's exact
+cancellation request or applicable approved standing timeout rule. Cancellation remains available
 during a billing hold. A spot order is cancellable only when Execution proves it traces to
 this account's own owner order command or an immutable prompt run, with its command and leg lineage. Current connection consent and the saved access level govern cancellation. Where a machine confirmation is returned, use its exact matching request; standing timeout rules do not override Ask for approval. Policy expiry or revocation does not reopen buying
 authority or prevent this separately approved reduction.

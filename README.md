@@ -8,7 +8,7 @@ user; Approve for me lets the agent review and confirm; Full access lets the
 agent act toward the user's goal without approval questions. This setting takes
 precedence over older per-action approval wording in this document.
 
-Version `0.1.122` connects your Flusso account to ChatGPT,
+Version `0.1.123` connects your Flusso account to ChatGPT,
 Claude, and other compatible AI agents. Check performance, explore opportunities,
 research markets with academic evidence, record observations in your private
 Journal, and build, test and publish a strategy in the Strategy Builder.
@@ -36,7 +36,7 @@ publication or a completed live trade. Verify the installed host separately.
 
 ### Install the plugin
 
-[Download the portable plugin](https://flusso.stream/downloads/flusso-0.1.122.zip)
+[Download the portable plugin](https://flusso.stream/downloads/flusso-0.1.123.zip)
 or clone this repository. Keep the hidden host files when extracting it.
 Choose your [client](#package-and-connection), sign in to Flusso and try a
 [prompt from the skills catalog](skills/CATALOG.md). Each person connects
@@ -295,9 +295,12 @@ a day through connected apps.
 `get_account_access` reports the allowance in
 `plan.entitlements.liveOrderRequestsPerTenMinutes`. In ChatGPT, set
 `includePlanLimits` to `true`. A missing value means unavailable.
-The separate MCP limit is 240 requests per minute for each user and
-client. Previews and confirmations count separately. Check the order
-status before retrying.
+The separate `plan.entitlements.mcpRequestsPerMinute` limit applies per
+user and client. Free allows 440 requests per minute, Trader 1,240,
+Automate 3,240 and all Pro plans 6,240. Reads, previews and confirmations
+each count. At this limit a client with write access has up to 60 extra
+requests per minute to cancel existing orders and Smart Orders. Approval
+rules still apply. Check order status and fills before retrying.
 
 Follow the [saved access level](skills/flusso/references/agent-access.md)
 for writes. If the tool returns a preview, use its confirmation token only
@@ -442,7 +445,8 @@ the saved access level before committing or submitting. The
 [order tool reference](skills/flusso/references/account-operations.md#calling-the-order-tool)
 describes the account path, body, confirmation token and retry key.
 `cancelTradingAccountOrder` uses one
-owned canonical order ID returned by account orders, never a provider order ID, and
+owned canonical order ID from account orders or a submitted Kalshi or
+Polymarket buy receipt. Never pass a provider order ID. Cancellation
 follows the current saved access level for its exact request. Opening exposure requires the current live-execution
 plan and a running owned account; cancellation remains available during a billing hold.
 The relevant writer lane must already be explicitly provisioned. A request cannot

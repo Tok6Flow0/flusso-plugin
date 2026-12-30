@@ -49,6 +49,10 @@ immediate fill. Expiry applies to the unfilled quantity from release for
 execution after the trigger. The deadline rounds down to a whole second.
 Checks and transit reduce the time left. Recheck orders and fills before
 placing another order.
+A trader can separately approve a [dispatch deadline](../../flusso/references/account-operations.md#smart-order-timing)
+for one live Smart Entry. Keep `dispatchDeadlineMs` separate from the order’s
+resting time and the schedule. Never inherit it across actions.
+
 A Smart Order can wait for a bid and attempt the sale once. Polymarket sales can
 rest. Read back orders and fills before submitting again. Each operation refuses the other operations' keys, and none is an options order
 API. Use another advertised operation when its

@@ -21,6 +21,8 @@ For a conditional limit order, discover `getSmartEntryRules`, check the expressi
 
 Flusso monitors armed rules between scheduled checks. A new quote can prompt an earlier check. Do not poll to speed up a rule or promise a fill time. See [smart order timing](references/account-operations.md#smart-order-timing).
 
+For a live Smart Entry, include `dispatchDeadlineMs` only when the trader chooses a deadline for that action. Check the eligible market in `getSmartEntryRules` and get approval for the exact order, strategy and duration. Never apply the deadline to a cancel, protective exit or receipt lookup.
+
 The current plan sets each trading account’s live order request limit automatically. Connected apps share the allowance. Read `plan.entitlements.liveOrderRequestsPerTenMinutes` in `get_account_access` when available. In ChatGPT, request `includePlanLimits: true`. The value is the full allowance. Read `plan.entitlements.mcpRequestsPerMinute` for the separate per-user, per-client allowance. Reads, previews and confirmations each count. At that limit an app with write access can still request up to 60 cancellations per minute, counting previews and confirmations separately. Approval rules still apply. Arming a live Smart Order counts once. Submitting a Smart Entry counts again. Automatic checks use no requests. On a rate refusal, respect the retry interval and verify the latest order state before considering another action. Never split a request to get around a limit.
 
 ## Strategy mode

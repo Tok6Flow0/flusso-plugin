@@ -395,6 +395,24 @@ scheduled interval. Market updates can prompt an earlier check of a smart
 entry, exit, or edit. Several updates can lead to one check. Rules without
 a market to watch use the regular schedule.
 
+For a single eligible live entry, the trader may set `dispatchDeadlineMs`
+on `createSmartEntry` alongside `order` and `trigger`. Use the exact approved
+whole number of milliseconds from 1 to 2147483647. Omit the field otherwise.
+Check the current venue and product in `getSmartEntryRules` and verify
+account access. Lists, Paper, Signal, closes and edits cannot use the field.
+
+Timing starts when the rule first qualifies after its hold. Flusso must
+start sending before the earlier of the deadline and the entry's expiry.
+A retry keeps that cutoff. Venue processing, resting time, acceptance
+and fills have separate clocks. Never promise a speed or add a default.
+
+For a strategy, preserve its exact attribution and instance. Show any
+change for approval before arming a new rule. Read back the strategy
+and `order.dispatchDeadlineMs` with `getSmartEntry`. A
+`dispatch_deadline_expired` result means no order was sent for that attempt.
+If the outcome is unknown, check the original order and fills first.
+Never resubmit on uncertainty or carry the deadline to a protective exit.
+
 Keep the owner's hold time, data age limit, and edit cooldown. A linked exit
 waits for proof of the entry fill. Use `getSmartEntry` for the last check
 and verify the order and fills separately. A passing rule may still be

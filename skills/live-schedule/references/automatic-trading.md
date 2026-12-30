@@ -43,6 +43,12 @@ account and attribution. Check available quantity after open sales and set a
 minimum price before fees. Kalshi sales accept quantities in steps of 0.01
 at the market’s exact tick, with up to four price decimals.
 Kalshi sales cancel any unfilled quantity immediately.
+On live Kalshi buys only, preserve any requested `postOnly: true` or
+`maxRestingSeconds` (integer 1–86400) on each order. Post-only rejects an
+immediate fill. Expiry applies to the unfilled quantity from release for
+execution after the trigger. The deadline rounds down to a whole second.
+Checks and transit reduce the time left. Recheck orders and fills before
+placing another order.
 A Smart Order can wait for a bid and attempt the sale once. Polymarket sales can
 rest. Read back orders and fills before submitting again. Each operation refuses the other operations' keys, and none is an options order
 API. Use another advertised operation when its

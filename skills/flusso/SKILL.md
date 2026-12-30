@@ -30,6 +30,12 @@ the complete `orderBook.bookTimestampUtc` values for the same market. Check
 each book against the strategy’s freshness limit. Skip the spread if either
 book is unavailable or the times differ.
 
+On a live Kalshi buy, `maxRestingSeconds` (integer 1–86400) expires the
+unfilled quantity. The deadline rounds down to a whole second from release
+for execution. Checks and transit consume time. Use `postOnly: true` to
+reject immediate fills. Both are optional per order. Never remove requested
+terms on retry. Check orders and fills before acting again.
+
 For a Kalshi cancellation, `order_already_filled` confirms a full fill.
 Check fills and positions before taking another action. Do not retry the
 cancellation or count the order as canceled.

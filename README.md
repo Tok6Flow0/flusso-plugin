@@ -8,7 +8,7 @@ user; Approve for me lets the agent review and confirm; Full access lets the
 agent act toward the user's goal without approval questions. This setting takes
 precedence over older per-action approval wording in this document.
 
-Version `0.1.121` connects your Flusso account to ChatGPT,
+Version `0.1.122` connects your Flusso account to ChatGPT,
 Claude, and other compatible AI agents. Check performance, explore opportunities,
 research markets with academic evidence, record observations in your private
 Journal, and build, test and publish a strategy in the Strategy Builder.
@@ -36,7 +36,7 @@ publication or a completed live trade. Verify the installed host separately.
 
 ### Install the plugin
 
-[Download the portable plugin](https://flusso.stream/downloads/flusso-0.1.121.zip)
+[Download the portable plugin](https://flusso.stream/downloads/flusso-0.1.122.zip)
 or clone this repository. Keep the hidden host files when extracting it.
 Choose your [client](#package-and-connection), sign in to Flusso and try a
 [prompt from the skills catalog](skills/CATALOG.md). Each person connects
@@ -415,6 +415,14 @@ free US dollars on Kalshi or free collateral (pUSD) on Polymarket for the
 quantity times the price plus the venue's fee. To reduce or close a holding,
 use `side: "sell"` on the outcome you own. Check the account, original trade
 attribution, available quantity and open orders first.
+
+On a live Kalshi buy you can set `maxRestingSeconds` (a whole number from
+1 to 86400), `postOnly: true`, or both. Put them on the order, including
+each applicable list item or the order in a Smart Entry. Post-only rejects
+an immediate fill. The deadline starts at release for execution, after any
+schedule or trigger. It rounds down to a whole second. Checks and transit
+can use up the time. Only the unfilled quantity expires. Check orders, fills
+and positions before trying again.
 
 The sale limit is the minimum price per contract or share before fees. Kalshi
 fills up to the requested quantity without reversing the position and cancels

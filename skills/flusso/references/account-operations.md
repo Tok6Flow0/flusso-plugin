@@ -546,6 +546,25 @@ positions, working sales and fills on the same account. Match the original
 strategy and instance or the original manual attribution. Only the available
 quantity can be sold. A sale gives up the sold quantity’s settlement payout.
 
+For a live Kalshi buy, put either or both of these optional fields beside
+`limitPrice` on the v1 order or each applicable v3 item. A Smart Entry
+can hold one such order. Confirm the exact terms in the preview.
+
+- `maxRestingSeconds: 3` gives the order at most three seconds from release
+  for execution, after any schedule or trigger. Use an integer from 1 to
+  86400. The deadline rounds down to a whole second. Checks and transit can
+  consume the entire interval. A retry cannot extend the original deadline.
+- `postOnly: true` rejects an order that would fill immediately.
+  Omit this field to allow immediate fills. Keep the fee reserve in the
+  preview even if the actual maker fee can be lower or zero.
+
+Omit both fields for the usual limit buy. These settings are unavailable on
+sales, other venues, Paper and Signal. Keep the same terms on an exact retry.
+Never replace a rejected post-only buy with a crossing order or remove a
+deadline without new instructions. Only the unfilled quantity expires.
+Check orders, fills and positions before placing another order. Submission
+alone does not confirm a fill.
+
 For example, to sell 4 of 10 Kalshi NO contracts for at least $0.61 each, keep
 the `:no` key, set `quantity: 4` and `limitPrice: 0.61`. The limit is the
 minimum per contract before fees. Kalshi sales are reduce-only. They fill at

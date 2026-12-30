@@ -419,7 +419,7 @@ the cancellation. On a rate refusal observe `Retry-After`.
 Sending a single live order now uses one request. Arming a live Smart
 Order uses one, and sending a Smart Entry uses another. Automatic checks
 use none. Batches and scheduled orders have separate limits. Free still
-allows up to five connected orders per day. Market access, owner approvals,
+allows up to 50 connected orders per day. Market access, owner approvals,
 risk controls and venue limits still apply. A request allowance does not
 guarantee execution speed or a fill. On HTTP 429, check the latest order
 status and respect `Retry-After`. Never split a request to bypass a limit.

@@ -8,7 +8,7 @@ user; Approve for me lets the agent review and confirm; Full access lets the
 agent act toward the user's goal without approval questions. This setting takes
 precedence over older per-action approval wording in this document.
 
-Version `0.1.123` connects your Flusso account to ChatGPT,
+Version `0.1.124` connects your Flusso account to ChatGPT,
 Claude, and other compatible AI agents. Check performance, explore opportunities,
 research markets with academic evidence, record observations in your private
 Journal, and build, test and publish a strategy in the Strategy Builder.
@@ -36,7 +36,7 @@ publication or a completed live trade. Verify the installed host separately.
 
 ### Install the plugin
 
-[Download the portable plugin](https://flusso.stream/downloads/flusso-0.1.123.zip)
+[Download the portable plugin](https://flusso.stream/downloads/flusso-0.1.124.zip)
 or clone this repository. Keep the hidden host files when extracting it.
 Choose your [client](#package-and-connection), sign in to Flusso and try a
 [prompt from the skills catalog](skills/CATALOG.md). Each person connects
@@ -289,7 +289,7 @@ check before the next scheduled one. See [smart order timing](skills/flusso/refe
 for hold times, linked exits, and fill checks. Each trading account gets
 its plan’s live order allowance automatically. In 10 minutes, Free allows
 1,000 requests, Trader 5,000, Automate 15,000, and Pro, Pro Plus, and Pro
-Max 30,000 each. Connected apps and strategies share the count. Free still allows up to five orders
+Max 30,000 each. Connected apps and strategies share the count. Free still allows up to 50 orders
 a day through connected apps.
 
 `get_account_access` reports the allowance in

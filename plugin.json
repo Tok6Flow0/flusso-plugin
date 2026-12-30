@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "flusso",
-  "version": "0.1.124",
+  "version": "0.1.125",
   "description": "Check performance, research markets, test strategies, publish to GitHub, sell strategies in Community, journal and run approved Flusso schedules.",
   "author": {
     "name": "Flusso",

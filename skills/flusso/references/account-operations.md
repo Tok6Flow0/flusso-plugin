@@ -384,6 +384,10 @@ orders in one list, each with its own conditions and an optional shared
 
 ## Orders and position closes
 
+Follow [trading decisions](agent-access.md#trading-decisions) for each order
+and each leg. A missing reply does not prove a refusal. Check the original
+order and fills before deciding whether any retry is appropriate.
+
 ### Smart order timing
 
 Read `getSmartEntryRules` before arming. `checkIntervalSeconds` is the

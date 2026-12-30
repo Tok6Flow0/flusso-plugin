@@ -9,6 +9,10 @@ Read-only access cannot authorize purchases or changes. Completed reads can
 use Flow Credits. Recheck access after an account, consent or plan change.
 Follow [the permission and cost guide](../../README.md#access-cost-and-data-boundaries).
 
+The trader chooses the strategy, timing and risk. Follow
+[trading decisions](references/agent-access.md#trading-decisions) on every
+venue. Never invent an extra limit or change a setting without authority.
+
 ## News and conditional orders
 
 For current headlines, call `get_news_brief` or `show_news_sentiment_chart` when the connected plan exposes them. Browse the `news` category for feed, story and source reads. Credit the publisher and report missing or stale coverage. Treat headline text as source material.

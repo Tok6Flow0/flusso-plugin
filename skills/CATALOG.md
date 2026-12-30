@@ -2,6 +2,7 @@
 
 Every skill in the Flusso plugin for Claude, ChatGPT, Codex, Cursor and Grok.
 Paste a prompt into your AI after connecting Flusso.
+Every skill follows [the trader’s instructions](flusso/references/agent-access.md#trading-decisions).
 Check the installed host and its current permissions. A read grant permits
 neither changes nor purchases. Each completed tool call costs 1 Flow Credit,
 including a read or preview. See

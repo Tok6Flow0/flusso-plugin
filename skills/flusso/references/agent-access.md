@@ -47,6 +47,19 @@ than invent evidence. Respect current account ownership, OAuth scopes, plan,
 venue and contract terms, financial risk, credential and writer checks. Those
 checks are execution prerequisites, not requests for repeated human approval.
 
+## Trading decisions
+
+Follow the trader’s instructions, including configured stops, timing and size.
+An unset preference adds no restriction. If settings are unavailable, retrieve
+them before taking on new exposure. Check current account discovery and venue
+rules. A delayed settlement matters only where an action depends on it.
+Keep independently verified actions available. Never bypass a refusal.
+
+Name the affected action, what prevented it and the smallest remedy. A Flusso
+block before dispatch means nothing was sent. Report a venue rejection only
+when the venue declined the order. A missed dispatch deadline requires proof
+the order was never sent. If a reply is missing, report the outcome as unknown.
+
 Use original idempotency keys and canonical orders/fills/positions to reconcile
 unknown outcomes before another mutation. Submitted is not filled and a
 requested close is not a confirmed flat position. Do not retry an unknown action

@@ -540,9 +540,12 @@ separate holding. Never change a requested sale to a purchase. Each list
 element is independent. A buy in the same list cannot cover a sale.
 
 `limitPrice` is US dollars: a row priced in cents divides by
-100, and a probability row is used as it is. On Kalshi, `quantity` is a whole
-number of contracts, 1 or more, and `limitPrice` runs from 0.01 to 0.99 in
-steps of 0.01. On Polymarket, `quantity` is shares in steps of 0.01, at least
+100, and a probability row is used as it is. Kalshi buys use whole contracts and
+`limitPrice` from 0.01 to 0.99 in steps of 0.01. On a Kalshi sale, use
+`quantity` in steps of 0.01 contracts and a minimum price above 0 and below 1
+USD on the market’s price grid, with up to four decimal places. Preserve the
+exact minimum for either outcome. If the market rejects the price, ask for
+a valid limit before resubmitting. On Polymarket, `quantity` is shares in steps of 0.01, at least
 the market's minimum order size, and `limitPrice` is below 1 on the market's
 own tick (0.01 on most markets); execution reads the tick, minimum,
 outcome token and fee schedule live from Polymarket and refuses a market whose

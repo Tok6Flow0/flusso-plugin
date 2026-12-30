@@ -8,7 +8,7 @@ user; Approve for me lets the agent review and confirm; Full access lets the
 agent act toward the user's goal without approval questions. This setting takes
 precedence over older per-action approval wording in this document.
 
-Version `0.1.116` connects your Flusso account to ChatGPT,
+Version `0.1.117` connects your Flusso account to ChatGPT,
 Claude, and other compatible AI agents. Check performance, explore opportunities,
 research markets with academic evidence, record observations in your private
 Journal, and build, test and publish a strategy in the Strategy Builder.
@@ -36,7 +36,7 @@ publication or a completed live trade. Verify the installed host separately.
 
 ### Install the plugin
 
-[Download the portable plugin](https://flusso.stream/downloads/flusso-0.1.116.zip)
+[Download the portable plugin](https://flusso.stream/downloads/flusso-0.1.117.zip)
 or clone this repository. Keep the hidden host files when extracting it.
 Choose your [client](#package-and-connection), sign in to Flusso and try a
 [prompt from the skills catalog](skills/CATALOG.md). Each person connects
@@ -396,9 +396,10 @@ For a Kalshi or Polymarket event contract,
 `product.event_contract_order_request.v3`) with a `kalshi:TICKER:yes|no` or
 `polymarket:MARKETID:yes|no` key built from a prediction row's
 `nativeInstrumentId` and `outcome` (on a Polymarket Up/Down or Above/Below
-market, Up or Above is `yes`). A Kalshi order names a whole number of contracts
-and a limit price in dollars from 0.01 to 0.99 (a row priced in cents divides by
-100); a Polymarket order names shares in steps of 0.01, at least the market's
+market, Up or Above is `yes`). Kalshi purchases use whole contracts
+priced from 0.01 to 0.99 USD in steps of 0.01. You can sell in increments of
+0.01 contracts. Use a price above 0 and below 1 USD on the market’s tick, with
+up to four decimal places. Divide prices in cents by 100. A Polymarket order names shares in steps of 0.01, at least the market's
 minimum, and a limit price in dollars below 1 on the market's own tick. A
 contract or share pays $1 if its outcome happens. A buy needs
 free US dollars on Kalshi or free collateral (pUSD) on Polymarket for the

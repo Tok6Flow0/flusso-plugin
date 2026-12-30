@@ -118,7 +118,8 @@ new perpetual order, pass `conditions.maxLeverage` as the tighter of those two
 when either is set. Never send `maxLeverage` or `conditions.minVolume24hUsd`
 on an event-contract order. To reduce or close a holding before settlement,
 sell the exact outcome and available quantity at an explicit minimum price.
-Kalshi cancels unfilled sales immediately. Polymarket sales can rest. Do not invent a venue's published maximum as the account setting. Other
+Sell Kalshi contracts in steps of 0.01 at the market’s tick, with up to four
+price decimals. Kalshi cancels unfilled sales immediately. Polymarket sales can rest. Do not invent a venue's published maximum as the account setting. Other
 asset-class ceilings are not available yet. Follow
 [account operations](references/account-operations.md) for the exact
 request schema, original retry key and canonical recovery path. Keep matching

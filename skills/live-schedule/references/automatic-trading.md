@@ -71,6 +71,8 @@ explicitly submit as unassigned if no strategy was followed. Record the policy
 and canonical receipts in the cycle ledger. Exits and cancellations inherit
 the original order or position attribution.
 
+For a market close, retain the returned `commandId` and `orderId` together
+when available. A position that was already flat has no new reduction order.
 Use canonical position and order IDs for reductions and cancellations. After an
 action, reconcile the returned command, order, fill and remaining exposure before
 freeing capacity or placing a replacement. Reserve capacity for pending, partial

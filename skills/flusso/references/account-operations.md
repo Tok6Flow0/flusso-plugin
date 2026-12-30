@@ -791,6 +791,12 @@ are not closed positions. Close replay is operation-specific: the required calle
 does not guarantee a safe same-key retry. After an uncertain close, read canonical
 positions and fills before deciding whether to act again.
 
+A `closed` market result can include both `commandId` and `orderId`.
+A Smart Exit can also return this pair. Match both IDs to the same account
+and position. An already closed position has no new reduction order.
+If the IDs are unavailable, check positions, orders and fills. Never infer
+an order ID from a nearby timestamp.
+
 ## Trading schedules
 
 An external agent owns the prompt, schedule, timezone and run state; a custom Flusso

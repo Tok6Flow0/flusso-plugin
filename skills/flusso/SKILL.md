@@ -138,7 +138,8 @@ order, simulation or enabled policy does not establish a fill or running strateg
 Use `closeTradingAccountPositions` with one eligible live perpetual position ID,
 `quantity` and `limitPrice` for an exact reduce-only limit. Never omit the price or
 size to retry. Omitting both requests a full market close. A pending receipt
-confirms submission only. Check positions, orders and fills.
+confirms submission only. For a confirmed market close, keep the returned
+`commandId` and `orderId` together when present. Check positions, orders and fills.
 
 ## Explain the result
 

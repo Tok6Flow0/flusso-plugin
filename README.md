@@ -8,7 +8,7 @@ user; Approve for me lets the agent review and confirm; Full access lets the
 agent act toward the user's goal without approval questions. This setting takes
 precedence over older per-action approval wording in this document.
 
-Version `0.1.119` connects your Flusso account to ChatGPT,
+Version `0.1.120` connects your Flusso account to ChatGPT,
 Claude, and other compatible AI agents. Check performance, explore opportunities,
 research markets with academic evidence, record observations in your private
 Journal, and build, test and publish a strategy in the Strategy Builder.
@@ -36,7 +36,7 @@ publication or a completed live trade. Verify the installed host separately.
 
 ### Install the plugin
 
-[Download the portable plugin](https://flusso.stream/downloads/flusso-0.1.119.zip)
+[Download the portable plugin](https://flusso.stream/downloads/flusso-0.1.120.zip)
 or clone this repository. Keep the hidden host files when extracting it.
 Choose your [client](#package-and-connection), sign in to Flusso and try a
 [prompt from the skills catalog](skills/CATALOG.md). Each person connects
@@ -452,6 +452,10 @@ submits directly. Preserve each receipt's status; rejected or `not_found` result
 not closed positions. After an uncertain close, read canonical positions and fills
 before deciding whether to request another close. A required Idempotency-Key does not
 establish a durable safe-retry guarantee for this operation.
+
+A confirmed market close can include both `commandId` and `orderId`. Use the
+pair to check the reduction and its fills. If the position was already flat,
+there is no new order to look up.
 
 For a reduce-only limit on one eligible live perpetual position, use
 `closeTradingAccountPositions` with one `positionIds` entry, `quantity` in the

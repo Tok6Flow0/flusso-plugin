@@ -419,11 +419,12 @@ and verify the order and fills separately. A passing rule may still be
 refused if the account fails reconciliation.
 
 The current plan sets each trading account’s live order request limit.
-Every 10 minutes, Free allows 1,000 requests, Trader 5,000, Automate
-15,000, and Pro, Pro Plus, and Pro Max 30,000 each. The owner, connected
-apps, and strategies share the count. Changing plans keeps the count until the window ends.
+Each minute, Free allows 100 requests, Trader 500, Automate 1,500, and
+Pro, Pro Plus, and Pro Max 3,000 each. The owner, connected apps, and
+strategies share the count. Changing plans keeps the count until the
+minute ends. Reads use none of this allowance.
 
-Read `plan.entitlements.liveOrderRequestsPerTenMinutes` in
+Read `plan.entitlements.liveOrderRequestsPerMinute` in
 `get_account_access` for the full allowance. In ChatGPT, include
 `includePlanLimits: true`. Do not infer remaining capacity or treat an
 absent field as unlimited. Read `plan.entitlements.mcpRequestsPerMinute`
@@ -445,6 +446,9 @@ allows up to 50 connected orders per day. Market access, owner approvals,
 risk controls and venue limits still apply. A request allowance does not
 guarantee execution speed or a fill. On HTTP 429, check the latest order
 status and respect `Retry-After`. Never split a request to bypass a limit.
+HTTP 503 with `usage_meter_unavailable` means Flusso could not verify
+Flow Credits billing. Report the failure and check order status before
+considering a retry.
 
 When discovery offers `read_flusso` with `fields` on `getTradingAccountResource`,
 request just the columns needed for a narrow question. For an order status,

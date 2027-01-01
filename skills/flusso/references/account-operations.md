@@ -128,25 +128,38 @@ currency, timezone, sounds and other supported settings. Email, password, and
 any other field outside that schema are rejected before confirmation and are
 not saved.
 
-### Leverage ceilings
+### Entry limits
 
-`maxLeverage` on `updateProfile` `tradingLimits` is the owner's broad ceiling
-for every new entry. Send `expectedTradingLimits` from the current
-`getProfile` profile, or `{}` when no limits are set. Low is 3× or below,
-medium is above 3× through 5×, high is above 5×, and 10× or above is extremely
-high. The product warns and still saves.
+Only the signed-in owner can change `tradingLimits` and
+`tradingAccountMarginSettings` in Settings → Risk controls. MCP rejects these
+fields and `expectedTradingLimits` on `updateProfile` at every access level.
+Read `tradingLimits` with `getProfile` before planning new exposure. A missing
+or null document means settings are unavailable. An empty object means no
+profile limits are set.
 
-Each trading account can store its own perpetual cross-margin ceiling in
-`marginSettings.perpetualCrossMaxLeverage`. Read it from `listTradingAccounts`,
-including `effectivePerpetualCrossMaxLeverage`, which is the tighter of the
-profile ceiling and that account ceiling. Save it with `updateProfile`
-`tradingAccountMarginSettings`: one item has `accountId`, `marginSettings`, and
-`expectedMarginSettings` copied from the current `marginSettings` (`{}` when
-unset). An empty `marginSettings` object clears the account ceiling. Do not
-copy a venue's published maximum into that field. The account value can be
-tighter than the profile ceiling. On a new perpetual order, pass
-`conditions.maxLeverage` as that tighter value when either ceiling is set.
-Never send `maxLeverage` on an event-contract order; a contract is paid in full.
+Flusso enforces saved ceilings on new live orders even when `conditions` is
+absent or less restrictive. Check all owned accounts, strategies, venues and
+pending entries. Count each hedge leg separately. If required evidence is
+unavailable, skip new exposure. Risk-reducing exits remain available.
+
+- `maxTradesPerDay` counts accepted entries since 00:00 UTC, including working
+  and later cancelled orders.
+- `maxDailyLossUsd` applies to settled net loss since 00:00 UTC. See
+  [daily loss limits](#strategy-modes-sessions-and-telegram).
+- `maxOpenPositions` counts open positions across all venues. Each held
+  outcome counts as one position.
+- `maxOrderNotionalUsd` caps each entry. For an event contract, use quantity
+  times limit price.
+- `maxLeverage` caps leverage across accounts. Low is 3× or below, medium is
+  above 3× through 5×, high is above 5×, and 10× or above is extremely high.
+  The product warns and still saves.
+
+Read each account's `marginSettings.perpetualCrossMaxLeverage` and
+`effectivePerpetualCrossMaxLeverage` with `listTradingAccounts`. The effective
+ceiling is the tighter of the profile and account limits. Pass the effective
+ceiling as `conditions.maxLeverage` on a new perpetual order when set.
+Keep any tighter order condition. Never substitute a venue's published maximum.
+Omit `maxLeverage` on spot and event-contract orders.
 Other asset-class ceilings are not available yet. Changing `agentAccessMode`
 remains a signed-in Settings action and is rejected here.
 

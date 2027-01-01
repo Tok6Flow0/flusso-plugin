@@ -139,12 +139,12 @@ Full access executes supported actions directly toward the user's goal without
 approval questions. Apply the user's limits and latest instructions. Only the
 signed-in owner can change the saved level in Settings.
 
-Read and save leverage with `getProfile`, `listTradingAccounts`, and `updateProfile`.
-`tradingLimits.maxLeverage` is the profile-wide ceiling. Each account's
-`marginSettings.perpetualCrossMaxLeverage` can be tighter. Send
-`expectedTradingLimits` or `expectedMarginSettings` from the last read. On a
-new perpetual order, pass `conditions.maxLeverage` as the tighter of those two
-when either is set. Never send `maxLeverage` or `conditions.minVolume24hUsd`
+Read [entry limits](references/account-operations.md#entry-limits) with
+`getProfile` and `listTradingAccounts`. Only the signed-in owner can change
+these limits in Settings → Risk controls. Apply the tighter of
+`tradingLimits.maxLeverage` and `marginSettings.perpetualCrossMaxLeverage`
+as `conditions.maxLeverage` on new perpetual orders when either is set.
+Keep any tighter order condition. Never send `maxLeverage` or `conditions.minVolume24hUsd`
 on an event-contract order. To reduce or close a holding before settlement,
 sell the exact outcome and available quantity at an explicit minimum price.
 Sell Kalshi contracts in steps of 0.01 at the market’s tick, with up to four

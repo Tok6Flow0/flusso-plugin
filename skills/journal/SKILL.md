@@ -152,11 +152,11 @@ not establish equal exposure.
 
 Apply the owner's combined and per-order notional ceilings to the proposed rows;
 ceilings do not select an allocation. Record the requested leverage ceiling
-separately from observed configured leverage. Do not raise the owner's ceilings
-unless the owner asks. When they ask, save the profile `maxLeverage` and the
-account `perpetualCrossMaxLeverage` through `updateProfile`, then send the
-tighter value as `conditions.maxLeverage`. Do not invent a venue's published
-maximum. The ordinary order tool can carry
+separately from observed configured leverage. Only the owner can change
+[entry limits](../flusso/references/account-operations.md#entry-limits) in
+Settings → Risk controls. Read `effectivePerpetualCrossMaxLeverage` from
+`listTradingAccounts` and apply any tighter order ceiling. Do not invent a
+venue's published maximum. The ordinary order tool can carry
 each order's own `conditions`, including `maxNotionalUsd` and `maxLeverage`; execution
 checks them using its authoritative instrument and account facts. For leverage,
 execution binds a verified per-order leverage setting where supported; otherwise

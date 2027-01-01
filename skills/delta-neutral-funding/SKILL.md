@@ -105,10 +105,11 @@ the standard order operation, in four parts:
    leverage must be proven at or below the ceiling.
    Use the release's thresholds or the owner's; Flusso adds none. A combined
    notional ceiling must also fit the two proposed rows together. Do not raise
-   the owner's ceilings while placing the hedge. When the owner asks for a
-   leverage ceiling, save the profile `maxLeverage` and the account
-   `perpetualCrossMaxLeverage` through `updateProfile`, then send the tighter
-   value as `conditions.maxLeverage`. Do not invent a venue's published maximum.
+   the owner's ceilings while placing the hedge. Only the owner can change
+   [entry limits](../flusso/references/account-operations.md#entry-limits) in
+   Settings → Risk controls. Read `effectivePerpetualCrossMaxLeverage` with
+   `listTradingAccounts` and apply the tighter of that ceiling and the order's
+   own `conditions.maxLeverage`. Do not invent a venue's published maximum.
 4. **Optional timer**: use the same `placeAtUtc` on both orders when the owner
    requests coordinated dispatch, at most 20 seconds ahead. Dispatch is best
    effort, never atomic; venue arrival and fills can differ. Omit the timer for

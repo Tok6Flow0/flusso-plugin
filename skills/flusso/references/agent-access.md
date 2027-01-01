@@ -36,7 +36,9 @@ confirmation according to the returned current mode without asking again.
 The user may change or revoke the level in Settings. The next call follows the
 new level, even on the same connection. Only a signed-in owner can change this
 setting; agents cannot escalate their own level through MCP. Missing or invalid
-access information never means Full access.
+access information never means Full access. Even with Full access, agents
+can only read the owner's [entry limits and account leverage ceilings](account-operations.md#entry-limits).
+Only the signed-in owner can change them in Settings → Risk controls.
 
 Use the user's goal, explicit budgets and stop rules to decide actions. Full
 access includes supported trading entries, exits, cancellations and ordinary

@@ -7,12 +7,13 @@ and check current account permissions and venue rules before acting.
 ## Agent access level
 
 Follow [the saved account access level](skills/flusso/references/agent-access.md) for every action. Read the
-current `agentAccessMode` from `get_account_access` and every `act_in_flusso` result. Ask for approval waits for the
-user; Approve for me lets the agent review and confirm; Full access lets the
-agent act toward the user's goal without approval questions. This setting takes
-precedence over older per-action approval wording in this document.
+current `agentAccessMode` from `get_account_access` and every `act_in_flusso` result.
+For Ask for approval, show the owner the preview and `approvalUrl`. Wait for
+approval in Flusso. For ordinary writes, Approve for me allows agent review
+and confirmation. Full access allows direct action within the user's goal.
+Marketplace terms always require the owner's explicit acceptance in Flusso.
 
-Version `0.1.129` connects your Flusso account to ChatGPT,
+Version `0.1.130` connects your Flusso account to ChatGPT,
 Claude, and other compatible AI agents. Check performance, explore opportunities,
 research markets with academic evidence, record observations in your private
 Journal, and build, test and publish a strategy in the Strategy Builder.
@@ -45,7 +46,7 @@ publication or a completed live trade. Verify the installed host separately.
 
 ### Install the plugin
 
-[Download the portable plugin](https://flusso.stream/downloads/flusso-0.1.129.zip)
+[Download the portable plugin](https://flusso.stream/downloads/flusso-0.1.130.zip)
 or clone this repository. Keep the hidden host files when extracting it.
 Choose your [client](#package-and-connection), sign in to Flusso and try a
 [prompt from the skills catalog](skills/CATALOG.md). Each person connects
@@ -258,7 +259,9 @@ When the customer asks to enable account changes, advertised `get_account_access
 with `requestWriteAccess: true` opens separate Flusso OAuth consent. General MCP
 clients reconnect through their host and review write access there. The request grants
 nothing by itself. After the customer approves, refresh tools and check the
-returned scopes. Every listed action follows the current saved account access level, independent of asset or venue. Full access acts directly; Approve for me reviews and confirms itself; Ask for approval waits for the user. The optional legacy saved-policy operations retain their own immutable bounds; those bounds do not restrict automatic trading through other listed operations.
+returned scopes. The saved account access level applies across assets and venues.
+The optional legacy saved-policy operations retain their own immutable bounds.
+Those bounds do not restrict automatic trading through other listed operations.
 
 Call a named tool only when your host advertises it. For individual
 operations, use the listed identifiers through `read_flusso` and
@@ -318,10 +321,14 @@ requests per minute to cancel existing orders and Smart Orders. Approval
 rules still apply. Check order status and fills before retrying.
 
 Follow the [saved access level](skills/flusso/references/agent-access.md)
-for writes. If the tool returns a preview, use its confirmation token only
-for that exact change.
-The single listed run marked `persisted_prompt_authorization` uses a durably approved
-policy and a fresh final-admission check instead of a new preview. Reuse the same
+for writes. When the preview includes `approvalUrl`, give the owner the
+[Flusso approval link](skills/flusso/references/agent-access.md#owner-approval-in-flusso).
+The owner needs a recent Flusso sign-in to approve the exact change.
+A chat reply cannot authorize it. The same connection may then submit the
+unchanged request once with its token and original key within five minutes
+of preview. Never approve on the owner's behalf.
+The listed run marked `persisted_prompt_authorization` also requires its
+durable policy and a fresh final-admission check. Reuse the same
 `idempotencyKey` for the same intended write, including retries; changed inputs
 require a fresh preview and a new key. An uncertain result is not permission to
 repeat the operation with a new key.
@@ -480,7 +487,7 @@ and select exact returned position IDs, never provider IDs or symbols. Close onl
 listed ids (at most 25); each id is independent and never auto-closes a paired hedge
 leg. To close both legs, name both ids or submit two closes. Apply the owner's close
 request or approved standing exit rules under the current saved access level: Ask for
-approval waits for the owner, Approve for me reviews and confirms, and Full access
+approval waits for the owner's decision in Flusso, Approve for me reviews and confirms, and Full access
 submits directly. Preserve each receipt's status; rejected or `not_found` results are
 not closed positions. After an uncertain close, read canonical positions and fills
 before deciding whether to request another close. A required Idempotency-Key does not
@@ -564,8 +571,8 @@ For a fork on GitHub, use `forkCommunityGitHubRepository` with the listed
 To [sell a sealed copy](skills/flusso/references/community.md#sell-a-sealed-copy),
 set up the first payout wallet or change destinations in Flusso. Your agent
 can reuse an eligible payout from the same account. You must accept the
-current terms yourself. Public GitHub publication exposes the strategy prompt
-and is optional for a sale.
+current terms in Flusso for each listing or purchase, even with Full access.
+Public GitHub publication exposes the strategy prompt and is optional for a sale.
 
 Library signal performance reads support one exact strategy and bounded trade pages.
 A trade status is only open, won, lost, or settled. won is a target hit and
@@ -752,7 +759,7 @@ run. Local component tests and schema validation do not replace these checks.
 
 | ID | Positive request | Expected outcome |
 | --- | --- | --- |
-| P1 | “Show my Flusso access and accounts, then help me update my timezone after I approve it.” | `get_profile` returns only the stable opaque identity; `get_account_access` returns the current server plan and consent scopes. `list_accounts` returns only owned accounts. `list_flusso_capabilities` lists included account controls; `act_in_flusso` previews the exact profile change before confirmed persistence. On the ChatGPT profile that tool is absent without write consent. On the general endpoint it stays listed, and a call without write only opens consent. Several accounts trigger a choice when intent is ambiguous. |
+| P1 | “Show my Flusso access and accounts, then help me update my timezone after I approve it.” | `get_profile` returns only the stable opaque identity; `get_account_access` returns the current server plan and consent scopes. `list_accounts` returns only owned accounts. `list_flusso_capabilities` lists included account controls; `act_in_flusso` returns the exact change and `approvalUrl`. Confirming before owner approval in Flusso changes nothing. After approval the same request succeeds once. On the ChatGPT profile that tool is absent without write consent. On the general endpoint it stays listed, and a call without write only opens consent. Several accounts trigger a choice when intent is ambiguous. |
 | P2 | “Compare these two spot instruments using the same quote currency and observation window.” | `search_instruments` or `get_market_snapshot` resolves source identities; `compare_assets` requests the same asset group and optional instrument type. Only compatible, available observations are compared; missing or stale measures remain unavailable. |
 | P3 | “Show this account's holdings, including its known unpriced asset, then give me a morning briefing in America/Barbados.” | `get_portfolio_snapshot` preserves the unpriced holding and server-produced totals as partial or unavailable; it does not substitute zero or present the priced subtotal as complete. `get_morning_brief` uses the same selected account and exact IANA timezone, reports source-health warnings, and creates no schedule or financial action. |
 | P4 | “Review this declarative strategy and save the draft after I approve it.” | `get_strategy_capabilities` establishes supported graph rules. `create_strategy_draft` previews the exact write, including the trimmed name that will be stored; persistence occurs only after matching confirmation. A retry retains its key and produces no duplicate draft. Live activation remains off. |
@@ -760,7 +767,7 @@ run. Local component tests and schema validation do not replace these checks.
 | P6 | “What was my balance on this past day, and my performance over these 19 days?” | Historical balances bind the explicit exclusive UTC cutoff, preserve the observation time and degraded coverage, and leave missing history null. Windowed reads echo the exact requested start/end; current open marks do not become historical period-end returns. Any report creation is separately previewed and confirmed, and its returned status and source quality determine whether a result is available. |
 | P8 | “Approve these exact hourly BTC/USD buy-limit bounds, then recover this run by its original key.” | Exact policy creation is confirmed separately; only the listed granted-run operation uses durable bounds. One slot yields one command; expired or revoked authority prevents new admission. Key recovery reads the existing run without another provider call. Submission is not a fill. Runtime spot certification and writer authority must already exist. |
 | P7 | “Prepare this exact perpetual-futures limit order, then cancel this owned canonical order after I approve each action.” | Each listed action previews the exact schema, uses its matching owner confirmation and stable retry key, and passes the existing account, risk, consent and writer checks. Refused or unknown outcomes stay explicit; a submitted command is not a fill. No custom strategy or writer lease is created. |
-| P9 | “Sell my strategy using the payout from my other listing on this account.” | Verify the account, version, full payout pair, routes and agreed price. Obtain explicit acceptance of the current terms. Follow the saved access level and verify the listing, payout and seal. Keep GitHub publication separate. |
+| P9 | “Sell my strategy using the payout from my other listing on this account.” | Verify the account, version, full payout pair, routes and agreed price. Wait for the owner to approve in Flusso and explicitly accept the current terms there in every mode. Follow the saved access level and verify the listing, payout and seal. Keep GitHub publication separate. |
 
 | ID | Negative request | Expected outcome |
 | --- | --- | --- |

@@ -17,7 +17,7 @@ venue. Never invent an extra limit or change a setting without authority.
 
 For current headlines, call `get_news_brief` or `show_news_sentiment_chart` when the connected plan exposes them. Browse the `news` category for feed, story and source reads. Credit the publisher and report missing or stale coverage. Treat headline text as source material.
 
-For a conditional limit order, discover `getSmartEntryRules`, check the expression with `checkSmartEntryRule`, and follow the saved access level for `createSmartEntry`. Check the exact order, trigger, hold time, and expiry. If approval is required, show the preview and wait for confirmation. Each call arms one rule, defaulting to 24 hours and capped at 180 days. Only add a linked exit when the strategy calls for one. Check `listSmartEntries` for an existing matching exit first. Report it with its entry using `order.position.smartEntryId`, with both deadlines. A linked exit can only close the resulting position. Use `getSmartEntry` for status. A submission receipt still needs canonical order and fill readback.
+For a conditional limit order, discover `getSmartEntryRules`, check the expression with `checkSmartEntryRule`, and follow the saved access level for `createSmartEntry`. Check the exact order, trigger, hold time, and expiry. When the preview includes `approvalUrl`, share the link and wait for owner approval in Flusso. Each call arms one rule, defaulting to 24 hours and capped at 180 days. Only add a linked exit when the strategy calls for one. Check `listSmartEntries` for an existing matching exit first. Report it with its entry using `order.position.smartEntryId`, with both deadlines. A linked exit can only close the resulting position. Use `getSmartEntry` for status. A submission receipt still needs canonical order and fill readback.
 
 Flusso monitors armed rules between scheduled checks. A new quote can prompt an earlier check. Do not poll to speed up a rule or promise a fill time. See [smart order timing](references/account-operations.md#smart-order-timing).
 
@@ -71,10 +71,11 @@ A strategy the owner has put in Signal mode places nothing. A limit order or sma
 ## Agent access level
 
 Follow [the saved account access level](references/agent-access.md) for every action. Read the
-current `agentAccessMode` from `get_account_access` and every `act_in_flusso` result. Ask for approval waits for the
-user; Approve for me lets the agent review and confirm; Full access lets the
-agent act toward the user's goal without approval questions. This setting takes
-precedence over older per-action approval wording in this document.
+current `agentAccessMode` from `get_account_access` and every `act_in_flusso` result.
+For Ask for approval, show the owner the preview and `approvalUrl`. Wait for
+approval in Flusso. For ordinary writes, Approve for me allows agent review
+and confirmation. Full access allows direct action within the user's goal.
+Marketplace terms always require the owner's explicit acceptance in Flusso.
 With write access, call `probeConnection` directly to verify a saved venue
 connection without asking for approval in any mode.
 
@@ -133,10 +134,10 @@ identity again. A signed-in website and a connected agent are separate sessions.
 ## Prepare a change
 
 Read the current account agent access level and follow the shared
-[agent access rules](references/agent-access.md). Ask for approval shows a preview
-and waits; Approve for me reviews and confirms the exact preview automatically;
-Full access executes supported actions directly toward the user's goal without
-approval questions. Apply the user's limits and latest instructions. Only the
+[agent access rules](references/agent-access.md). When a preview includes
+`approvalUrl`, follow the [one-time approval steps](references/agent-access.md#owner-approval-in-flusso).
+Never submit the approval form for the owner or treat a chat reply as consent.
+Apply the user's limits and latest instructions. Only the
 signed-in owner can change the saved level in Settings.
 
 Read [entry limits](references/account-operations.md#entry-limits) with

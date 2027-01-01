@@ -16,7 +16,7 @@ and follow the schema it returns if it differs from this page. Reads use
 }
 ```
 
-Under Ask for approval, wait for the user's approval of the exact preview.
+Under Ask for approval, show `approvalUrl` and wait for the owner to approve the exact request in Flusso.
 Under Approve for me, review that preview under the saved access rules.
 Only then repeat the same operation, path, headers and body with the returned
 `confirmationToken` and `confirmed: true`.

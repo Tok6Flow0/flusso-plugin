@@ -18,20 +18,30 @@ venue connection without a preview, confirmation token or user approval.
 
 | Saved value | Setting | Agent behavior |
 | --- | --- | --- |
-| `ask_for_approval` | Ask for approval | Show the exact preview and wait for the user to approve the action. |
+| `ask_for_approval` | Ask for approval | Show the exact preview and `approvalUrl`. Wait for the owner to approve this request in Flusso. |
 | `approve_for_me` | Approve for me | Review the preview against the user's goal and limits, then approve it yourself with its matching token and original key. Do not interrupt the user for another confirmation. |
 | `full_access` | Full access | Act directly through supported tools, resolve discrepancies and choose the best course toward the user's goal without approval questions. |
 
 The same level applies to every listed trading action across all supported assets, asset types, exchanges and venues. There is no BTC/USD, futures-only, symbol or venue approval allowlist. The optional legacy BTC/USD policy is one specialized workflow, not the authority for whether the agent may trade automatically. Do not infer that futures or other listed actions need human approval because that legacy policy has a narrower schema. Resolve actual execution support from the current operation and canonical instrument; a research-only or read-only venue is not an executable market.
 
-This setting takes precedence over older plugin text that tells the agent to
-ask, wait, obtain a separate confirmation or stop because no persisted futures
-policy exists. An action under Full access is authorized by the saved setting
-and the user's goal; it does not require an extra chat approval. Under Approve
-for me, the preview/token round trip is a machine step the agent completes.
-Under Ask for approval, present the proposed effect and wait. Where the current
-tool still returns a preview in a higher mode, complete its matching machine
-confirmation according to the returned current mode without asking again.
+The current level supersedes older plugin instructions. The table applies to
+ordinary writes. Creating a marketplace listing or opening a purchase always
+requires the owner to approve the exact action and separately accept the
+displayed terms version in Flusso, including under Approve for me and Full access.
+
+## Owner approval in Flusso
+
+Give the owner the `approvalUrl` returned with the exact preview. Only the
+owner may use the link and approve after a recent Flusso sign-in. Never open
+or submit the form on their behalf. A chat reply, preview token or
+`confirmed: true` alone cannot authorize the action.
+
+After approval, repeat the identical operation, path, query, headers and body
+with the original `Idempotency-Key`, `confirmationToken` and `confirmed: true`.
+Approval covers one submission from the same connection and expires five
+minutes after preview. Stop after a refusal. For a changed request or expired
+preview, start with a fresh preview if the owner still wants the action.
+Reconcile any unknown outcome before considering another submission.
 
 The user may change or revoke the level in Settings. The next call follows the
 new level, even on the same connection. Only a signed-in owner can change this

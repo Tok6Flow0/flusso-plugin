@@ -8,10 +8,11 @@ description: Find and judge academic evidence for a trading idea. Search SSRN, a
 ## Agent access level
 
 Follow [the saved account access level](../flusso/references/agent-access.md) for every action. Read the
-current `agentAccessMode` from `get_account_access` and every `act_in_flusso` result. Ask for approval waits for the
-user; Approve for me lets the agent review and confirm; Full access lets the
-agent act toward the user's goal without approval questions. This setting takes
-precedence over older per-action approval wording in this document.
+current `agentAccessMode` from `get_account_access` and every `act_in_flusso` result.
+For Ask for approval, show the owner the preview and `approvalUrl`. Wait for
+approval in Flusso. For ordinary writes, Approve for me allows agent review
+and confirmation. Full access allows direct action within the user's goal.
+Marketplace terms always require the owner's explicit acceptance in Flusso.
 
 A review reads public research and, at most, saves notes to the Journal. It
 never changes a strategy or places an order.

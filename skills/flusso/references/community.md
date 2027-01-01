@@ -62,9 +62,11 @@ flow. Never request a token, signing key or recovery phrase.
    the owner must sign in recently and set it in Flusso. Then read again.
 3. For both creating a listing and opening a purchase, show the current
    [terms](https://flusso.stream/terms), [privacy policy](https://flusso.stream/privacy)
-   and [disclosures](https://flusso.stream/disclosures). Send
-   `acceptedTermsVersion` from `checkout.termsVersion` only after the owner
-   explicitly accepts that version. This applies even under Full access.
+   and [disclosures](https://flusso.stream/disclosures). Use the current
+   `checkout.termsVersion` as `acceptedTermsVersion` in the preview. Give the
+   owner the returned `approvalUrl` to review the exact request and separately
+   accept that version in Flusso. Wait for both decisions before submission,
+   even under Approve for me or Full access. Never accept terms for the owner.
 4. Use `createMarketplaceListing` with owned IDs, title, summary, tier,
    approved payout pair, terms, `expectedVersion` and explicit `followVersions`.
    Convert the agreed whole-cent price to integer `priceMinor` using checkout

@@ -3,10 +3,11 @@
 ## Agent access level
 
 Follow [the saved account access level](agent-access.md) for every action. Read the
-current `agentAccessMode` from `get_account_access` and every `act_in_flusso` result. Ask for approval waits for the
-user; Approve for me lets the agent review and confirm; Full access lets the
-agent act toward the user's goal without approval questions. This setting takes
-precedence over older per-action approval wording in this document.
+current `agentAccessMode` from `get_account_access` and every `act_in_flusso` result.
+For Ask for approval, show the owner the preview and `approvalUrl`. Wait for
+approval in Flusso. For ordinary writes, Approve for me allows agent review
+and confirmation. Full access allows direct action within the user's goal.
+Marketplace terms always require the owner's explicit acceptance in Flusso.
 
 
 Read the section for the requested operation before calling it. These are the
@@ -825,7 +826,13 @@ and returns the same receipts.
 The body-level `confirmation` describes the action: `accountId` must match
 `pathParameters.id`, `operationType` is `manual_trade_requested`, and
 `expectedEffect`, `riskImpact` and `rollbackPath` describe the exact request.
-This object describes the exact effect, not the account access level. Full access submits the listed request directly. In preview-based modes, leave `confirmed` false on the first call; it returns a nonmutating preview. Ask for approval waits for the owner; Approve for me reviews the preview itself. Then repeat the same operation, path, headers and body with the returned `confirmationToken` and `confirmed: true`.
+The body describes the effect and grants no approval. Full access submits the
+listed request directly. In preview modes, leave `confirmed` false on the first
+call. Under Ask for approval, share the exact preview and `approvalUrl` and
+wait for [owner approval in Flusso](agent-access.md#owner-approval-in-flusso).
+Under Approve for me, review the preview yourself. Then repeat the identical
+operation, path, query, headers and body with the original `Idempotency-Key`,
+returned `confirmationToken` and `confirmed: true`.
 Changing any order or timer in a preview-based flow requires a matching new preview; a new intended
 order also requires a new key. A market read or preview does not reserve a
 price or prove that the writer lane is live.

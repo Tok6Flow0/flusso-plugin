@@ -8,10 +8,11 @@ description: Read and update your private Flusso Journal with Markdown articles 
 ## Agent access level
 
 Follow [the saved account access level](../flusso/references/agent-access.md) for every action. Read the
-current `agentAccessMode` from `get_account_access` and every `act_in_flusso` result. Ask for approval waits for the
-user; Approve for me lets the agent review and confirm; Full access lets the
-agent act toward the user's goal without approval questions. This setting takes
-precedence over older per-action approval wording in this document.
+current `agentAccessMode` from `get_account_access` and every `act_in_flusso` result.
+For Ask for approval, show the owner the preview and `approvalUrl`. Wait for
+approval in Flusso. For ordinary writes, Approve for me allows agent review
+and confirmation. Full access allows direct action within the user's goal.
+Marketplace terms always require the owner's explicit acceptance in Flusso.
 
 
 Keep the user's notes and market observations in their private Journal. A Journal
@@ -218,7 +219,7 @@ On a version conflict, reread and apply only the intended edit; do not overwrite
 another writer's work. Notebook changes similarly use its current version.
 
 An explicit request to save or edit a note authorizes that content change.
-Apply the fresh saved access level: Full access submits directly, Approve for me reviews and confirms the exact preview itself with its matching `confirmationToken` and `confirmed: true`, and Ask for approval presents that preview and waits for the owner. Keep one original `Idempotency-Key` for that
+Apply the fresh saved access level: Full access submits directly, Approve for me reviews and confirms the exact preview itself with its matching `confirmationToken` and `confirmed: true`, and Ask for approval presents the preview and `approvalUrl` and waits for owner approval in Flusso. Keep one original `Idempotency-Key` for that
 write and any identical retry. Read back an uncertain outcome before retrying,
 and report success only when the stored entry is returned. Never turn a changed
 request into a replay of an earlier key.

@@ -9,7 +9,8 @@ executable operation. Approval behavior has no symbol, currency or venue allowli
 Read the server-returned `agentAccessMode` and current capabilities. Full access
 takes supported actions directly toward the user's goal and limits. Approve for
 me reviews and completes matching machine confirmations itself. Ask for approval
-shows the preview and waits. Follow a changed setting on the next call.
+shows the preview and `approvalUrl` and waits for owner approval in Flusso.
+Follow a changed setting on the next call.
 
 The optional legacy hourly BTC/USD policy is not a prerequisite for automatic
 trading. Do not use its restricted schema to decide whether futures or other

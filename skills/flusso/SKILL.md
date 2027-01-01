@@ -27,6 +27,8 @@ Read `plan.entitlements.liveOrderRequestsPerMinute` in `get_account_access` when
 
 Read `plan.entitlements.mcpRequestsPerMinute` for the separate MCP allowance per user and client. Reads, previews and confirmations each count. At that limit an app with write access can still make up to 60 extra cancellation requests per minute, counting previews and confirmations separately. Approval rules still apply. On a rate refusal, respect the retry interval and verify the latest order state before considering another action. Never split a request to get around a limit.
 
+At zero Flow Credits, check [which operations remain available](references/account-operations.md#flow-credits). Direct the owner to the Flusso portal to stop a Live runner or contact support.
+
 ## Strategy mode
 
 Check [the strategy runner and Smart Risk](references/account-operations.md#strategy-modes-sessions-and-telegram)

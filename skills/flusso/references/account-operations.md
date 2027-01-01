@@ -390,7 +390,7 @@ order and fills before deciding whether any retry is appropriate.
 
 ### Smart order timing
 
-Read `getSmartEntryRules` before arming. `checkIntervalSeconds` is the
+Read `getSmartEntryRules` before arming. `limits.checkIntervalSeconds` is the
 scheduled interval. Market updates can prompt an earlier check of a smart
 entry, exit, or edit. Several updates can lead to one check. Rules without
 a market to watch use the regular schedule.
@@ -646,6 +646,8 @@ is refused as `order_lineage_unavailable`. A Kalshi cancellation that returns
 Check the order, fills and positions before another action. If those records
 still disagree, report the discrepancy and wait for confirmation.
 
+### Flow Credits
+
 Each completed MCP tool call costs 1 Flow Credit, including account access,
 capability discovery, strategy updates, position closes, order cancellations
 and ending a venue hold. A preview and its confirmation count separately.
@@ -680,9 +682,13 @@ request to get around a refusal.
 
 With no credits left, the connection can still check access, discover
 capabilities, list accounts, read open positions and orders, close positions,
-cancel orders, end a venue hold, list and cancel smart entries, turn a strategy
-off, revoke an authorization or session, remove a venue connection, read
-billing and open a support ticket. The usual permissions still apply.
+cancel orders, end a venue hold, list and cancel Smart Orders, disable Paper
+or Signal with `setStrategyDesiredState`, revoke an authorization or session,
+remove a venue connection, read billing, and check an operation’s status.
+The usual permissions still apply. Use the Flusso portal to stop a Live
+runner or contact support when credits are exhausted.
+
+### Order conditions and timing
 
 Every order can carry two optional fields:
 

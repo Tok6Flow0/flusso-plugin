@@ -12,7 +12,7 @@ user; Approve for me lets the agent review and confirm; Full access lets the
 agent act toward the user's goal without approval questions. This setting takes
 precedence over older per-action approval wording in this document.
 
-Version `0.1.127` connects your Flusso account to ChatGPT,
+Version `0.1.128` connects your Flusso account to ChatGPT,
 Claude, and other compatible AI agents. Check performance, explore opportunities,
 research markets with academic evidence, record observations in your private
 Journal, and build, test and publish a strategy in the Strategy Builder.
@@ -40,7 +40,7 @@ publication or a completed live trade. Verify the installed host separately.
 
 ### Install the plugin
 
-[Download the portable plugin](https://flusso.stream/downloads/flusso-0.1.127.zip)
+[Download the portable plugin](https://flusso.stream/downloads/flusso-0.1.128.zip)
 or clone this repository. Keep the hidden host files when extracting it.
 Choose your [client](#package-and-connection), sign in to Flusso and try a
 [prompt from the skills catalog](skills/CATALOG.md). Each person connects
@@ -152,12 +152,10 @@ describes the calls available through the two dispatchers.
 
 ### Claude Desktop and web
 
-Open **Customize → Connectors → Add connector → Add custom connector** (older
-clients use Settings → Connectors). Name it **Flusso**, enter the general
-endpoint above, select **Sign in now** and **Register automatically**, then
-complete Flusso sign-in and review access. Flusso uses dynamic client registration;
-Claude’s published client identity is a separate option that this server does
-not currently resolve. A remote connection does not install the skills.
+In **Connectors**, add a custom connector named **Flusso** with the general
+endpoint above. Choose **OAuth** and **Automatic registration (DCR)**.
+Some versions use **Sign in now** and **Register automatically**. Sign in to
+Flusso and review access. A remote connection does not install the skills.
 
 See Anthropic’s [custom connector guide](https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp).
 
@@ -223,7 +221,7 @@ point these hosts at `mcp.json`; that file is the ChatGPT resource only.
 ### ChatGPT
 
 The ChatGPT server is public. On the ChatGPT account that will use it, open
-Plugins → Add custom MCP server and paste the ChatGPT endpoint above. Name
+Plugins → + → Add custom MCP server and paste the ChatGPT endpoint above. Name
 the server Flusso and complete Flusso sign-in with that person's own Flusso
 account. Every ChatGPT account adds this same address. A directory listing is
 not required. Pasting that address, or the Name, Server URL, and Authorization
@@ -659,8 +657,9 @@ protocol (`tools/list`) do not count as tool calls.
 Flusso records failed and refused calls without charging for them. A write
 with replay protection costs only once when retried with the same request and
 key within 24 hours. Access checks, discovery and protective actions remain
-available at no charge when credits run out. Research and simulations can
-have separate costs.
+available at no charge when credits run out. Use the Flusso portal to
+stop a Live runner or contact support when credits are exhausted.
+Research and simulations can have separate costs.
 See [Flow Credits](https://flusso.stream/how-it-works#mcp-credits).
 
 Connecting and included account controls work on the Flusso Free plan.
